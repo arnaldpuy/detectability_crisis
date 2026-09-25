@@ -83,6 +83,7 @@ lapply(r_functions, source)
 # Set seed ---------------------------------------------------------------------
 
 seed <- 123
+set.seed(seed)
 
 # Load countries as sf (medium scale is a good balance) -----------------------
 
@@ -313,9 +314,9 @@ mat_sum <- mat_long[, .(frac_mean = mean(frac_value, na.rm = TRUE),
                         frac_upr = quantile(frac_value, 0.975, na.rm = TRUE)),
                     .(tau, agreement)]
 
-# Get values at tau = 0, 1, 10, 500, 1000, 1600, 2000, 5000, 10000, 12000 ------
+# Get values at tau = 0, 1, 10, 500, 1000, 1600, 2000, 5000, 10000, 12400 ------
 
-target_tau <- c(0, 1, 10, 500, 1000, 1600, 2000, 5000, 10000, 12000)
+target_tau <- c(0, 1, 10, 500, 1000, 1600, 2000, 5000, 10000, 12400)
 
 mat_sum[, {dt_sub <- .SD
 idx <- sapply(target_tau, function(x) {
@@ -1399,7 +1400,7 @@ plot_agreement
 ind <- sobol_indices(matrices = matrices, N = N, params = params, Y
                      = mat[, frac_disagree], R = R, boot = TRUE)
 
-plot_indices2 <- plot(ind) +
+plot_indices_aai <- plot(ind) +
   theme_AP() +
   labs(x = "", y = "Fraction of variance") +
   scale_x_discrete(labels = c(exclusion = "exclusion",
@@ -1408,13 +1409,13 @@ plot_indices2 <- plot(ind) +
                    guide = guide_axis(n.dodge = 2)) +
   theme(legend.position = c(0.3, 0.8))
 
-plot_indices2
+plot_indices_aai
 
 # SCATTERPLOTS OF OUTPUT AGAINS INTPUT #########################################
 
 label_map <- setNames(new_dataset_names, dataset_names)
 
-a2<- ggplot(mat[!exclusion == "all", c("exclusion", "frac_disagree")],
+a_aai<- ggplot(mat[!exclusion == "all", c("exclusion", "frac_disagree")],
             aes(exclusion, frac_disagree)) +
   geom_boxplot() +
   stat_summary_bin(fun = "mean", geom = "point",
@@ -1424,9 +1425,9 @@ a2<- ggplot(mat[!exclusion == "all", c("exclusion", "frac_disagree")],
   theme_AP() +
   labs(x = "exclusion", y = "Fraction disagree")
 
-a2
+a_aai
 
-b2 <- ggplot(mat[1:N, c("resolution", "frac_disagree")],
+b_aai <- ggplot(mat[1:N, c("resolution", "frac_disagree")],
              aes(resolution, frac_disagree)) +
   geom_boxplot() +
   scale_x_discrete(labels = c(`0.2deg` = "0.2º",
@@ -1438,9 +1439,9 @@ b2 <- ggplot(mat[1:N, c("resolution", "frac_disagree")],
   theme_AP() +
   labs(x = "resolution", y = "")
 
-b2
+b_aai
 
-c2 <- ggplot(mat[1:N, c("tau", "frac_disagree")],
+c_aai <- ggplot(mat[1:N, c("tau", "frac_disagree")],
              aes(tau, frac_disagree)) +
   geom_point(size = 0.1, alpha = 0.1) +
   stat_summary_bin(fun = "mean", geom = "point",
@@ -1450,16 +1451,16 @@ c2 <- ggplot(mat[1:N, c("tau", "frac_disagree")],
   scale_x_log10(labels = label_log(digits = 2)) +
   labs(x = expression(tau~"(ha)"), y = "")
 
-c2
+c_aai
 ```
 
 ```{r AAI_vs_AEI_plot, fig.height=3.8, fig.width=5.5, dependson="AAI_vs_AEI"}
 
 # MERGE UA/SA PLOTS #############################################################
 
-top <- plot_grid(plot_uncertainty, plot_agreement, plot_indices2,
+top <- plot_grid(plot_uncertainty, plot_agreement, plot_indices_aai,
                  ncol = 3, labels = "auto", rel_widths = c(0.4, 0.3, 0.3))
-bottom <- plot_grid(a2, b2, c2, ncol = 3, rel_widths = c(0.4, 0.3, 0.3), labels = "d")
+bottom <- plot_grid(a_aai, b_aai, c_aai, ncol = 3, rel_widths = c(0.4, 0.3, 0.3), labels = "d")
 plot_grid(top, bottom, ncol = 1)
 ```
 
@@ -1487,7 +1488,7 @@ tau_max_results <- rbindlist(
     zero_tol_ha <- switch(res,
       "0.2deg" = 500, # 1% of cell at 0.2°
       "0.4deg" = 2000, # 1% of cell at 0.4°
-      "1deg" = 12000, # 1% of cell at 1°
+      "1deg" = 12400, # 1% of cell at 1°
       stop("Unknown resolution: ", res))
 
     rbindlist(
@@ -1559,7 +1560,7 @@ tau_max_all <- tau_max_results[scenario == "all"]
 tau_max_results[, det_thresh:= fcase(
   resolution == "0.2deg", 500,
   resolution == "0.4deg", 2000,
-  resolution == "1deg", 12000)]
+  resolution == "1deg", 12400)]
 
 tau_max_results[, tau_bin:= fcase(
   is.na(tau_max_ha), "Agreement",
@@ -1575,6 +1576,10 @@ tau_max_results[, tau_bin:= factor(tau_bin,levels = c("Agreement",
                                                        "High disagreement",
                                                        "Extreme disagreement"),
                                     ordered = TRUE)]
+
+# Full-ensemble scenario only (the leave-one-out scenarios are used elsewhere) -
+
+tau_max_all <- tau_max_results[scenario == "all"]
 
 # Proportion of cells disagreeing at 1% threshold-------------------------------
 
@@ -1619,11 +1624,11 @@ plot_ecdf
 
 # How much of the world is perfectably detectable vs fundamentally ambiguous?
 
-tau_max_results[, .N, by = .(resolution, tau_bin)] %>%
+tau_max_all[, .N, by = .(resolution, tau_bin)] %>%
 .[, frac:= N / sum(N), by = resolution] %>%
   print()
 
-plot_stacked <- tau_max_results[, .N, by = .(resolution, tau_bin)] %>%
+plot_stacked <- tau_max_all[, .N, by = .(resolution, tau_bin)] %>%
   .[, frac := N / sum(N), by = resolution] |>
   ggplot(aes(resolution, frac, fill = tau_bin)) +
   geom_col() +
@@ -1670,7 +1675,7 @@ top
 
 # The map #######################################################################
 
-plot_raster <- ggplot(tau_max_results, aes(lon, lat, fill = tau_bin)) +
+plot_raster <- ggplot(tau_max_all, aes(lon, lat, fill = tau_bin)) +
   geom_raster() +
   coord_equal(expand = FALSE) +
   facet_wrap(~ resolution, ncol = 1) +
@@ -2267,7 +2272,7 @@ plot_tileplot
 
 ## Fraction of irrigated areas lost
 
-```{r fraction_lost_k, dependson="uasa", fig.height=2, fig.width=3}
+```{r fraction_lost_k, dependson=c("uasa", "shift_country_ranks"), fig.height=2, fig.width=3}
 
 # COLLAPSE ASSESSMENT ACROS A CONTINUUM OF AGREEMENT ############################
 
@@ -2278,9 +2283,9 @@ dt_share_lost <- dcast(dt, lon + lat + country + code + continent + resolution ~
 
 zero_tol_mha_fun <- function(res) {
   switch(res,
-    "0.2deg" = 400  / 1e6, # 0.0004 Mha
-    "0.4deg" = 1600 / 1e6, # 0.0016 Mha
-    "1deg" = 10000 / 1e6,  # 0.01 Mha
+    "0.2deg" = 500   / 1e6, # 0.0005 Mha (1% of the cell at the equator)
+    "0.4deg" = 2000  / 1e6, # 0.002 Mha
+    "1deg" = 12400  / 1e6,  # 0.0124 Mha
     stop("Unknown resolution: ", res)
   )
 }
@@ -2293,7 +2298,7 @@ dt_pres <- copy(dt_share_lost)
 
 dt_pres[, (dataset_names) := {
     tol_mha <- zero_tol_mha_fun(resolution[1])
-    lapply(.SD, function(x) as.integer(x >= tol_mha))
+    lapply(.SD, function(x) as.integer(x > tol_mha))
     },
     resolution,
     .SDcols = dataset_names]
@@ -2350,13 +2355,14 @@ plot_global_k
 
 # COUNTRY-LEVEL COLLAPSE PROFILES ###############################################
 
-# Optional: keep only countries with mean loss < 1 at k=5
+# Top twenty irrigation hotspots = the twenty countries with the lowest median
+# rank across datasets (top10_median, the same set as in the rank-shift figure)
 
-collapse_profiles <- country_loss_by_k[country %in% top10_all$country] %>%
+collapse_profiles <- country_loss_by_k[country %in% top10_median$country] %>%
   .[, allowed_disagree:= 10 - k]
 
 # Under unanimity 
-tmp <- collapse_profiles[k == 10 & country %in% top10_all$country] %>%
+tmp <- collapse_profiles[k == 10 & country %in% top10_median$country] %>%
   .[order(-mean)]
 
 tmp
@@ -2369,7 +2375,7 @@ tmp[, .(n_above_90 = sum(mean > 0.9),
         pct_above_50 = 100 * mean(mean > 0.5))]
 
 # Under the most permissive criteria (5/10)
-collapse_profiles[k == 5 & country %in% top10_all$country] %>%
+collapse_profiles[k == 5 & country %in% top10_median$country] %>%
   .[order(-mean)]
 
 plot_collapse_profiles <- ggplot(collapse_profiles, aes(k, mean, group = country,
@@ -2608,12 +2614,18 @@ for (j in seq_len(nrow(targets))) {
   agree_dt <- copy(agree_all)[resolution == res_label, .(lon, lat, n_pos)]
   agree_dt <- unique(agree_dt)
   
-  dup_check <- agree_dt[, .N, by = .(lon, lat)][N > 1]
+  # Join on the template cell index, not on raw lon/lat doubles: the raster
+  # centres and the harmonized CSV coordinates differ in the last binary digit
+  # at 0.2 and 0.4 degrees, so an exact lon/lat key matched only ~5% of cells.
+  agree_dt[, cell := cellFromXY(template_r, cbind(lon, lat))]
+  
+  dup_check <- agree_dt[, .N, by = cell][N > 1]
   if (nrow(dup_check) > 0) {
-    stop("Duplicated lon/lat rows in agreement table for resolution ", res_label)
+    stop("Duplicated cells in agreement table for resolution ", res_label)
   }
   
-  setkey(agree_dt, lon, lat)
+  agree_dt <- agree_dt[, .(cell, n_pos)]
+  setkey(agree_dt, cell)
   
   ##############################################################################
   # STEP 1: HARMONIZE EACH CROP TO THIS RESOLUTION
@@ -2663,7 +2675,8 @@ for (j in seq_len(nrow(targets))) {
     
     dt_crop <- dt_crop[!is.na(production_tons) & production_tons > 0]
     
-    setkey(dt_crop, lon, lat)
+    dt_crop[, cell := cellFromXY(template_r, cbind(lon, lat))]
+    setkey(dt_crop, cell)
     dt_crop <- agree_dt[dt_crop]
     dt_crop[is.na(n_pos), n_pos := 0L]
     
@@ -3329,6 +3342,101 @@ middle <- plot_grid(p1 + facet_wrap(~resolution, ncol = 1),
 plot_grid(left, middle, plot_raster, ncol = 3, rel_widths = c(0.26, 0.26, 0.48), labels = c("", "", "f"))
 ```
 
+```{r final_figure1_5pct, dependson=c("plot_uasa", "tau_max", "fraction_lost_k"), fig.width=6}
+
+# SAME FIGURE WITH A 5% DETECTABILITY THRESHOLD (SM Fig. S2) ###################
+# Panels a-b (tau sweep) are threshold-independent and reused. Panels c-f are
+# recomputed with presence defined at ~5% of the cell (2,450 / 9,850 / 61,600 ha
+# at 0.2 / 0.4 / 1 degree, Table 1 of the main text).
+
+pct_thresh_ha <- c("0.2deg" = 2450, "0.4deg" = 9850, "1deg" = 61600)
+
+# k-of-10 presence at 5% -------------------------------------------------------
+
+dt_pres5 <- copy(dt_share_lost)
+dt_pres5[, (dataset_names) := {
+    tol_mha <- pct_thresh_ha[[resolution[1]]] / 1e6
+    lapply(.SD, function(x) as.integer(x > tol_mha))
+    }, resolution, .SDcols = dataset_names]
+dt_pres5[, n_pos := rowSums(.SD, na.rm = TRUE), .SDcols = dataset_names]
+
+dt_k5 <- dt_pres5[, .N, .(resolution, n_pos)]
+dt_k5[, frac := N / sum(N), by = resolution]
+
+p1_5 <- ggplot(dt_k5, aes(n_pos, frac)) +
+  geom_col() +
+  facet_wrap(~resolution) +
+  labs(x = "Datasets agreeing", y = "Fraction of cells") +
+  theme_AP()
+
+dt_regime5 <- dt_k5[, .(absence = sum(N[n_pos == 0]),
+                        contested = sum(N[n_pos >= 1 & n_pos <= 8]),
+                        presence = sum(N[n_pos >= 9])), resolution] %>%
+  melt(., id.vars = "resolution", variable.name = "regime", value.name = "N") %>%
+  .[, frac := N / sum(N), by = resolution]
+
+plot_regime5 <- ggplot(dt_regime5, aes(resolution, frac, fill = regime)) +
+  geom_col(width = 0.7) +
+  scale_fill_manual(values = c(absence = "#4D4D4D", contested = "#E69F00",
+                               presence = "#0072B2"),
+                    guide = guide_legend(nrow = 3), name = "Agreement \nregime") +
+  labs(x = NULL, y = "Fraction of cells") +
+  theme_AP() +
+  theme(legend.position = "top")
+
+# tau_max at 5% (full ensemble only) ------------------------------------------
+
+tau_max5 <- rbindlist(lapply(resolutions, function(res) {
+  dt_res_wide <- dcast(dt[resolution == res], lon + lat + country + code + continent ~ dataset,
+                       value.var = "mha", fill = 0)
+  out <- tau_grid[, compute_tau_max_existential_fun(dt_res_wide, dataset_names, tau_mha, tau_ha,
+                                                    zero_tol_ha = pct_thresh_ha[[res]])]
+  out[, `:=`(resolution = res, det_thresh = pct_thresh_ha[[res]])]
+  out
+}), use.names = TRUE)
+
+tau_max5[, tau_bin := fcase(
+  is.na(tau_max_ha), "Agreement",
+  tau_max_ha <= 2 * det_thresh, "Low disagreement",
+  tau_max_ha <= 5 * det_thresh, "Moderate disagreement",
+  tau_max_ha <= 10 * det_thresh, "High disagreement",
+  default = "Extreme disagreement")]
+tau_max5[, tau_bin := factor(tau_bin, levels = names(tau_palette), ordered = TRUE)]
+
+tau_max5[, .N, by = .(resolution, tau_bin)] %>%
+  .[, frac := N / sum(N), by = resolution] %>%
+  print()
+
+plot_stacked5 <- tau_max5[, .N, by = .(resolution, tau_bin)] %>%
+  .[, frac := N / sum(N), by = resolution] |>
+  ggplot(aes(resolution, frac, fill = tau_bin)) +
+  geom_col() +
+  scale_fill_manual(values = tau_palette, name = expression(tau[max])) +
+  labs(y = "Fraction of cells", x = NULL, fill = expression(tau[max])) +
+  theme_AP() +
+  theme(legend.position = "none")
+
+plot_raster5 <- ggplot(tau_max5, aes(lon, lat, fill = tau_bin)) +
+  geom_raster() +
+  coord_equal(expand = FALSE) +
+  facet_wrap(~ resolution, ncol = 1) +
+  scale_fill_manual(values = tau_palette, name = expression(tau[max])) +
+  scale_x_continuous(expand = c(0, 0)) +
+  scale_y_continuous(expand = c(0, 0)) +
+  theme_AP() +
+  theme(panel.grid = element_blank(), strip.text = element_text(size = 11),
+        legend.position = "top") +
+  labs(x = "longitude", y = "latitude") +
+  guides(fill = guide_legend(nrow = 3, byrow = TRUE))
+
+left5 <- plot_grid(plot_uncertainty1, plot_agreement1, plot_regime5, ncol = 1,
+                   labels = c("a", "b", "d"))
+middle5 <- plot_grid(p1_5 + facet_wrap(~resolution, ncol = 1), plot_stacked5,
+                     ncol = 1, rel_heights = c(0.7, 0.3), labels = c("c", "e"))
+plot_grid(left5, middle5, plot_raster5, ncol = 3, rel_widths = c(0.26, 0.26, 0.48),
+          labels = c("", "", "f"))
+```
+
 ```{r final_figure2, dependson= c("plot_uasa", "uasa_on_mapping_paradigm", "uasa_on_weights"), fig.height=1.5, fig.width=5.5}
 
 
@@ -3640,7 +3748,7 @@ p_disagree_exact <- ggplot(res_exact_all_sum, aes(k, frac_disagree_mean)) +
   geom_point(size = 2) +
   facet_grid(tau_percent~ resolution) +
   scale_x_continuous(breaks = 2:length(dataset_names)) +
-  labs(x = "Nº datasets in ensemble subset (k)",
+  labs(x = "Number of datasets in ensemble subset (k)",
        y = "Fraction of cells disagreeing") +
   theme_AP()
 
@@ -3672,6 +3780,44 @@ irrigation_mask_dt[, {
 \clearpage
 
 # Session information
+
+```{r source_data}
+
+# SOURCE DATA FOR THE MAIN-TEXT FIGURES ########################################
+# One workbook per figure, one sheet per panel, holding the values plotted.
+
+dir.create("source_data", showWarnings = FALSE)
+
+fig1c <- dt_pres[, .N, .(resolution, n_pos)][, frac := N / sum(N), by = resolution]
+fig1d <- fig1c[, .(absence = sum(frac[n_pos == 0]),
+                   contested = sum(frac[n_pos >= 1 & n_pos <= 8]),
+                   presence = sum(frac[n_pos >= 9])), resolution]
+
+writexl::write_xlsx(list(
+  "Fig1a" = as.data.frame(plot_uncertainty1$data),
+  "Fig1b" = as.data.frame(plot_agreement1$data),
+  "Fig1c" = as.data.frame(fig1c),
+  "Fig1d" = as.data.frame(fig1d),
+  "Fig1e" = as.data.frame(plot_stacked$data),
+  "Fig1f" = as.data.frame(tau_max_all[, .(lon, lat, resolution, tau_max_ha, tau_bin)])),
+  "source_data/Source_Data_Fig1.xlsx")
+
+writexl::write_xlsx(list(
+  "Fig4a" = as.data.frame(global_k),
+  "Fig4b" = as.data.frame(country_loss_by_k[, .(country, k, mean_share_lost = mean)]),
+  "Fig4c" = as.data.frame(collapse_profiles[, .(country, k, min, max, mean)])),
+  "source_data/Source_Data_Fig4.xlsx")
+
+writexl::write_xlsx(list(
+  "Fig6a" = as.data.frame(plot_heatmap$data),
+  "Fig6b" = as.data.frame(plot_breadbaskets$data),
+  "Fig6c" = as.data.frame(plot_mean_ET$data),
+  "Fig6d" = as.data.frame(plot_total_ET$data),
+  "Fig6e" = as.data.frame(plot_area$data)),
+  "source_data/Source_Data_Fig6.xlsx")
+
+list.files("source_data")
+```
 
 ```{r session_information}
 

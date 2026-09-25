@@ -1,8 +1,8 @@
-## ----setup, include=FALSE----------------------------------------------------------------------
+## ----setup, include=FALSE-----------------------------------------------------
 knitr::opts_chunk$set(echo = TRUE, dev = "pdf", cache = TRUE)
 
 
-## ----preliminary, warning=FALSE, message=FALSE, results = "hide"-------------------------------
+## ----preliminary, warning=FALSE, message=FALSE, results = "hide"--------------
 
 # ANALYSES SUPPORTING THE REPLY TO THE REVIEWERS ##############################
 ################################################################################
@@ -76,7 +76,7 @@ extreme_frac <- function(w, cols, zero_tol = zero_tol_02) {
 }
 
 
-## ----r11---------------------------------------------------------------------------------------
+## ----r11----------------------------------------------------------------------
 
 # Equator cell area (ha) per resolution ----------------------------------------
 
@@ -97,7 +97,7 @@ tau_tab <- data.table(
 knitr::kable(tau_tab, caption = "Detectability threshold tau as a percentage of the grid-cell area at the equator.")
 
 
-## ----r15_sameyear------------------------------------------------------------------------------
+## ----r15_sameyear-------------------------------------------------------------
 
 # Maps that share the 2005 reference year versus the full ensemble --------------
 
@@ -110,7 +110,7 @@ data.table(
                                   exist_union(wide, maps))))
 
 
-## ----r15_sizecontrol---------------------------------------------------------------------------
+## ----r15_sizecontrol----------------------------------------------------------
 
 # Recompute over every four-map combination to hold ensemble size fixed --------
 
@@ -127,7 +127,7 @@ data.table(
   percentile = c(NA, NA, NA, round(100 * mean(ev4 <= same_ev)), NA))
 
 
-## ----r15_directional---------------------------------------------------------------------------
+## ----r15_directional----------------------------------------------------------
 
 # Direction of disagreement: under real expansion, a recent (2015) map should
 # not record zero where an older (2000-2005) map detects irrigation.
@@ -146,7 +146,7 @@ data.table(
   sees_zero_where_older_detects_pct = round(100 * sapply(recent_t, pooled_blind)))
 
 
-## ----r21---------------------------------------------------------------------------------------
+## ----r21----------------------------------------------------------------------
 
 census_ev <- exist_union(wide, census)
 
@@ -163,7 +163,7 @@ data.table(
            "", "", ""))
 
 
-## ----r22---------------------------------------------------------------------------------------
+## ----r22----------------------------------------------------------------------
 
 any_pos <- function(cols) rowSums(as.matrix(wide[, ..cols]) > 0, na.rm = TRUE) > 0
 cP <- any_pos(census)
@@ -192,7 +192,7 @@ data.table(
   total_mha = round(sapply(c(census, rs), function(m) sum(wide[[m]])), 1))
 
 
-## ----r23---------------------------------------------------------------------------------------
+## ----r23----------------------------------------------------------------------
 
 provenance <- data.table(
   product = c("GMIA", "SPAM2010", "MIRCA2000", "MIRCA-OS", "GAEZ+2015", "GIAM"),
@@ -208,7 +208,7 @@ provenance <- data.table(
 knitr::kable(provenance, caption = "Variable extracted for each product (code_original_datasets.Rmd). Every product is reduced to its actual physical irrigated extent.")
 
 
-## ----r32---------------------------------------------------------------------------------------
+## ----r32----------------------------------------------------------------------
 
 Apres <- as.matrix(wide[, ..maps])
 wide[, agree_presence := rowSums(Apres > zero_tol_02 * 1e-6) == 10]
@@ -235,13 +235,13 @@ data.table(
             as.character(round(100 * mean(wide$rice_pos)))))
 
 
-## ----r32_countries-----------------------------------------------------------------------------
+## ----r32_countries------------------------------------------------------------
 
 knitr::kable(ag[, .N, country][order(-N)][1:5],
              caption = "Countries with the most cells where all ten datasets agree irrigation is present (0.2 deg).")
 
 
-## ----r314--------------------------------------------------------------------------------------
+## ----r314---------------------------------------------------------------------
 
 # Global reference -------------------------------------------------------------
 
@@ -267,7 +267,7 @@ res <- rbind(glob, res[order(-extreme_pct)])
 knitr::kable(res, caption = "Existential and extreme disagreement by country (0.2 deg).")
 
 
-## ----underdetermination------------------------------------------------------------------------
+## ----underdetermination-------------------------------------------------------
 
 # UNDERDETERMINATION COUNT #####################################################
 
@@ -296,7 +296,7 @@ knitr::kable(rbindlist(lapply(c(100, 500, 1000), underdet_fun)),
              complete global presence fields consistent with all ten maps.")
 
 
-## ----lca_functions-----------------------------------------------------------------------------
+## ----lca_functions------------------------------------------------------------
 
 # K-CLASS LATENT CLASS MODEL VIA EM ON AGGREGATED RESPONSE PATTERNS ############
 
@@ -396,7 +396,7 @@ lca_report_fun <- function(Y, label) {
 }
 
 
-## ----lca_run-----------------------------------------------------------------------------------
+## ----lca_run------------------------------------------------------------------
 
 # RUN AT BOTH DETECTION CONVENTIONS ############################################
 
@@ -404,7 +404,7 @@ fits_tau0   <- lca_report_fun(1L * (A > 0),    "tau = 0 (any positive area)")
 fits_tau500 <- lca_report_fun(1L * (A > 5e-4), "tau = 500 ha (1% of cell)")
 
 
-## ----us_test_aggregation, eval=FALSE-----------------------------------------------------------
+## ----us_test_aggregation, eval=FALSE------------------------------------------
 # 
 # # AGGREGATION OF THE US REGIONAL PRODUCTS (documentation; not run) #############
 # 
@@ -417,7 +417,7 @@ fits_tau500 <- lca_report_fun(1L * (A > 5e-4), "tau = 500 ha (1% of cell)")
 # }
 
 
-## ----us_test_metrics---------------------------------------------------------------------------
+## ----us_test_metrics----------------------------------------------------------
 
 # EXISTENTIAL DISAGREEMENT: REGIONAL PRODUCTS VS THE GLOBAL ENSEMBLE ###########
 
@@ -481,7 +481,7 @@ data.table(
                        dir_pct(us, "mirad17", "lanid17")))
 
 
-## ----us_test_structure-------------------------------------------------------------------------
+## ----us_test_structure--------------------------------------------------------
 
 # GEOGRAPHIC AND MAGNITUDE STRUCTURE OF THE LANID-MIRAD DISAGREEMENT ###########
 
@@ -518,7 +518,7 @@ for (yr in c("12", "17"))
     pair_exist(hpa[[paste0("mirad", yr)]], hpa[[paste0("aim",   yr)]])))
 
 
-## ----session_information-----------------------------------------------------------------------
+## ----session_information------------------------------------------------------
 
 sessionInfo()
 

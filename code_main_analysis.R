@@ -1,8 +1,8 @@
-## ----setup, include=FALSE----------------------------------------------------------------------------------------------------
+## ----setup, include=FALSE-----------------------------------------------------
 knitr::opts_chunk$set(echo = TRUE, dev = "pdf", cache = TRUE)
 
 
-## ----warning=FALSE, message=FALSE, results = "hide"--------------------------------------------------------------------------
+## ----warning=FALSE, message=FALSE, results = "hide"---------------------------
 
 # Load libraries ---------------------------------------------------------------
 
@@ -48,6 +48,7 @@ lapply(r_functions, source)
 # Set seed ---------------------------------------------------------------------
 
 seed <- 123
+set.seed(seed)
 
 # Load countries as sf (medium scale is a good balance) -----------------------
 
@@ -70,7 +71,7 @@ res_palette <- c("0.2deg" = "lightblue",
                  "1deg"   = "darkblue")
 
 
-## ----uasa--------------------------------------------------------------------------------------------------------------------
+## ----uasa---------------------------------------------------------------------
 
 # LOAD ALL DATASETS ############################################################
 
@@ -98,17 +99,6 @@ crop_native <- rast(crop_path)
 
 dt <- filter_long_dt_by_crop_mask_aggregated(dt = dt, crop_native = crop_native,
                                              rule = "any")
-
-country_level_irrigated_areas <- dt[, .(mha = sum(mha)), .(country, continent, dataset, resolution)]
-
-dt[, .(mha = sum(mha)), .(country, continent, dataset, resolution)] %>%
-  .[continent == "Europe",
-     .(spain_mha = sum(mha[country == "Spain"]),
-       europe_mha = sum(mha),
-       spain_share_pct = 100 * sum(mha[country == "Spain"]) / sum(mha)),
-     by = .(dataset, resolution)]
-
-fwrite(country_level_irrigated_areas, "country_level_irrigated_areas.csv")
 
 # DEFINE TAU GRID ##############################################################
 
@@ -271,7 +261,7 @@ mat_long <- melt(mat, id.vars = c("resolution", "tau", "exclusion"),
                  variable.name = "agreement", value.name = "frac_value")
 
 
-## ----plot_uasa, dependson="uasa", fig.height=3, fig.width=3------------------------------------------------------------------
+## ----plot_uasa, dependson="uasa", fig.height=3, fig.width=3-------------------
 
 # PREPARE DATA TO PLOT UNCERTAINTY ##############################################
 
@@ -283,9 +273,9 @@ mat_sum <- mat_long[, .(frac_mean = mean(frac_value, na.rm = TRUE),
                         frac_upr = quantile(frac_value, 0.975, na.rm = TRUE)),
                     .(tau, agreement)]
 
-# Get values at tau = 0, 1, 10, 500, 1000, 1600, 2000, 5000, 10000, 12000 ------
+# Get values at tau = 0, 1, 10, 500, 1000, 1600, 2000, 5000, 10000, 12400 ------
 
-target_tau <- c(0, 1, 10, 500, 1000, 1600, 2000, 5000, 10000, 12000)
+target_tau <- c(0, 1, 10, 500, 1000, 1600, 2000, 5000, 10000, 12400)
 
 mat_sum[, {dt_sub <- .SD
 idx <- sapply(target_tau, function(x) {
@@ -356,14 +346,6 @@ plot_agreement1 <- mat_sum[agreement %in% c("share_existence", "share_marginal")
 
 plot_agreement1
 
-# Around tau > 10^4 ha, the existential and marginal components intersect. That 
-# intersection has a clear conceptual meaning:
-# -It is the tolerance level at which disagreement about whether irrigation exists
-# at all becomes less dominant than disagreement about how much irrigation exists.
-# -Still small relative to grid-cell area. 1000 ha is only 2–3% of a 0.2º grid cell. 
-# That makes it a conservative tolerance as we are not allowing massive within-cell 
-# divergence.
-
 # SENSITIVITY ANALYSIS #########################################################
 
 # Sobol' indices ---------------------------------------------------------------
@@ -428,7 +410,7 @@ c1 <- ggplot(mat[1:N, c("tau", "frac_disagree")],
 c1
 
 
-## ----all_maps, dependson=c("uasa", "plot_uasa"), fig.height=1.5, fig.width=5.8-----------------------------------------------
+## ----all_maps, dependson=c("uasa", "plot_uasa"), fig.height=1.5, fig.width=5.8----
 
 # PLOT DATASETS #################################################################
 
@@ -458,7 +440,7 @@ dt[resolution == "0.2deg"] %>%
 
 
 
-## ----merge_uasa, dependson="plot_uasa", fig.height=3.5, fig.width=5.5--------------------------------------------------------
+## ----merge_uasa, dependson="plot_uasa", fig.height=3.5, fig.width=5.5---------
 
 # MERGE UA/SA PLOTS #############################################################
 
@@ -468,7 +450,7 @@ bottom <- plot_grid(a1, b1, c1, ncol = 3, rel_widths = c(0.5, 0.25, 0.25), label
 plot_grid(top, bottom, ncol = 1)
 
 
-## ----effects_coarsening, dependson="uasa", fig.height=1.8, fig.width=1.8-----------------------------------------------------
+## ----effects_coarsening, dependson="uasa", fig.height=1.8, fig.width=1.8------
 
 # DOES ZOOMING OUT REDUCE DISAGREEMENT? #########################################
 
@@ -539,29 +521,15 @@ p3
 
 
 
-## ----plot_effects_resolution, dependson="effects_coarsening", fig.height=1.8, fig.width=5.3----------------------------------
+## ----plot_effects_resolution, dependson="effects_coarsening", fig.height=1.8, fig.width=5.3----
 
 # Merge -------------------------------------------------------------------------
 
 plot_grid(p1, p2, p3, ncol = 3, labels = "auto")
 
-# Increasing spatial aggregation from 0.2 to 1 (25x coarsening) reduces
-# existential disagreement by c20 percentage points at near-zero
-# thresholds. this effect vanishes around tau = 300–500 ha, beyond which
-# aggregation increases disagreement. At higher thresholds disagreement is
-# greater at 1 than at 0.2. Coarse-scale aggregation can
-# amplify rather than resolve structural spatial inconsistencies between datasets.
-
-# These results refut the criticism of "if you zoom out, the maps converge".
-
-# ALSO: Increasing cell area by a factor of 25 (0.2 to 1) yields an elasticity
-# of approximately -0.07 at tau =  0, implying that a 1% increase in spatial
-# aggregation reduces disagreement by only 0.07%. Elasticity approaches zero
-# at moderate thresholds and becomes positive at higher thresholds.
 
 
-
-## ----uasa_on_mapping_paradigm, dependson = "uasa", echo=FALSE, fig.height=3, fig.width=3-------------------------------------
+## ----uasa_on_mapping_paradigm, dependson = "uasa", echo=FALSE, fig.height=3, fig.width=3----
 
 # MAPPING PARADIGM EXCLUSION UA/SA ##############################################
 
@@ -638,7 +606,6 @@ tau_results <- rbindlist(
       use_ds <- setdiff(ds_res, excl_ds)
       if (length(use_ds) < 2L) return(NULL)
 
-      # taus used for THIS (resolution, exclusion-group)
       taus_ha <- unique(mat_res[exclusion == excl_grp, tau])
       taus_mha <- taus_ha * 1e-6
 
@@ -834,7 +801,7 @@ c2 <- ggplot(mat[1:N, c("tau", "frac_disagree")],
 c2
 
 
-## ----merge_dataset_classes, fig.height=3.8, fig.width=5.5--------------------------------------------------------------------
+## ----merge_dataset_classes, fig.height=3.8, fig.width=5.5---------------------
 
 # MERGE UA/SA PLOTS #############################################################
 
@@ -844,7 +811,7 @@ bottom <- plot_grid(a2, b2, c2, ncol = 3, rel_widths = c(0.4, 0.3, 0.3), labels 
 plot_grid(top, bottom, ncol = 1)
 
 
-## ----uasa_on_weights, dependson = "uasa", echo=FALSE, fig.height=3, fig.width=3----------------------------------------------
+## ----uasa_on_weights, dependson = "uasa", echo=FALSE, fig.height=3, fig.width=3----
 
 # UA/SA ON THE WEIGHTING SCHEME #################################################
 
@@ -928,11 +895,11 @@ tau_results <- rbindlist(
         # if only one dataset left, skip --------------------------------------
         if (length(use_ds) < 2L) return(NULL)
 
-        # design rows for THIS (resolution, scenario) -------------------------
+        # design rows for this (resolution, scenario) -------------------------
         mat_scn <- unique(mat_res[exclusion == scn, .(tau, weight)])
         if (nrow(mat_scn) == 0L) return(NULL)
 
-        # reshape to wide ONCE per (res, scenario) ----------------------------
+        # reshape to wide oince per (res, scenario) ----------------------------
         dt_res_wide <- dcast(
           dt_res_long[dataset %in% use_ds],
           lon + lat + country + code + continent ~ dataset,
@@ -1153,7 +1120,7 @@ d3 <- ggplot(mat[1:N, c("weight", "frac_disagree")],
 d3
 
 
-## ----plot_weights, dependson="uasa_on_weights", fig.height=3.8, fig.width=5.5------------------------------------------------
+## ----plot_weights, dependson="uasa_on_weights", fig.height=3.8, fig.width=5.5----
 
 # MERGE UA/SA PLOTS #############################################################
 
@@ -1163,7 +1130,7 @@ bottom <- plot_grid(a3, b3, c3, d3, ncol = 4, rel_widths = c(0.35, 0.25, 0.2, 0.
 plot_grid(top, bottom, ncol = 1)
 
 
-## ----AAI_vs_AEI, dependson="uasa", fig.height=3, fig.width=3-----------------------------------------------------------------
+## ----AAI_vs_AEI, dependson="uasa", fig.height=3, fig.width=3------------------
 
 # MAPPING PARADIGM EXCLUSION UA/SA ##############################################
 
@@ -1238,11 +1205,11 @@ tau_results <- rbindlist(
       use_ds <- setdiff(ds_res, excl_ds)
       if (length(use_ds) < 2L) return(NULL)
       
-      # taus used for THIS (resolution, exclusion-group)
+      # taus used for thsiu (resolution, exclusion-group)
       taus_ha <- unique(mat_res[exclusion == excl_grp, tau])
       taus_mha <- taus_ha * 1e-6
       
-      # ---- compute A_min/A_max ONCE per exclusion group ----
+      # ---- compute A_min/A_max once per exclusion group ----
       dt_w <- dt_res_wide_all[, c(idcols, use_ds), with = FALSE]
       
       dt_w[, `:=`(A_min = do.call(pmin, c(.SD, list(na.rm = TRUE))),
@@ -1379,7 +1346,7 @@ plot_agreement
 ind <- sobol_indices(matrices = matrices, N = N, params = params, Y
                      = mat[, frac_disagree], R = R, boot = TRUE)
 
-plot_indices2 <- plot(ind) +
+plot_indices_aai <- plot(ind) +
   theme_AP() +
   labs(x = "", y = "Fraction of variance") +
   scale_x_discrete(labels = c(exclusion = "exclusion",
@@ -1388,13 +1355,13 @@ plot_indices2 <- plot(ind) +
                    guide = guide_axis(n.dodge = 2)) +
   theme(legend.position = c(0.3, 0.8))
 
-plot_indices2
+plot_indices_aai
 
 # SCATTERPLOTS OF OUTPUT AGAINS INTPUT #########################################
 
 label_map <- setNames(new_dataset_names, dataset_names)
 
-a2<- ggplot(mat[!exclusion == "all", c("exclusion", "frac_disagree")],
+a_aai<- ggplot(mat[!exclusion == "all", c("exclusion", "frac_disagree")],
             aes(exclusion, frac_disagree)) +
   geom_boxplot() +
   stat_summary_bin(fun = "mean", geom = "point",
@@ -1404,9 +1371,9 @@ a2<- ggplot(mat[!exclusion == "all", c("exclusion", "frac_disagree")],
   theme_AP() +
   labs(x = "exclusion", y = "Fraction disagree")
 
-a2
+a_aai
 
-b2 <- ggplot(mat[1:N, c("resolution", "frac_disagree")],
+b_aai <- ggplot(mat[1:N, c("resolution", "frac_disagree")],
              aes(resolution, frac_disagree)) +
   geom_boxplot() +
   scale_x_discrete(labels = c(`0.2deg` = "0.2º",
@@ -1418,9 +1385,9 @@ b2 <- ggplot(mat[1:N, c("resolution", "frac_disagree")],
   theme_AP() +
   labs(x = "resolution", y = "")
 
-b2
+b_aai
 
-c2 <- ggplot(mat[1:N, c("tau", "frac_disagree")],
+c_aai <- ggplot(mat[1:N, c("tau", "frac_disagree")],
              aes(tau, frac_disagree)) +
   geom_point(size = 0.1, alpha = 0.1) +
   stat_summary_bin(fun = "mean", geom = "point",
@@ -1430,33 +1397,23 @@ c2 <- ggplot(mat[1:N, c("tau", "frac_disagree")],
   scale_x_log10(labels = label_log(digits = 2)) +
   labs(x = expression(tau~"(ha)"), y = "")
 
-c2
+c_aai
 
 
-## ----AAI_vs_AEI_plot, fig.height=3.8, fig.width=5.5, dependson="AAI_vs_AEI"--------------------------------------------------
+## ----AAI_vs_AEI_plot, fig.height=3.8, fig.width=5.5, dependson="AAI_vs_AEI"----
 
 # MERGE UA/SA PLOTS #############################################################
 
-top <- plot_grid(plot_uncertainty, plot_agreement, plot_indices2,
+top <- plot_grid(plot_uncertainty, plot_agreement, plot_indices_aai,
                  ncol = 3, labels = "auto", rel_widths = c(0.4, 0.3, 0.3))
-bottom <- plot_grid(a2, b2, c2, ncol = 3, rel_widths = c(0.4, 0.3, 0.3), labels = "d")
+bottom <- plot_grid(a_aai, b_aai, c_aai, ncol = 3, rel_widths = c(0.4, 0.3, 0.3), labels = "d")
 plot_grid(top, bottom, ncol = 1)
 
 
-## ----tau_max, dependson="uasa"-----------------------------------------------------------------------------------------------
+## ----tau_max, dependson="uasa"------------------------------------------------
 
 # COMPUTE TAU MAX ##############################################################
 ################################################################################
-
-# Tau max is the largest irrigation threshold at which at least one dataset
-# classifies the cell as essentially unirrigated  while another classifies
-# it as irrigated. Tau max thus quantifies how large the ontological disagreement
-# on irrigation is. We also set NA to two cases:
-
-# - Universally non-irrigated cells: all datasets report areas <= threshold.
-# - Universally irrigated cells: all datasets report areas >threshold.
-
-# NA cells are cells for which there is agreement irrigation exists or it is absent.
 
 ## Compute tau_max_results -----------------------------------------------------
 
@@ -1473,7 +1430,7 @@ tau_max_results <- rbindlist(
     zero_tol_ha <- switch(res,
       "0.2deg" = 500, # 1% of cell at 0.2°
       "0.4deg" = 2000, # 1% of cell at 0.4°
-      "1deg" = 12000, # 1% of cell at 1°
+      "1deg" = 12400, # 1% of cell at 1°
       stop("Unknown resolution: ", res))
 
     rbindlist(
@@ -1536,7 +1493,7 @@ country_to_continent(tau_max_results)
 tau_max_all <- tau_max_results[scenario == "all"]
 
 
-## ----define_plots_taumax, dependson="tau_max"--------------------------------------------------------------------------------
+## ----define_plots_taumax, dependson="tau_max"---------------------------------
 
 # DEFINE PLOTS TAU MAX ##########################################################
 
@@ -1545,7 +1502,7 @@ tau_max_all <- tau_max_results[scenario == "all"]
 tau_max_results[, det_thresh:= fcase(
   resolution == "0.2deg", 500,
   resolution == "0.4deg", 2000,
-  resolution == "1deg", 12000)]
+  resolution == "1deg", 12400)]
 
 tau_max_results[, tau_bin:= fcase(
   is.na(tau_max_ha), "Agreement",
@@ -1561,6 +1518,10 @@ tau_max_results[, tau_bin:= factor(tau_bin,levels = c("Agreement",
                                                        "High disagreement",
                                                        "Extreme disagreement"),
                                     ordered = TRUE)]
+
+# Full-ensemble scenario only (the leave-one-out scenarios are used elsewhere) -
+
+tau_max_all <- tau_max_results[scenario == "all"]
 
 # Proportion of cells disagreeing at 1% threshold-------------------------------
 
@@ -1605,11 +1566,11 @@ plot_ecdf
 
 # How much of the world is perfectably detectable vs fundamentally ambiguous?
 
-tau_max_results[, .N, by = .(resolution, tau_bin)] %>%
+tau_max_all[, .N, by = .(resolution, tau_bin)] %>%
 .[, frac:= N / sum(N), by = resolution] %>%
   print()
 
-plot_stacked <- tau_max_results[, .N, by = .(resolution, tau_bin)] %>%
+plot_stacked <- tau_max_all[, .N, by = .(resolution, tau_bin)] %>%
   .[, frac := N / sum(N), by = resolution] |>
   ggplot(aes(resolution, frac, fill = tau_bin)) +
   geom_col() +
@@ -1641,7 +1602,7 @@ plot_box <- ggplot(tau_max_results[!is.na(tau_max_ha) & tau_max_ha > 0],
 plot_box
 
 
-## ----merge_tau_max, dependson=c("tau_max", "define_plots_taumax"), fig.height=3, fig.width=5---------------------------------
+## ----merge_tau_max, dependson=c("tau_max", "define_plots_taumax"), fig.height=3, fig.width=5----
 
 # MERGE TAU MAX PLOTS ###########################################################
 
@@ -1652,11 +1613,11 @@ top <- plot_grid(plot_ecdf, plot_stacked, plot_box, ncol = 1,
 top
 
 
-## ----plot_map, dependson=c("tau_max", "merge_tau_max", "define_plots_taumax")------------------------------------------------
+## ----plot_map, dependson=c("tau_max", "merge_tau_max", "define_plots_taumax")----
 
 # The map #######################################################################
 
-plot_raster <- ggplot(tau_max_results, aes(lon, lat, fill = tau_bin)) +
+plot_raster <- ggplot(tau_max_all, aes(lon, lat, fill = tau_bin)) +
   geom_raster() +
   coord_equal(expand = FALSE) +
   facet_wrap(~ resolution, ncol = 1) +
@@ -1673,14 +1634,14 @@ plot_raster <- ggplot(tau_max_results, aes(lon, lat, fill = tau_bin)) +
 plot_raster
 
 
-## ----merge_plot_tau_max_map, dependson=c("plot_map", "merge_tau_max"), fig.width=5.5-----------------------------------------
+## ----merge_plot_tau_max_map, dependson=c("plot_map", "merge_tau_max"), fig.width=5.5----
 
 # MERGE PLOTS ###################################################################
 
 plot_grid(top, plot_raster, rel_widths = c(0.3, 0.7), ncol = 2, labels = c("", "d"))
 
 
-## ----datasets_tau_max, dependson="tau_max", fig.height=1.5, fig.width=5------------------------------------------------------
+## ----datasets_tau_max, dependson="tau_max", fig.height=1.5, fig.width=5-------
 
 # WHICH DATASETS DRIVE DEEP DISAGREEMENT? ---------------------------------------
 
@@ -1695,12 +1656,6 @@ loo_stats_full <- tau_max_results[, .(
   .[order(-p90_tau)]
 
 loo_stats_full
-
-# In half of all grid cells worldwide, at least one dataset reports >=1000 ha
-# of irrigation while another reports none. Removing most datasets does not
-# change anything. Removing GIAM, Nagaraj, LUH2 and GRIPC drops the median disagreement
-# and the extreme values, as they particularly increase existential contradictions
-# in the upper half of the distribution.
 
 # In which regions is each dataset structurally responsible for
 # deep existential contradictions? -----------------------------------------------
@@ -1745,11 +1700,6 @@ table(influence_matrix$n_datasets)
 # 2: partial overlap.
 # 3: same hotspot amplified by all three.
 
-# Since there are zero cells where two datasets simultaneously aplify deep
-# disagreement (> 1000 ha) or all three do, it means that their influence is
-# spatially distinct. 16,511 cells show strong amplification but always due
-# to exactly one dataset.
-
 # Where does amplification concentrate? ----------------------------------------
 
 regional_amp <- tau_delta[resolution == "0.2deg",
@@ -1760,15 +1710,6 @@ regional_amp <- tau_delta[resolution == "0.2deg",
 
 
 regional_amp
-# Table shows which continents each dataset most strongly affects:
-# - Europe: GIAM dominates existential disagreement in Europe, LUH2 barely affects it.
-# - Asia: all three datasets contribute, LUH2 contributes less existential disagreement
-# - Ocenia: GIAM contributes the largest existential disagreement.
-# - Americas: Nagaraj.
-# - Africa: Overall amplification much lower, all contribute equally.
-# So overall there is no global problem dataset! And since they all show
-# median delta of zero everywhere, these datasets do not globally modify the
-# disagreement but create region-specific deep contradictions.
 
 ggplot(regional_amp, aes(scenario, share_strong)) +
   geom_bar(stat = "identity") +
@@ -1790,7 +1731,7 @@ influence_matrix[, dominant := fifelse(giam, "GIAM",
 table(influence_matrix$dominant)
 
 
-## ----tau_weighted, dependson=c("uasa", "tau_max"), fig.height=2, fig.width=2.3-----------------------------------------------
+## ----tau_weighted, dependson=c("uasa", "tau_max"), fig.height=2, fig.width=2.3----
 
 # DETECTABILITY OF IRRIGATED AREA ACROSS MAPS ###################################
 ################################################################################
@@ -1828,25 +1769,9 @@ frac_cells_nonid
 
 summary(dt2$tau_max_ha)
 
-# Minimum = 398 ha, the detectability threshold for 0.2. No disagreement below it.
-#
-# Median disagreement (50%) is eight times the detectability threshold (400 ha)
-# 75% of disagreeing cells exceed 2.5x detectability.
-# Half exceed 8x detectability
-
-# Even after imposing a conservative 1% rule some cells show contradictions at
-# tens of thousands of hectares; these are large irrigation landscapes, not
-# fragmented patches.
-
-# Existential contradictions occur at scales that are agronomically and
-# hydrologically meaningful and they are not confined to marginal lands. Include
-# cells where irrigation is either extensive or completely absent depending on
-# the dataset.Ddisagreement is not about "how much" irrigation exists but about
-# whether large irrigation systems exist at all in certain locations.
 
 
-
-## ----weighted, dependson="tau_weighted"--------------------------------------------------------------------------------------
+## ----weighted, dependson="tau_weighted"---------------------------------------
 
 # WEIGHTED: CELLS WITH LARGER IRRIGATION COUNT MORE #############################
 # QUESTION: HOW MUCH IRRIGATED LAND LIES IN DISAGREEMENT? ----------------------
@@ -1882,9 +1807,6 @@ area_nonid <- rbindlist(lapply(new_dataset_names, function(d) {
 }))
 
 area_nonid
-
-# Depending on dataset, between 50-70% of all global irrigated areas
-# lie in areas where we do not even agree on whether there is irrigation at all.
 
 # How much tolerance do we need to make datasets agree?-------------------------
 
@@ -1928,31 +1850,8 @@ tau_diag <- rbindlist(lapply(new_dataset_names, function(d) {
 
 tau_diag
 
-# tau_50 ranges from 8,000 to 16,000 ha.
-# tau_80 is 25,000–40,000 ha.
-# tau90 is often 31,000–40,000 ha.
-#
-# At 0.2° resolution (40,000 ha per cell):
-# tau_50 equals 12,000–16,000 ha; that is 30–40% of the grid cell.
-# tau_90 equals 30,000–40,000 ha; most of the grid cell area.
-#
-# That means that Tto reconcile 90% of irrigated area in disagreeing cells one
-# must tolerate differences approaching the size of an entire grid cell.
 
-# area_share_1000: Under a tolerance of 1000 ha, only 0.6%–2.7% of irrigated area
-# in disagreeing cells becomes identifiable.
-
-# PARAGRAPH?
-# Area-weighted quantiles of tau_maxreveal that resolving even half of irrigated
-# area located in disagreeing cells would require tolerating discrepancies of
-# 8,000–16,000 ha. resolving 90% would require accepting differences
-# exceeding 30,000 ha in most datasets. Under a tolerance of 1,000 ha,
-# less than 3% of irrigated area in disagreeing cells becomes identifiable.
-# These values indicate that disagreement persists at scales corresponding to
-# substantial irrigation systems rather than marginal patches.
-
-
-## ----country_level, dependson="tau_weighted"---------------------------------------------------------------------------------
+## ----country_level, dependson="tau_weighted"----------------------------------
 
 # DOES THE DIFFERENT DATASETS IDENTIFY THE SAME TOP IRRIGATION HOTSPOTS? ########
 
@@ -2016,30 +1915,9 @@ jaccard_results[, .(min_jaccard = min(jaccard),
                     mean_jaccard = mean(jaccard),
                     max_jaccard = max(jaccard))]
 
-# results:
-# 1: both datasets identify the same hotspots
-# 0: datasets disagree completely
-# 0.5: half overlap, half disagreement
-
-# No pair of global irrigation datasets agrees strongly on where
-# irrigation hotspots are.
-
-# Weak agreement (0.35 - 0.45):
-# -----------------------------
-# one dataset says "this is a core irrigated region",
-# the other dataset says "no, it is not".
-
-# Moderate agreement (0.5-0.65)
-# -------------------------------
-# one third to one half of hotspots do not overlap
-
-# High agreement (0.7 - 0.8)
-# -------------------------------
-# High agreement only between specific subsets because of shared lineage 
-# (GMIA and Meier; MIRCA2000 and Meier, etc)
 
 
-## ----national_rankings, dependson=c("tau_weighted", "country_level")---------------------------------------------------------
+## ----national_rankings, dependson=c("tau_weighted", "country_level")----------
 
 # NATIONAL RANKINGS USING ALL CELLS #############################################
 
@@ -2082,7 +1960,7 @@ topN_overlap_ident <- compute_topN_overlap(country_totals_ident,
 topN_overlap_ident[order(-jaccard_topN)]
 
 
-## ----rankings_change, dependson=c("national_rankings", "country_level"), fig.width=4-----------------------------------------
+## ----rankings_change, dependson=c("national_rankings", "country_level"), fig.width=4----
 
 # HOW DO RANKINGS CHANGE WHEN NON-IDENTIFIABLE CELLS ARE MASKED? ################
 
@@ -2164,35 +2042,14 @@ p_topN <- ggplot(topN_long, aes(x = jaccard_topN, y = pair)) +
 p_topN
 
 
-## ----merge, dependson="rankings_change", fig.width=5.5-----------------------------------------------------------------------
+## ----merge, dependson="rankings_change", fig.width=5.5------------------------
 
 # MERGE #########################################################################
-
-# (a) Spearman rank correlation of national total irrigated area rankings for all 
-# pairwise combinations of datasets. Black points show correlations computed across 
-# all grid cells, while red points show correlations restricted to identifiable 
-# cells (i.e., excluding cells where datasets fundamentally disagree on the 
-# presence of irrigation). Correlations are generally high (0.7–1.0), 
-# indicating broad agreement in country-level rankings. In some cases removing
-# disputed cells increases the correlation (red dot to the right of black dot), 
-# while in others it does not (red dot to the left of black dot)
-# 
-# (b) Jaccard similarity of the top 20 irrigated countries for each dataset pair. 
-# Black points again denote results using all cells and red points identifiable cells 
-# only. Most of the time focusing only on identifiable cells increases the
-# similarity; meaning that the top 20 become more similar across datasets. In other 
-# words, once disputed cells are removed there is a more coherent "core" of 
-# globally dominant irrigation countries. Possibly this is because the strongest
-# disagreement disproportionately affect marginal or mid-rank countries that
-# occassionally enter or leave the top 20 depending on dataset.
-
-# SO: removing disagreeing cells stabilizes who belongs in the top twenty, but not
-# necessarily the full ranking hierarchy across al coutnries.
 
 plot_grid(p_rankcorr, p_topN, ncol = 2, labels = "auto")
 
 
-## ----shift_country_ranks, dependson=c("rankings_change", "national_rankings"), fig.height=5.4, fig.width=5-------------------
+## ----shift_country_ranks, dependson=c("rankings_change", "national_rankings"), fig.height=5.4, fig.width=5----
 
 # SHIFT IN COUNTRY RANKS ########################################################
 
@@ -2220,13 +2077,6 @@ rank_shift_stats <- rank_change_clean[, .(share_ge_1  = mean(abs_shift >= 1),
                                           share_ge_50 = mean(abs_shift >= 50))]
 
 rank_shift_stats
-
-# 98.4% of country–dataset combinations change rank by at least 1 position.
-# No country keeps the same rank once we enforce identifiability.
-#
-# 90% of countries move by at least 5 rank positions
-#
-# 71% of country–dataset combinations move by 10 ranks or more
 
 # FOCUS ON THE SO-CALLED "TOP IRRIGATORS" #####################################
 
@@ -2274,27 +2124,6 @@ rank_focus_summary <- rank_focus[!is.na(rank_ident), .(median_shift = median(ran
 focus_countries <- top10_median$country
 rank_focus_summary[country %in% focus_countries]
 
-# Positive rank shift: worse rank if only confirmed cells are accounted for.
-# Negative rank shift: better rank if only confirmed cells are accounted for.
-
-# - median_shift: median of rank_shift across datasets.
-# - max_drop: maximum worsening (largest positive rank_shift).
-# - max_rise: maximum improvement (most negative rank_shift).
-# - share_drop5: share of dataset cases with rank_shift >= 5.
-# - share_drop10: share with rank_shift >= 10.
-
-# VIETNAM, BANGLADESH, THAILAND, INDONESIA: in 90% of cases, Vietnam's rank gets 
-# at least 10 places worse. Median drop is c. 40 places. Bangladesh, Indonesia, 
-# Thailand show similar pattern; median shifts of 26-27 ranks and 90% of cases 
-# with drops larger than 90 ranks.
-
-# CHINA, INDIA, PAKISTAN, USA: Global rank is invariant to whether we use all cells
-# or only agreement cells. Irrigated area dominance is robust.
-
-# ITALY, EGYPT, UZBEKISTAN, IRAQ, SPAIN, KAZAKHSTAN: they
-# improve their rank when we restrict to confirmed cells; because when we remove
-# ambiguous cells in other countries, these countries become more prominent.
-
 # Focus on the countries whose ranking drops the most --------------------------
 
 rank_focus_summary[order(-median_shift)][1:number_countries]
@@ -2322,27 +2151,9 @@ plot_shift_ranks <- rank_focus[country %in% focus_countries] %>%
 
 plot_shift_ranks
 
-# Dashed (red) line much lower than solid (black)
-# - country drops in rank when ambiguity is removed
-# - it looks large only because of non-identifiable cells
-#
-# Red equals black
-# - rank is robust to identifiability
-# - irrigation signal is spatially coherent
-#
-# Red above black
-# - country rises in rank when ambiguity is removed
-# - it was previously masked by others’ ambiguous irrigation
-
-# If Red and black lines cross across datasets:
-# The ordering of countries changes
-# Rankings are dataset-dependent
-# There is no stable hierarchy
-# Crossings are visual proof of rank instability.
 
 
-
-## ----plot_tileplot, dependson="tau_weighted", fig.height=2.7, fig.width=3.5--------------------------------------------------
+## ----plot_tileplot, dependson="tau_weighted", fig.height=2.7, fig.width=3.5----
 
 # COMPUTE AREA RETAINED AND LOST OF TOP 20 COUNTRIES ############################
 
@@ -2385,7 +2196,7 @@ plot_tileplot <- ggplot(country_loss, aes(dataset, country_f, fill = share_lost)
 plot_tileplot
 
 
-## ----fraction_lost_k, dependson="uasa", fig.height=2, fig.width=3------------------------------------------------------------
+## ----fraction_lost_k, dependson=c("uasa", "shift_country_ranks"), fig.height=2, fig.width=3----
 
 # COLLAPSE ASSESSMENT ACROS A CONTINUUM OF AGREEMENT ############################
 
@@ -2396,9 +2207,9 @@ dt_share_lost <- dcast(dt, lon + lat + country + code + continent + resolution ~
 
 zero_tol_mha_fun <- function(res) {
   switch(res,
-    "0.2deg" = 400  / 1e6, # 0.0004 Mha
-    "0.4deg" = 1600 / 1e6, # 0.0016 Mha
-    "1deg" = 10000 / 1e6,  # 0.01 Mha
+    "0.2deg" = 500   / 1e6, # 0.0005 Mha (1% of the cell at the equator)
+    "0.4deg" = 2000  / 1e6, # 0.002 Mha
+    "1deg" = 12400  / 1e6,  # 0.0124 Mha
     stop("Unknown resolution: ", res)
   )
 }
@@ -2411,7 +2222,7 @@ dt_pres <- copy(dt_share_lost)
 
 dt_pres[, (dataset_names) := {
     tol_mha <- zero_tol_mha_fun(resolution[1])
-    lapply(.SD, function(x) as.integer(x >= tol_mha))
+    lapply(.SD, function(x) as.integer(x > tol_mha))
     },
     resolution,
     .SDcols = dataset_names]
@@ -2468,13 +2279,14 @@ plot_global_k
 
 # COUNTRY-LEVEL COLLAPSE PROFILES ###############################################
 
-# Optional: keep only countries with mean loss < 1 at k=5
+# Top twenty irrigation hotspots = the twenty countries with the lowest median
+# rank across datasets (top10_median, the same set as in the rank-shift figure)
 
-collapse_profiles <- country_loss_by_k[country %in% top10_all$country] %>%
+collapse_profiles <- country_loss_by_k[country %in% top10_median$country] %>%
   .[, allowed_disagree:= 10 - k]
 
 # Under unanimity 
-tmp <- collapse_profiles[k == 10 & country %in% top10_all$country] %>%
+tmp <- collapse_profiles[k == 10 & country %in% top10_median$country] %>%
   .[order(-mean)]
 
 tmp
@@ -2487,7 +2299,7 @@ tmp[, .(n_above_90 = sum(mean > 0.9),
         pct_above_50 = 100 * mean(mean > 0.5))]
 
 # Under the most permissive criteria (5/10)
-collapse_profiles[k == 5 & country %in% top10_all$country] %>%
+collapse_profiles[k == 5 & country %in% top10_median$country] %>%
   .[order(-mean)]
 
 plot_collapse_profiles <- ggplot(collapse_profiles, aes(k, mean, group = country,
@@ -2514,7 +2326,7 @@ plot_curves_country <- ggplot(country_loss_by_k, aes(mean, color = factor(k), gr
 plot_curves_country
 
 
-## ----merge_k, dependson="fraction_lost_k", fig.height=2.8, fig.width=5.5-----------------------------------------------------
+## ----merge_k, dependson="fraction_lost_k", fig.height=2.8, fig.width=5.5------
 
 # MERGE ########################################################################
 
@@ -2524,7 +2336,7 @@ plot_grid(left, plot_collapse_profiles, ncol = 2, labels = c("", "c"),
           rel_widths = c(0.35, 0.65))
 
 
-## ----plot_agreement, dependson="fraction_lost_k", fig.height=1.5, fig.width=5.5----------------------------------------------
+## ----plot_agreement, dependson="fraction_lost_k", fig.height=1.5, fig.width=5.5----
 
 # PLOTS SHOWING K-OF-10 AGREEMENT ###############################################
 
@@ -2620,7 +2432,7 @@ plot_grid(p1, p2, ncol = 2, rel_widths = c(0.7, 0.3), labels = "auto")
 
 
 
-## ----plot_agreement2, dependson="plot_agreement", fig.height=2, fig.width=2--------------------------------------------------
+## ----plot_agreement2, dependson="plot_agreement", fig.height=2, fig.width=2----
 
 # Plot: consensus regime plot --------------------------------------------------
 
@@ -2648,7 +2460,7 @@ plot_regime <- ggplot(dt_regime, aes(resolution, frac, fill = regime)) +
 plot_regime
 
 
-## ----earthstat_data, eval=FALSE----------------------------------------------------------------------------------------------
+## ----earthstat_data, eval=FALSE-----------------------------------------------
 # 
 # # CODE TO RETRIEVE DATA FROM EARTHSTAT AND PRODUCE CROP DATASETS ###############
 # 
@@ -2720,12 +2532,18 @@ plot_regime
 #   agree_dt <- copy(agree_all)[resolution == res_label, .(lon, lat, n_pos)]
 #   agree_dt <- unique(agree_dt)
 # 
-#   dup_check <- agree_dt[, .N, by = .(lon, lat)][N > 1]
+#   # Join on the template cell index, not on raw lon/lat doubles: the raster
+#   # centres and the harmonized CSV coordinates differ in the last binary digit
+#   # at 0.2 and 0.4 degrees, so an exact lon/lat key matched only ~5% of cells.
+#   agree_dt[, cell := cellFromXY(template_r, cbind(lon, lat))]
+# 
+#   dup_check <- agree_dt[, .N, by = cell][N > 1]
 #   if (nrow(dup_check) > 0) {
-#     stop("Duplicated lon/lat rows in agreement table for resolution ", res_label)
+#     stop("Duplicated cells in agreement table for resolution ", res_label)
 #   }
 # 
-#   setkey(agree_dt, lon, lat)
+#   agree_dt <- agree_dt[, .(cell, n_pos)]
+#   setkey(agree_dt, cell)
 # 
 #   ##############################################################################
 #   # STEP 1: HARMONIZE EACH CROP TO THIS RESOLUTION
@@ -2775,7 +2593,8 @@ plot_regime
 # 
 #     dt_crop <- dt_crop[!is.na(production_tons) & production_tons > 0]
 # 
-#     setkey(dt_crop, lon, lat)
+#     dt_crop[, cell := cellFromXY(template_r, cbind(lon, lat))]
+#     setkey(dt_crop, cell)
 #     dt_crop <- agree_dt[dt_crop]
 #     dt_crop[is.na(n_pos), n_pos := 0L]
 # 
@@ -2864,7 +2683,7 @@ plot_regime
 # }
 
 
-## ----earthstat_crop_heatmap, fig.height=3.3, fig.width=3.7-------------------------------------------------------------------
+## ----earthstat_crop_heatmap, fig.height=3.3, fig.width=3.7--------------------
 
 # PLOT HEATMAP OF CROPS ########################################################
 
@@ -2943,24 +2762,12 @@ crop_labels <- c(
   "sugarcane" = "Sugarcane"
 )
 
-# The fraction of a crop’s total production that is excluded when requiring at 
-# least k irrigation maps to agree that the cell is irrigated, relative to the 
-# baseline where at least one map detects irrigation (k equal or greater than 1).
-
-# Question that answers: “If I require k datasets to agree, how much of the 
-# production I previously considered ‘irrigated’ disappears?”
-
-# The heatmap shows the fraction of crop production that is lost as increasingly 
-# stringent agreement is required among irrigation datasets, relative to the 
-# baseline where at least one dataset detects irrigation. This quantifies 
-# how sensitive the attribution of production to irrigation is to disagreement 
-# in irrigated-area maps.
 
 plot_heatmap <- ggplot(plot_dt, aes(k, crop, fill = loss_vs_1)) +
   geom_tile(color = "white") +
   scale_fill_gradientn(colours = c("green", "yellow", "orange", "red"),
                        values = c(0, 0.5, 1), breaks = c(0, 0.5, 1),
-                       name = "Fraction of production \nnot attributed to irrigation") +
+                       name = "Fraction of production \noutside the irrigation footprint") +
   scale_y_discrete(labels = crop_labels) +
   scale_x_discrete(breaks = c("10", "5", "1")) +
   facet_wrap(~resolution, ncol = 3) +
@@ -2971,7 +2778,7 @@ plot_heatmap <- ggplot(plot_dt, aes(k, crop, fill = loss_vs_1)) +
 plot_heatmap
 
 
-## ----breadbasket_regions, fig.height=3.7, fig.width=3------------------------------------------------------------------------
+## ----breadbasket_regions, fig.height=3.7, fig.width=3-------------------------
 
 # DEFINE BREADBASKET REGIONS AS NUMERIC BOUNDS #################################
 
@@ -3109,7 +2916,7 @@ plot_breadbaskets <- ggplot(plot_dt, aes(k, loss_vs_1, colour = resolution,
                   limits = c(10, 1)) +
   scale_y_continuous(limits = c(0, 1),
                      breaks = c(0, 0.25, 0.5, 0.75, 1)) +
-  labs(x = "Datasets agreeing", y = "Fraction of production not attributed to irrigation",
+  labs(x = "Datasets agreeing", y = "Fraction of production outside the irrigation footprint",
        colour = "Resolution") +
   scale_color_manual(values = res_palette) +
   theme_AP() +
@@ -3126,7 +2933,7 @@ top2 <- plot_grid(plot_heatmap, plot_breadbaskets, ncol = 2, rel_widths = c(0.55
 top2
 
 
-## ----global_crop, fig.height=2, fig.width=2----------------------------------------------------------------------------------
+## ----global_crop, fig.height=2, fig.width=2-----------------------------------
 
 # LOAD GLOBAL RESULTS ##########################################################
 
@@ -3170,7 +2977,7 @@ plot_global <- ggplot(global_dt, aes(k, loss_vs_1, colour = resolution, group = 
 plot_global
 
 
-## ----irrigation_ET, dependson="fraction_lost_k", fig.height=2, fig.width=2---------------------------------------------------
+## ----irrigation_ET, dependson="fraction_lost_k", fig.height=2, fig.width=2----
 
 # LOAD THE HARMONIZED GRIDS #####################################################
 
@@ -3341,7 +3148,6 @@ if (total_col == "sum_dET_m3day_areaweighted") {
 out_plot <- out_plot[k %in% 1:10]
 
 # Plot mean increase in irrigation-induced ET ----------------------------------
-# (average irrigation-induced evapotranspiration change per grid cell)
 
 plot_mean_ET <- ggplot(out_plot, aes(k, mean_dET_mmday, colour = resolution,
                                      group = resolution)) +
@@ -3355,9 +3161,6 @@ plot_mean_ET <- ggplot(out_plot, aes(k, mean_dET_mmday, colour = resolution,
   theme(legend.position = "none")
 
 # Plot total irrigation induced ET ---------------------------------------------
-# (global irrigation-induced evapotranspiration signal, obtained by integrating
-# over all retained cells; e.g., total amount of water transferred to the 
-# atmosphere per day because of irrigation)
 
 plot_total_ET <- ggplot(out_plot, aes(k, total_km3day, colour = resolution, group = resolution)) +
   geom_line() +
@@ -3406,7 +3209,7 @@ plot_area_fraction <- ggplot(out_plot, aes(k, area_frac_vs_k5, colour = resoluti
 plot_area_fraction
 
 
-## ----merge_ET_plots, dependson="irrigation_ET", fig.height=2, fig.width=4----------------------------------------------------
+## ----merge_ET_plots, dependson="irrigation_ET", fig.height=2, fig.width=4-----
 
 
 bottom <- plot_grid(plot_mean_ET, plot_total_ET, plot_area, labels = c("c", "d", "e"),
@@ -3420,7 +3223,7 @@ bottom
 plot_grid(top2, bottom, ncol = 1, rel_heights = c(0.685, 0.325))
 
 
-## ----final_figure1, dependson=c("plot_uasa", "define_plots_taumax", "plot_map"), fig.width=5.5-------------------------------
+## ----final_figure1, dependson=c("plot_uasa", "define_plots_taumax", "plot_map"), fig.width=5.5----
 
 
 left <- plot_grid(plot_uncertainty1, plot_agreement1, 
@@ -3429,7 +3232,7 @@ left <- plot_grid(plot_uncertainty1, plot_agreement1,
 plot_grid(left, plot_raster, ncol = 2, rel_widths = c(0.3, 0.7), labels = c("", "d"))
 
 
-## ----final_figure1_1, dependson=c("plot_uasa", "define_plots_taumax", "plot_map"), fig.width=6-------------------------------
+## ----final_figure1_1, dependson=c("plot_uasa", "define_plots_taumax", "plot_map"), fig.width=6----
 
 
 left <- plot_grid(plot_uncertainty1, plot_agreement1, 
@@ -3439,6 +3242,101 @@ middle <- plot_grid(p1 + facet_wrap(~resolution, ncol = 1),
                       labs(y = "Fraction of cells"), 
                     ncol = 1, rel_heights = c(0.7, 0.3), labels = c("c", "e"))
 plot_grid(left, middle, plot_raster, ncol = 3, rel_widths = c(0.26, 0.26, 0.48), labels = c("", "", "f"))
+
+
+## ----final_figure1_5pct, dependson=c("plot_uasa", "tau_max", "fraction_lost_k"), fig.width=6----
+
+# SAME FIGURE WITH A 5% DETECTABILITY THRESHOLD (SM Fig. S2) ###################
+# Panels a-b (tau sweep) are threshold-independent and reused. Panels c-f are
+# recomputed with presence defined at ~5% of the cell (2,450 / 9,850 / 61,600 ha
+# at 0.2 / 0.4 / 1 degree, Table 1 of the main text).
+
+pct_thresh_ha <- c("0.2deg" = 2450, "0.4deg" = 9850, "1deg" = 61600)
+
+# k-of-10 presence at 5% -------------------------------------------------------
+
+dt_pres5 <- copy(dt_share_lost)
+dt_pres5[, (dataset_names) := {
+    tol_mha <- pct_thresh_ha[[resolution[1]]] / 1e6
+    lapply(.SD, function(x) as.integer(x > tol_mha))
+    }, resolution, .SDcols = dataset_names]
+dt_pres5[, n_pos := rowSums(.SD, na.rm = TRUE), .SDcols = dataset_names]
+
+dt_k5 <- dt_pres5[, .N, .(resolution, n_pos)]
+dt_k5[, frac := N / sum(N), by = resolution]
+
+p1_5 <- ggplot(dt_k5, aes(n_pos, frac)) +
+  geom_col() +
+  facet_wrap(~resolution) +
+  labs(x = "Datasets agreeing", y = "Fraction of cells") +
+  theme_AP()
+
+dt_regime5 <- dt_k5[, .(absence = sum(N[n_pos == 0]),
+                        contested = sum(N[n_pos >= 1 & n_pos <= 8]),
+                        presence = sum(N[n_pos >= 9])), resolution] %>%
+  melt(., id.vars = "resolution", variable.name = "regime", value.name = "N") %>%
+  .[, frac := N / sum(N), by = resolution]
+
+plot_regime5 <- ggplot(dt_regime5, aes(resolution, frac, fill = regime)) +
+  geom_col(width = 0.7) +
+  scale_fill_manual(values = c(absence = "#4D4D4D", contested = "#E69F00",
+                               presence = "#0072B2"),
+                    guide = guide_legend(nrow = 3), name = "Agreement \nregime") +
+  labs(x = NULL, y = "Fraction of cells") +
+  theme_AP() +
+  theme(legend.position = "top")
+
+# tau_max at 5% (full ensemble only) ------------------------------------------
+
+tau_max5 <- rbindlist(lapply(resolutions, function(res) {
+  dt_res_wide <- dcast(dt[resolution == res], lon + lat + country + code + continent ~ dataset,
+                       value.var = "mha", fill = 0)
+  out <- tau_grid[, compute_tau_max_existential_fun(dt_res_wide, dataset_names, tau_mha, tau_ha,
+                                                    zero_tol_ha = pct_thresh_ha[[res]])]
+  out[, `:=`(resolution = res, det_thresh = pct_thresh_ha[[res]])]
+  out
+}), use.names = TRUE)
+
+tau_max5[, tau_bin := fcase(
+  is.na(tau_max_ha), "Agreement",
+  tau_max_ha <= 2 * det_thresh, "Low disagreement",
+  tau_max_ha <= 5 * det_thresh, "Moderate disagreement",
+  tau_max_ha <= 10 * det_thresh, "High disagreement",
+  default = "Extreme disagreement")]
+tau_max5[, tau_bin := factor(tau_bin, levels = names(tau_palette), ordered = TRUE)]
+
+tau_max5[, .N, by = .(resolution, tau_bin)] %>%
+  .[, frac := N / sum(N), by = resolution] %>%
+  print()
+
+plot_stacked5 <- tau_max5[, .N, by = .(resolution, tau_bin)] %>%
+  .[, frac := N / sum(N), by = resolution] |>
+  ggplot(aes(resolution, frac, fill = tau_bin)) +
+  geom_col() +
+  scale_fill_manual(values = tau_palette, name = expression(tau[max])) +
+  labs(y = "Fraction of cells", x = NULL, fill = expression(tau[max])) +
+  theme_AP() +
+  theme(legend.position = "none")
+
+plot_raster5 <- ggplot(tau_max5, aes(lon, lat, fill = tau_bin)) +
+  geom_raster() +
+  coord_equal(expand = FALSE) +
+  facet_wrap(~ resolution, ncol = 1) +
+  scale_fill_manual(values = tau_palette, name = expression(tau[max])) +
+  scale_x_continuous(expand = c(0, 0)) +
+  scale_y_continuous(expand = c(0, 0)) +
+  theme_AP() +
+  theme(panel.grid = element_blank(), strip.text = element_text(size = 11),
+        legend.position = "top") +
+  labs(x = "longitude", y = "latitude") +
+  guides(fill = guide_legend(nrow = 3, byrow = TRUE))
+
+left5 <- plot_grid(plot_uncertainty1, plot_agreement1, plot_regime5, ncol = 1,
+                   labels = c("a", "b", "d"))
+middle5 <- plot_grid(p1_5 + facet_wrap(~resolution, ncol = 1), plot_stacked5,
+                     ncol = 1, rel_heights = c(0.7, 0.3), labels = c("c", "e"))
+plot_grid(left5, middle5, plot_raster5, ncol = 3, rel_widths = c(0.26, 0.26, 0.48),
+          labels = c("", "", "f"))
 
 
 ## ----final_figure2, dependson= c("plot_uasa", "uasa_on_mapping_paradigm", "uasa_on_weights"), fig.height=1.5, fig.width=5.5----
@@ -3474,13 +3372,13 @@ bottom <- plot_grid(plot_indices3 +
 bottom
 
 
-## ----merge_all_sa, dependson="final_figure2"---------------------------------------------------------------------------------
+## ----merge_all_sa, dependson="final_figure2"----------------------------------
 
 
 plot_grid(top, middle, bottom, ncol = 1)
 
 
-## ----presence_plot, dependson="fraction_lost_k", fig.height=4, fig.width=3---------------------------------------------------
+## ----presence_plot, dependson="fraction_lost_k", fig.height=4, fig.width=3----
 
 dt_pres[, classification := fifelse(
   n_pos == 0, "absence",
@@ -3506,12 +3404,12 @@ plot_classification <- ggplot(dt_pres, aes(lon, lat, fill = classification)) +
 plot_classification
 
 
-## ----merge_rasters, dependson=c("presence_plot", "plot_map"), fig.height=4, fig.width=5.5------------------------------------
+## ----merge_rasters, dependson=c("presence_plot", "plot_map"), fig.height=4, fig.width=5.5----
 
 plot_grid(plot_raster, plot_classification, ncol = 2, labels = "auto")
 
 
-## ----definitions_tests, dependson="fraction_lost_k"--------------------------------------------------------------------------
+## ----definitions_tests, dependson="fraction_lost_k"---------------------------
 
 # STUDY OF DEFINITION HETEROGENEITY ############################################
 ################################################################################
@@ -3664,14 +3562,14 @@ cat(sprintf("\n-- Omnibus permutation --\n  obs Delta = %.4f, p = %.4f\n",
 
 
 
-## ----plot_different_definitions, dependson="definitions_tests", fig.height=4, fig.width=5.5----------------------------------
+## ----plot_different_definitions, dependson="definitions_tests", fig.height=4, fig.width=5.5----
 
 # Plot results test -----------------------------------------------------------
 
 lapply(results, plot_attr)
 
 
-## ----plot_omnibus, dependson="definitions_tests", fig.height=2.3, fig.width=5.2----------------------------------------------
+## ----plot_omnibus, dependson="definitions_tests", fig.height=2.3, fig.width=5.2----
 
 # Omnibus plots ----------------------------------------------------------------
 
@@ -3696,7 +3594,7 @@ p_omni_null <- ggplot(data.table(delta = null_omni), aes(x = delta)) +
 plot_grid(p_dose, p_omni_null, ncol = 2, labels = "auto", label_size = 8)
 
 
-## ----non_identifiability, dependson="uasa", fig.height=2.5, fig.width=4.5----------------------------------------------------
+## ----non_identifiability, dependson="uasa", fig.height=2.5, fig.width=4.5-----
 
 # INSTABILITY UNDER SMALL PERTURBATIONS ########################################
 
@@ -3746,14 +3644,14 @@ p_disagree_exact <- ggplot(res_exact_all_sum, aes(k, frac_disagree_mean)) +
   geom_point(size = 2) +
   facet_grid(tau_percent~ resolution) +
   scale_x_continuous(breaks = 2:length(dataset_names)) +
-  labs(x = "Nº datasets in ensemble subset (k)",
+  labs(x = "Number of datasets in ensemble subset (k)",
        y = "Fraction of cells disagreeing") +
   theme_AP()
 
 p_disagree_exact
 
 
-## ----irrigation_masks, dependson="fraction_lost_k"---------------------------------------------------------------------------
+## ----irrigation_masks, dependson="fraction_lost_k"----------------------------
 
 # PRODUCE AND EXPORT IRRIGATION MASKS ##########################################
 
@@ -3771,7 +3669,45 @@ irrigation_mask_dt[, {
 }, by = resolution]
 
 
-## ----session_information-----------------------------------------------------------------------------------------------------
+## ----source_data--------------------------------------------------------------
+
+# SOURCE DATA FOR THE MAIN-TEXT FIGURES ########################################
+# One workbook per figure, one sheet per panel, holding the values plotted.
+
+dir.create("source_data", showWarnings = FALSE)
+
+fig1c <- dt_pres[, .N, .(resolution, n_pos)][, frac := N / sum(N), by = resolution]
+fig1d <- fig1c[, .(absence = sum(frac[n_pos == 0]),
+                   contested = sum(frac[n_pos >= 1 & n_pos <= 8]),
+                   presence = sum(frac[n_pos >= 9])), resolution]
+
+writexl::write_xlsx(list(
+  "Fig1a" = as.data.frame(plot_uncertainty1$data),
+  "Fig1b" = as.data.frame(plot_agreement1$data),
+  "Fig1c" = as.data.frame(fig1c),
+  "Fig1d" = as.data.frame(fig1d),
+  "Fig1e" = as.data.frame(plot_stacked$data),
+  "Fig1f" = as.data.frame(tau_max_all[, .(lon, lat, resolution, tau_max_ha, tau_bin)])),
+  "source_data/Source_Data_Fig1.xlsx")
+
+writexl::write_xlsx(list(
+  "Fig4a" = as.data.frame(global_k),
+  "Fig4b" = as.data.frame(country_loss_by_k[, .(country, k, mean_share_lost = mean)]),
+  "Fig4c" = as.data.frame(collapse_profiles[, .(country, k, min, max, mean)])),
+  "source_data/Source_Data_Fig4.xlsx")
+
+writexl::write_xlsx(list(
+  "Fig6a" = as.data.frame(plot_heatmap$data),
+  "Fig6b" = as.data.frame(plot_breadbaskets$data),
+  "Fig6c" = as.data.frame(plot_mean_ET$data),
+  "Fig6d" = as.data.frame(plot_total_ET$data),
+  "Fig6e" = as.data.frame(plot_area$data)),
+  "source_data/Source_Data_Fig6.xlsx")
+
+list.files("source_data")
+
+
+## ----session_information------------------------------------------------------
 
 # SESSION INFORMATION #########################################################
 

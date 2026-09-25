@@ -466,3 +466,15 @@ plot_sdg <- plot_grid(plot_range, plot_swap, ncol = 2,
 
 plot_sdg
 ```
+
+```{r source_data_fig3}
+
+# SOURCE DATA FOR MAIN-TEXT FIG. 3 #############################################
+
+dir.create("source_data", showWarnings = FALSE)
+keep <- intersect(c("area", "m49", "iso3", "stress_total", "st_min", "st_max", "rank"), names(rng))
+writexl::write_xlsx(list(
+  "Fig3a" = as.data.frame(rng[, ..keep]),
+  "Fig3b" = as.data.frame(swap[, .(country = area, map = map_f, band = band_f)])),
+  "source_data/Source_Data_Fig3.xlsx")
+```

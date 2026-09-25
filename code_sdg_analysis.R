@@ -1,8 +1,8 @@
-## ----setup, include=FALSE------------------------------------------------------------------
+## ----setup, include=FALSE-----------------------------------------------------
 knitr::opts_chunk$set(echo = TRUE, dev = "pdf", cache = TRUE)
 
 
-## ----preliminary, warning=FALSE, message=FALSE, results = "hide"---------------------------
+## ----preliminary, warning=FALSE, message=FALSE, results = "hide"--------------
 
 # PROPAGATION OF IRRIGATION-MAP UNCERTAINTY INTO SDG 6.4 #######################
 ################################################################################
@@ -48,7 +48,7 @@ obs_maps <- c("giam", "gripc", "gmia", "meier", "mirca2000", "mirca_os", "nagara
 dir.create(here("datasets", "input"), showWarnings = FALSE, recursive = TRUE)
 
 
-## ----functions-----------------------------------------------------------------------------
+## ----functions----------------------------------------------------------------
 
 # RETRIEVE OFFICIAL FAO / UN-WATER INPUTS ######################################
 
@@ -117,7 +117,7 @@ interdecile_fun <- function(M) {
 }
 
 
-## ----bands_table---------------------------------------------------------------------------
+## ----bands_table--------------------------------------------------------------
 
 band_display <- data.table(
   Level = stress_bands$order,
@@ -131,7 +131,7 @@ knitr::kable(band_display, booktabs = TRUE, escape = FALSE, linesep = "",
              caption = "Official SDG 6.4.2 water-stress classification")
 
 
-## ----retrieve, warning=FALSE, message=FALSE------------------------------------------------
+## ----retrieve, warning=FALSE, message=FALSE-----------------------------------
 
 # SDG 6.4.2 (level of water stress) and 6.4.1 (water-use efficiency) ------------
 
@@ -192,7 +192,7 @@ dt_sdg <- dt_sdg[gmia > 0 & !is.na(p_agr) & stress_total > 0]
 dt_sdg[, .(n_countries = .N)] %>% print()
 
 
-## ----sdg642, fig.width=6, fig.height=4-----------------------------------------------------
+## ----sdg642, fig.width=6, fig.height=4----------------------------------------
 
 
 stress_cols <- paste0("stress_", maps)
@@ -229,7 +229,7 @@ cat("\nMap most often supplying the MAXIMUM stress:\n")
 print(sort(table(maps[apply(M_gmia, 1, which.max)]), decreasing = TRUE))
 
 
-## ----sdg642_boundary-----------------------------------------------------------------------
+## ----sdg642_boundary----------------------------------------------------------
 
 # CROSSINGS OF THE NO-STRESS / STRESS LINE (25%) ###############################
 
@@ -254,7 +254,7 @@ print(down[order(-band_base, -n_nostress)][, .(area, published = band_label[band
         n_nostress, n_total = length(maps))][1:10])
 
 
-## ----sdg642_ksweep-------------------------------------------------------------------------
+## ----sdg642_ksweep------------------------------------------------------------
 
 # k-OF-10 CONSENSUS SWEEP ######################################################
 
@@ -277,7 +277,7 @@ cat("At near-consensus k = 5, differing from the published band:",
     k_sweep[k == 5 & band_k != band_base, .N], "\n")
 
 
-## ----sdg641--------------------------------------------------------------------------------
+## ----sdg641-------------------------------------------------------------------
 
 # FULL SECTORAL NUMERIC ########################################################
 
@@ -314,7 +314,7 @@ fwrite(dt_wue[, .(m49, area, wue_total, awe_agric, p_agr, wue_idr)],
        here("datasets", "output", "sdg641_full_numeric.csv"))
 
 
-## ----fig_641, fig.width=5.5, fig.height=4.8, warning=FALSE, message=FALSE------------------
+## ----fig_641, fig.width=5.5, fig.height=4.8, warning=FALSE, message=FALSE-----
 
 # SDG 6.4.1 vs 6.4.2 SENSITIVITY ##############################################
 
@@ -342,7 +342,7 @@ ggsave(here("datasets", "output", "fig_sdg641_efficiency.pdf"),
 plot_efficiency
 
 
-## ----composite, fig.width=5.7, fig.height=3.7, warning=FALSE, message=FALSE----------------
+## ----composite, fig.width=5.7, fig.height=3.7, warning=FALSE, message=FALSE----
 
 pal_band <- c("No stress" = "#1a9850", "Low" = "#a6d96a", "Medium" = "#fee08b",
               "High" = "#fc8d59", "Critical" = "#d73027")
@@ -406,4 +406,16 @@ plot_sdg <- plot_grid(plot_range, plot_swap, ncol = 2,
 # Print last so the caption attaches to the figure float -----------------------
 
 plot_sdg
+
+
+## ----source_data_fig3---------------------------------------------------------
+
+# SOURCE DATA FOR MAIN-TEXT FIG. 3 #############################################
+
+dir.create("source_data", showWarnings = FALSE)
+keep <- intersect(c("area", "m49", "iso3", "stress_total", "st_min", "st_max", "rank"), names(rng))
+writexl::write_xlsx(list(
+  "Fig3a" = as.data.frame(rng[, ..keep]),
+  "Fig3b" = as.data.frame(swap[, .(country = area, map = map_f, band = band_f)])),
+  "source_data/Source_Data_Fig3.xlsx")
 

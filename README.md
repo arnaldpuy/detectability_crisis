@@ -138,7 +138,7 @@ consensus_5[, .N, country][order(-N)][1:6]
 For a larger, figure-producing demo, knit `code_reply_to_reviewers.Rmd`: it
 reproduces every quantitative result in our reply to the reviewers from the
 harmonised 0.2° ensemble (run time ~1–2 minutes; requires the `datasets/` folder
-from the Zenodo archive).
+produced by steps 1–2 of the reproduction instructions below).
 
 ## 4. Instructions for use
 
@@ -155,11 +155,15 @@ the full column definitions and a worked example.
 ### Reproduction instructions
 
 The full study is reproduced by running the scripts in the order below. Each is
-provided as `.R`, `.Rmd` and a rendered `.pdf`. The raw rasters and the
-intermediate `datasets/` folder are archived on
-[Zenodo](https://doi.org/10.5281/zenodo.19001232); the consensus masks ship with
-this repository. All functions in `functions/` are sourced automatically, so they
-do not need to be loaded by hand.
+provided as `.R`, `.Rmd` and a rendered `.pdf`. The ten global irrigated area
+maps are third-party products whose licences do not permit redistribution, so
+neither the raw rasters nor the intermediate `datasets/` folder derived from them
+are deposited: download the maps from the sources listed in Table S1 of the
+Supplementary Materials and place them as described in `code_original_datasets`.
+The consensus masks and the aggregated US regional products ship with this
+repository and with the [Zenodo](https://doi.org/10.5281/zenodo.19001232)
+archive. All functions in `functions/` are sourced automatically, so they do not
+need to be loaded by hand.
 
 | Order | Script | Approximate run time |
 |---|---|---|

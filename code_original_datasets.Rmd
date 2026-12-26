@@ -125,7 +125,8 @@ meier_dt <- na.omit(meier_dt)
 
 # Check totals------------------------------------------------------------------
 
-# Original paper reports 367 Mha (p.1124)
+# Original paper reports 3,674,478 km2 of irrigated areas, i.e. 367 Mha
+# (Meier et al. 2018, p. 1124)
 meier_dt[, sum(mha)]
 
 # Export------------------------------------------------------------------------
@@ -140,7 +141,7 @@ fwrite(meier_dt, file.path(out_dir, "meier_dt.csv"))
 ```{r giam}
 
 # GIAM (Thenkabail et al. 2009) ################################################
-#   - 30 arc-sec grid; class-based IAFs to TAAI + AIA, we use TAAI Mha
+#   - 0.0089282 degree grid; class-based IAFs to TAAI + AIA, we use TAAI Mha
 
 f_giam <- "./irrigated_area_datasets/giam/giam_28_classes_global.tif"
 r_giam <- rast(f_giam)
@@ -153,10 +154,11 @@ giam_dt <- giam_dt[giam_28_classes_global != 0]
 giam_dt[, giam_28_classes_global:= as.integer(giam_28_classes_global)]
 setnames(giam_dt, c("x", "y"), c("lon", "lat"))
 
-# Pixel area (30 arc-sec) ------------------------------------------------------
+# Pixel area --------------------------------------------------------------------
+# Resolution from the raster itself: 0.0089282 degree, not 30 arc-sec (1/120 degree)
 
-dlat <- 1 / 120
-dlon <- 1 / 120
+dlon <- res(r_giam)[1]
+dlat <- res(r_giam)[2]
 R <- 6371008.8
 
 giam_dt[, cell_area_m2:= abs((R^2) * (dlon * pi / 180) *
@@ -208,7 +210,9 @@ giam_dt <- giam_dt[, ..cols_to_retrieve]
 
 # Check totals------------------------------------------------------------------
 
-# Original paper reports 398 Mha (Table 3)
+# Original paper reports 399 Mha of total area available for irrigation (TAAI)
+# (Thenkabail et al. 2009, p. 3719 and 3727; the continents in Table 3, p. 3706,
+# sum to 398.5 Mha)
 giam_dt[, sum(mha)]
 
 # Export------------------------------------------------------------------------
@@ -257,7 +261,8 @@ gmia_dt <- gmia_dt[, ..cols_to_retrieve]
 
 # Check totals------------------------------------------------------------------
 
-# Original paper reports 255 Mha (p. 14)
+# Original paper reports 255.2 Mha actually irrigated, out of 307.6 Mha
+# equipped for irrigation (Siebert et al. 2013, p. 5)
 gmia_dt[, sum(mha)]
 
 # Export------------------------------------------------------------------------
@@ -316,7 +321,8 @@ nagaraj_dt <- nagaraj_dt[, ..cols_to_retrieve]
 
 # Check totals------------------------------------------------------------------
 
-# Original paper does not report a total
+# Original paper does not report a global total of irrigated area
+# (Nagaraj et al. 2021)
 nagaraj_dt[, sum(mha)]
 
 # Export------------------------------------------------------------------------
@@ -352,7 +358,10 @@ mirca_dt <- mirca_dt[!is.na(country)]
 
 # Check totals------------------------------------------------------------------
 
-# Original paper does not report a total
+# Original paper does not report a total for the maximum monthly growing area
+# used here. It reports 2.8 million km2 equipped for irrigation (280 Mha;
+# Portmann et al. 2010, p. 5 of 24) and 3.1 million km2 yr-1 of irrigated
+# harvested area (310 Mha; p. 11 of 24)
 mirca_dt[, sum(mha)]
 
 # Export------------------------------------------------------------------------
@@ -376,6 +385,10 @@ gaez_dt <- as.data.table(as.data.frame(r_gaez, xy = TRUE, na.rm = FALSE))
 
 crop_cols <- grep("^GAEZAct2015_HarvArea_.*_Irrigated$",
                   names(gaez_dt), value = TRUE)
+
+# The product has 26 irrigated crop layers (rice included): stop if one is missing
+
+stopifnot(length(crop_cols) == 26L)
 
 # Total irrigated harvested area per cell (1000 ha) ----------------------------
 
@@ -414,7 +427,8 @@ gaez_dt <- gaez_dt[, ..cols_to_retrieve]
 
 # Check totals------------------------------------------------------------------
 
-# Original paper does not report a total
+# Original paper does not report a global total of irrigated harvested area
+# (Grogan et al. 2022)
 gaez_dt[, sum(mha)]
 
 # Export------------------------------------------------------------------------
@@ -464,7 +478,8 @@ spam_dt <- spam_dt[, ..cols_to_retrieve]
 
 # Check totals------------------------------------------------------------------
 
-# Original paper does not report a total
+# Original paper does not report a global total of irrigated area
+# (Yu et al. 2020)
 spam_dt[, sum(mha)]
 
 # Export------------------------------------------------------------------------
@@ -624,7 +639,8 @@ gripc_dt[, mha:= irrig_area_mha]
 gripc_dt <- gripc_dt[, ..cols_to_retrieve]
 
 # Check global total -----------------------------------------------------------
-# Original paper reports 314 Mha
+# Original paper reports 314 Mha irrigated circa 2005, irrigated paddies
+# included (Salmon et al. 2015, p. 321 and 333)
 gripc_dt[, sum(mha)]
 
 # Export
@@ -664,7 +680,8 @@ mirca_os_dt <- mirca_os_dt[, ..cols_to_retrieve]
 
 # Check totals------------------------------------------------------------------
 
-# Original paper does not report a total
+# Original paper does not report a global total of irrigated area
+# (Kebede et al. 2025)
 mirca_os_dt[, sum(mha)]
 
 # Export------------------------------------------------------------------------
@@ -762,7 +779,8 @@ luh2_dt <- luh2_dt[, ..cols_to_retrieve]
 
 # Check totals------------------------------------------------------------------
 
-# Original paper does not report a total
+# Original paper reports 2.5 million km2 of irrigated area (250 Mha) for 2003
+# (Hurtt et al. 2020, Table 3, p. 5441); the layer used here is 2015
 luh2_dt[, sum(mha)]
 
 # Export------------------------------------------------------------------------

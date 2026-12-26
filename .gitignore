@@ -34,6 +34,10 @@ irrigation_definition_audit/**/*.json
 !code_reply_to_reviewers.R
 !code_reply_to_reviewers.pdf
 
+!code_appeal.Rmd
+!code_appeal.R
+!code_appeal.pdf
+
 # README
 !README.md
 

@@ -113,7 +113,7 @@ library(data.table)
 mask <- fread("irrigation_masks/irrigation_mask_02.csv")   # 0.2 deg, 129,628 cells
 
 consensus_5 <- mask[k >= 5]              # cells where >= 5 of 10 datasets agree
-nrow(consensus_5)                        # -> 46920
+nrow(consensus_5)                        # -> 44844
 
 consensus_5[, .N, country][order(-N)][1:6]
 ```
@@ -122,15 +122,15 @@ consensus_5[, .N, country][order(-N)][1:6]
 
 ```
 > nrow(consensus_5)
-[1] 46920
+[1] 44844
 
          country     N
-1:         China  9390
-2:         India  5595
-3: United States  5269
-4:          Iran  1766
-5:        Brazil  1675
-6:        Mexico  1276
+1:         China  9218
+2:         India  5579
+3: United States  4847
+4:          Iran  1661
+5:        Brazil  1493
+6:        Mexico  1200
 ```
 
 **Expected run time:** under 1 second on a normal desktop.
@@ -172,6 +172,7 @@ need to be loaded by hand.
 | 3 | `code_main_analysis` | several hours (full τ sweep, perturbation and ET analyses) |
 | 4 | `code_sdg_analysis` | ~1–2 minutes |
 | 5 | `code_reply_to_reviewers` | ~1–2 minutes |
+| 6 | `code_appeal` | ~1 minute |
 
 Run times are indicative for the test machine (Apple Silicon, 64 GB RAM). Steps 1–3
 are the heavy raster-processing stages; steps 4–5 run from the cached harmonised
@@ -218,8 +219,9 @@ The analyst must download all rasters from their respective sources. Most can be
 Dataset-specific notes:
 
 * **Meier et al.** — 1 km grid; pixels are classified 1–4 (irrigated) vs 0 (non-irrigated); cell area is computed from the geodetic formula for latitude-dependent pixel size.
-* **GIAM** — 30 arc-sec grid; class-based Irrigation Area Fractions (IAFs) are used to derive Total Area Actually Irrigated (TAAI) in Mha.
-* **GMIA, GRIPC, Nagaraj, MIRCA-2000, GAEZ+2015, SPAM2010, MIRCA-OS** — all regridded from their native resolutions.
+* **GIAM** — 0.0089° grid (the pixel size is read from the raster); class-based Irrigation Area Fractions (IAFs) are used to derive the Total Area Available for Irrigation (TAAI) in Mha.
+* **GAEZ+2015** — irrigated harvested area summed over the 26 crop layers of the product (irrigated rice included) and capped at the pixel area; the script stops if a layer is missing.
+* **GMIA, GRIPC, Nagaraj, MIRCA-2000, SPAM2010, MIRCA-OS** — all regridded from their native resolutions.
 * **LUH2** — the `irrig` fraction layer is multiplied by cell area to obtain Mha.
 
 #### 2. `code_harmonization`
@@ -263,6 +265,9 @@ Reproduces every quantitative figure cited in our reply to the reviewers, organi
 The notebook closes with three additional analyses supporting the non-identifiability claim (first round of revisions): an underdetermination count, a latent-class test of the "identifiable truth plus noise" hypothesis and a comparison of the best US regional products (LANID, MIrAD-US, AIM-HPA). The rationale and interpretation are given in the manuscript and its Supplementary Materials. The regional products aggregated to the 0.2° grid ship in `us_regional_products/us_regional_products_02.csv`, so the US analysis reproduces without downloading the raw rasters.
 
 The CSV is a derivative (aggregation to 0.2°) of third-party data redistributed under their own terms: LANID ([Xie & Lark 2021](https://doi.org/10.5281/zenodo.5548555), CC-BY 4.0) and AIM-HPA ([Deines et al. 2019](https://doi.org/10.4211/hs.a371fd69d41b4232806d81e17fe4efcb), CC-BY 4.0), both modified by aggregation; and MIrAD-US ([USGS](https://doi.org/10.5066/P9NA3EO8), US public domain).
+
+#### 6. `code_appeal`
+Tests whether placing the ten products on an equal footing drives the disagreement (Supplementary Materials, Section 1.7.7 and Fig. S15). It computes the disagreement for every subset of two to ten products (1,013 subsets), classifies cells under 2,000 random weightings of the products, and recomputes the disagreement after removing the remote-sensing products, globally and in Western Europe. It uses the same harmonised 0.2° ensemble as `code_reply_to_reviewers`.
 
 ## Supplementary material
 
@@ -358,6 +363,15 @@ consensus_5 <- mask[k >= 5]
 # Country totals at majority agreement
 consensus_5[, .N, country][order(-N)]
 ```
+
+## Corrections (December 2026)
+
+Two faults in `code_original_datasets` were corrected on 26 December 2026, and every script was run again in the order given above:
+
+* **GAEZ+2015** had been built from 25 of its 26 irrigated crop layers: the irrigated rice layer was missing from the input folder. With the 26 layers its global total goes from 287.8 to 389.5 Mha.
+* **GIAM** pixel areas had been computed with a 30 arc-second pixel, while the pixel of the raster is 0.0089282°. With the pixel size read from the raster every value is multiplied by 1.1479 and the global total goes from 343.2 to 393.9 Mha.
+
+The consensus masks in `irrigation_masks/`, the files in `source_data/` and the rendered `.pdf` files come from the corrected run. Masks downloaded before this date were built with the two uncorrected maps. In `code_main_analysis`, the GIAM is now grouped with the maps of area equipped for irrigation (it enters as its total area available for irrigation) and LUH2 with the maps of area actually irrigated (it takes the actually irrigated area of HYDE 3.2).
 
 ## Citation
 

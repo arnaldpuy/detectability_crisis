@@ -278,7 +278,7 @@ fwrite(gmia_dt, file.path(out_dir, "gmia_dt.csv"))
 ```{r nagaraj}
 
 # NAGARAJ ET AL. (2021) ########################################################
-#   - 5 arc-min; classes → representative fractions × fixed 8604 ha per pixel
+#   - 5 arc-min; classes → representative fractions × area of each pixel
 
 r_nag <- rast("./irrigated_area_datasets/nagaraj_et_al/v3b_combined_2015.tif")
 nagaraj_dt <- as.data.table(as.data.frame(r_nag, xy = TRUE, na.rm = FALSE))
@@ -286,7 +286,17 @@ nagaraj_dt <- as.data.table(as.data.frame(r_nag, xy = TRUE, na.rm = FALSE))
 # Keep irrigation classes only -------------------------------------------------
 nagaraj_dt <- nagaraj_dt[classification %in% c(1, 2)]
 
-pixel_area_ha <- 8604  # fixed by paper
+# Pixel area from the latitude of each pixel and the resolution of the raster.
+# The paper gives 8604 ha as the area of a pixel at the equator (Nagaraj et al.
+# 2021, p. 2): a fixed 8604 ha overstates the area away from the equator.
+
+dlon <- res(r_nag)[1]
+dlat <- res(r_nag)[2]
+R <- 6371008.8
+
+nagaraj_dt[, pixel_area_ha:= abs((R^2) * (dlon * pi / 180) *
+                                   (sin((y + dlat / 2) * pi / 180) -
+                                      sin((y - dlat / 2) * pi / 180))) / 1e4]
 
 # Irrigation classes represent the fraction of a 5-arc-minute pixel that is
 # irrigated. Pixels classified as low–medium irrigation correspond to approximately
@@ -295,7 +305,7 @@ pixel_area_ha <- 8604  # fixed by paper
 # To estimate irrigated area, we assign representative irrigated fractions
 # of 10% to the low–medium irrigation class and 35% to the high-intensity class.
 # Irrigated area is then computed by multiplying these fractions by the
-# nominal 5-arc-minute pixel area (8604 ha).
+# area of the pixel.
 # This procedure is consistent with the class definitions and training
 # thresholds described in Nagaraj et al. (2021).
 
@@ -811,6 +821,7 @@ irrigated_areas <- rbind(gaez_dt,
 
 # Export -----------------------------------------------------------------------
 
+dir.create("./datasets/irrigated_areas", recursive = TRUE, showWarnings = FALSE)
 fwrite(irrigated_areas, "./datasets/irrigated_areas/irrigated_areas.csv")
 ```
 

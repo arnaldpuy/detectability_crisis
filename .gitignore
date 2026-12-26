@@ -54,6 +54,20 @@
 # ---- CLASSIFICATION OF THE TEN MAPS (read by code_main_analysis) ----
 !dataset_survey_definitions.xlsx
 
+# ---- WORLD BANK INPUT OF code_sdg_analysis (CC BY 4.0, as retrieved in June 2026) ----
+!datasets/
+datasets/*
+!datasets/input/
+datasets/input/*
+!datasets/input/wb_value_added.csv
+
+# ---- GIAM IRRIGATED AREA FRACTIONS PER CLASS (read by code_original_datasets) ----
+!irrigated_area_datasets/
+irrigated_area_datasets/*
+!irrigated_area_datasets/giam/
+irrigated_area_datasets/giam/*
+!irrigated_area_datasets/giam/GIAM_IAF_Table.xlsx
+
 # ---- RMarkdown artefacts ----
 *_cache/
 *_files/

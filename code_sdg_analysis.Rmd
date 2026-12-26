@@ -81,6 +81,12 @@ maps <- c("gaez_v4", "giam", "gmia", "gripc", "luh2", "meier", "mirca2000",
 obs_maps <- c("giam", "gripc", "gmia", "meier", "mirca2000", "mirca_os", "nagaraj")
 
 dir.create(here("datasets", "input"), showWarnings = FALSE, recursive = TRUE)
+dir.create(here("datasets", "output"), showWarnings = FALSE, recursive = TRUE)
+
+# The downloads from the UN and World Bank servers take longer than the 60
+# seconds that R allows by default ---------------------------------------------
+
+options(timeout = max(1200, getOption("timeout")))
 ```
 
 \newpage

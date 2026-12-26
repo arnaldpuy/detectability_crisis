@@ -2546,7 +2546,7 @@ plot_regime
 
 ## Extract data from EarthStat
 
-```{r earthstat_data, eval=FALSE}
+```{r earthstat_data, dependson="fraction_lost_k", message=FALSE}
 
 # CODE TO RETRIEVE DATA FROM EARTHSTAT AND PRODUCE CROP DATASETS ###############
 
@@ -2736,35 +2736,35 @@ for (j in seq_len(nrow(targets))) {
   # STEP 4: GLOBAL SUMMARY
   ##############################################################################
   
-  global_k <- rbindlist(global_results)[
+  global_prod_k <- rbindlist(global_results)[
     , .(production_tons = sum(production_tons, na.rm = TRUE)),
     by = k
   ][order(k)]
   
-  global_k[, `:=`(
+  global_prod_k[, `:=`(
     rule = ifelse(k == 0, "all_cells", paste0("k_ge_", k)),
     resolution = res_label,
     res_tag = as.integer(res_tag)
   )]
   
-  global_all <- global_k[k == 0, production_tons]
-  global_k1  <- global_k[k == 1, production_tons]
-  global_k5  <- global_k[k == 5, production_tons]
+  global_all <- global_prod_k[k == 0, production_tons]
+  global_k1  <- global_prod_k[k == 1, production_tons]
+  global_k5  <- global_prod_k[k == 5, production_tons]
   
-  global_k[, `:=`(
+  global_prod_k[, `:=`(
     share_of_all_cells = production_tons / global_all,
     share_of_k1 = if (!is.na(global_k1) && global_k1 > 0) production_tons / global_k1 else NA_real_,
     share_of_k5 = if (!is.na(global_k5) && global_k5 > 0) production_tons / global_k5 else NA_real_
   )]
   
-  print(global_k)
+  print(global_prod_k)
   
   fwrite(
-    global_k,
+    global_prod_k,
     file.path(out_dir_res, paste0("earthstat_global_production_k_agreement_", res_tag, ".csv"))
   )
   
-  rm(template_r, agree_dt, qa_dt, prod_k_crop, global_k, crop_results, global_results)
+  rm(template_r, agree_dt, qa_dt, prod_k_crop, global_prod_k, crop_results, global_results)
   gc()
 }
 ```

@@ -14,6 +14,11 @@ sensobol::load_packages(c("data.table", "terra", "magrittr", "here", "rnaturalea
 
 dt <- fread("./datasets/irrigated_areas/irrigated_areas.csv")
 
+# Output folder for the harmonised tables --------------------------------------
+
+dir.create("./datasets/irrigated_areas_regridded", recursive = TRUE,
+           showWarnings = FALSE)
+
 # Vector with name of datasets, used to build per-dataset rasters and stacks ---
 
 maps <- unique(dt$dataset)
@@ -267,6 +272,11 @@ setnames(irrigated_areas_regridded_02, c("x", "y"), c("lon", "lat"))
 mha_stack_ll_04 <- aggregate(mha_ll02_target, fact = 2, fun = sum, na.rm = TRUE)
 res(mha_stack_ll_04)
 
+# Save the 0.4° stack: code_main_analysis uses its grid as a template -----------
+
+writeRaster(mha_stack_ll_04, "mha_stack_ll_04_aligned_NEAR.tif",
+            overwrite = TRUE, gdal = "COMPRESS=LZW")
+
 # Check totals preserved under aggregation -------------------------------------
 
 orig_totals_stack <- global(mha_ll02_target, "sum", na.rm = TRUE)[, 1]
@@ -292,6 +302,11 @@ setnames(irrigated_areas_regridded_04, c("x", "y"), c("lon", "lat"))
 
 mha_stack_ll_10 <- aggregate(mha_ll02_target, fact = 5, fun = sum, na.rm = TRUE)
 res(mha_stack_ll_10)
+
+# Save the 1° stack: code_main_analysis uses its grid as a template -------------
+
+writeRaster(mha_stack_ll_10, "mha_stack_ll_10_aligned_NEAR.tif",
+            overwrite = TRUE, gdal = "COMPRESS=LZW")
 
 # Check totals preserved under aggregation -------------------------------------
 

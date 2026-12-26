@@ -2464,227 +2464,227 @@ plot_regime <- ggplot(dt_regime, aes(resolution, frac, fill = regime)) +
 plot_regime
 
 
-## ----earthstat_data, eval=FALSE-----------------------------------------------
-# 
-# # CODE TO RETRIEVE DATA FROM EARTHSTAT AND PRODUCE CROP DATASETS ###############
-# 
-# # PATHS-------------------------------------------------------------------------
-# 
-# earthstat_root <- "HarvestedAreaYield175Crops_Geotiff"
-# earthstat_geotiff <- file.path(earthstat_root, "GeoTiff")
-# 
-# agreement_file <- "./datasets/irrigated_areas_regridded/irrigated_areas_regridded_all.csv"
-# 
-# out_dir <- "./datasets/earthstat_regridded"
-# dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-# 
-# # TARGETS-----------------------------------------------------------------------
-# 
-# targets <- data.table(
-#   res_tag = c("02", "04", "10"),
-#   resolution_label = c("0.2deg", "0.4deg", "1deg"),
-#   target_file = c(
-#     "mha_stack_ll_02_aligned_NEAR.tif",
-#     "mha_stack_ll_04_aligned_NEAR.tif",
-#     "mha_stack_ll_10_aligned_NEAR.tif"
-#   )
-# )
-# 
-# # FIND EARTHSTAT PRODUCTION FILES-----------------------------------------------
-# 
-# prod_files <- list.files(
-#   path = earthstat_geotiff,
-#   pattern = "_Production\\.tif$",
-#   recursive = TRUE,
-#   full.names = TRUE
-# )
-# 
-# if (length(prod_files) == 0) stop("No *_Production.tif files found.")
-# 
-# earthstat_index <- data.table(
-#   crop = sub("_Production\\.tif$", "", basename(prod_files)),
-#   file = prod_files
-# )[order(crop)]
-# 
-# fwrite(earthstat_index, file.path(out_dir, "earthstat_production_file_index.csv"))
-# 
-# 
-# # LOAD AGREEMENT TABLE----------------------------------------------------------
-# 
-# agree_all <- dt_pres
-# 
-# # MAIN LOOP OVER TARGET RESOLUTIONS --------------------------------------------
-# 
-# ks <- 1:10
-# 
-# for (j in seq_len(nrow(targets))) {
-# 
-#   res_tag     <- targets$res_tag[j]
-#   res_label   <- targets$resolution_label[j]
-#   target_file <- targets$target_file[j]
-# 
-#   message("\n==============================")
-#   message("Processing resolution ", res_label, " (", res_tag, ")")
-#   message("==============================\n")
-# 
-#   out_dir_res <- file.path(out_dir, paste0("res_", res_tag))
-#   dir.create(out_dir_res, recursive = TRUE, showWarnings = FALSE)
-# 
-#   template_r <- rast(target_file)[[1]]
-#   values(template_r) <- NA_real_
-# 
-#   agree_dt <- copy(agree_all)[resolution == res_label, .(lon, lat, n_pos)]
-#   agree_dt <- unique(agree_dt)
-# 
-#   # Join on the template cell index, not on raw lon/lat doubles: the raster
-#   # centres and the harmonized CSV coordinates differ in the last binary digit
-#   # at 0.2 and 0.4 degrees, so an exact lon/lat key matched only ~5% of cells.
-#   agree_dt[, cell := cellFromXY(template_r, cbind(lon, lat))]
-# 
-#   dup_check <- agree_dt[, .N, by = cell][N > 1]
-#   if (nrow(dup_check) > 0) {
-#     stop("Duplicated cells in agreement table for resolution ", res_label)
-#   }
-# 
-#   agree_dt <- agree_dt[, .(cell, n_pos)]
-#   setkey(agree_dt, cell)
-# 
-#   ##############################################################################
-#   # STEP 1: HARMONIZE EACH CROP TO THIS RESOLUTION
-#   ##############################################################################
-# 
-#   qa_list <- lapply(seq_len(nrow(earthstat_index)), function(i) {
-# 
-#     crop <- earthstat_index$crop[i]
-#     file <- earthstat_index$file[i]
-# 
-#     out_file <- file.path(out_dir_res, paste0(crop, "_Production_ll_", res_tag, ".tif"))
-# 
-#     harmonize_one_production_to_file(
-#       file = file,
-#       crop = crop,
-#       template_r = template_r,
-#       out_file = out_file,
-#       method = "bilinear",
-#       max_valid_value = 1e9
-#     )
-#   })
-# 
-#   qa_dt <- rbindlist(qa_list)
-#   fwrite(
-#     qa_dt,
-#     file.path(out_dir_res, paste0("earthstat_harmonized_files_", res_tag, ".csv"))
-#   )
-# 
-#   ##############################################################################
-#   # STEP 2: SUMMARISE PER CROP
-#   ##############################################################################
-# 
-#   crop_results   <- vector("list", length = nrow(earthstat_index))
-#   global_results <- vector("list", length = nrow(earthstat_index))
-# 
-#   for (i in seq_len(nrow(earthstat_index))) {
-# 
-#     crop <- earthstat_index$crop[i]
-#     file_ll <- file.path(out_dir_res, paste0(crop, "_Production_ll_", res_tag, ".tif"))
-# 
-#     message("Summarising ", crop, " at ", res_label, "°")
-# 
-#     r <- rast(file_ll)
-# 
-#     dt_crop <- as.data.table(as.data.frame(r, xy = TRUE, na.rm = FALSE))
-#     setnames(dt_crop, c("x", "y", crop), c("lon", "lat", "production_tons"))
-# 
-#     dt_crop <- dt_crop[!is.na(production_tons) & production_tons > 0]
-# 
-#     dt_crop[, cell := cellFromXY(template_r, cbind(lon, lat))]
-#     setkey(dt_crop, cell)
-#     dt_crop <- agree_dt[dt_crop]
-#     dt_crop[is.na(n_pos), n_pos := 0L]
-# 
-#     total_all <- dt_crop[, sum(production_tons, na.rm = TRUE)]
-# 
-#     crop_out <- data.table(
-#       crop = crop,
-#       k = c(0L, ks),
-#       production_tons = NA_real_
-#     )
-# 
-#     crop_out[k == 0, production_tons := total_all]
-# 
-#     for (kval in ks) {
-#       crop_out[
-#         k == kval,
-#         production_tons := dt_crop[n_pos >= kval, sum(production_tons, na.rm = TRUE)]
-#       ]
-#     }
-# 
-#     tons_k1 <- crop_out[k == 1, production_tons]
-#     tons_k5 <- crop_out[k == 5, production_tons]
-# 
-#     crop_out[, `:=`(
-#       rule = ifelse(k == 0, "all_cells", paste0("k_ge_", k)),
-#       resolution = res_label,
-#       res_tag = res_tag,
-#       share_of_all_cells = production_tons / total_all,
-#       share_of_k1 = if (!is.na(tons_k1) && tons_k1 > 0) production_tons / tons_k1 else NA_real_,
-#       share_of_k5 = if (!is.na(tons_k5) && tons_k5 > 0) production_tons / tons_k5 else NA_real_
-#     )]
-# 
-#     crop_results[[i]] <- crop_out
-#     global_results[[i]] <- crop_out[, .(k, production_tons)]
-# 
-#     rm(r, dt_crop, crop_out)
-#     gc()
-#   }
-# 
-#   ##############################################################################
-#   # STEP 3: SAVE PER-CROP RESULTS
-#   ##############################################################################
-# 
-#   prod_k_crop <- rbindlist(crop_results)
-#   setorder(prod_k_crop, crop, k)
-# 
-#   fwrite(
-#     prod_k_crop,
-#     file.path(out_dir_res, paste0("earthstat_production_by_crop_k_agreement_", res_tag, ".csv"))
-#   )
-# 
-#   ##############################################################################
-#   # STEP 4: GLOBAL SUMMARY
-#   ##############################################################################
-# 
-#   global_k <- rbindlist(global_results)[
-#     , .(production_tons = sum(production_tons, na.rm = TRUE)),
-#     by = k
-#   ][order(k)]
-# 
-#   global_k[, `:=`(
-#     rule = ifelse(k == 0, "all_cells", paste0("k_ge_", k)),
-#     resolution = res_label,
-#     res_tag = as.integer(res_tag)
-#   )]
-# 
-#   global_all <- global_k[k == 0, production_tons]
-#   global_k1  <- global_k[k == 1, production_tons]
-#   global_k5  <- global_k[k == 5, production_tons]
-# 
-#   global_k[, `:=`(
-#     share_of_all_cells = production_tons / global_all,
-#     share_of_k1 = if (!is.na(global_k1) && global_k1 > 0) production_tons / global_k1 else NA_real_,
-#     share_of_k5 = if (!is.na(global_k5) && global_k5 > 0) production_tons / global_k5 else NA_real_
-#   )]
-# 
-#   print(global_k)
-# 
-#   fwrite(
-#     global_k,
-#     file.path(out_dir_res, paste0("earthstat_global_production_k_agreement_", res_tag, ".csv"))
-#   )
-# 
-#   rm(template_r, agree_dt, qa_dt, prod_k_crop, global_k, crop_results, global_results)
-#   gc()
-# }
+## ----earthstat_data, dependson="fraction_lost_k", message=FALSE---------------
+
+# CODE TO RETRIEVE DATA FROM EARTHSTAT AND PRODUCE CROP DATASETS ###############
+
+# PATHS-------------------------------------------------------------------------
+
+earthstat_root <- "HarvestedAreaYield175Crops_Geotiff"
+earthstat_geotiff <- file.path(earthstat_root, "GeoTiff")
+
+agreement_file <- "./datasets/irrigated_areas_regridded/irrigated_areas_regridded_all.csv"
+
+out_dir <- "./datasets/earthstat_regridded"
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+
+# TARGETS-----------------------------------------------------------------------
+
+targets <- data.table(
+  res_tag = c("02", "04", "10"),
+  resolution_label = c("0.2deg", "0.4deg", "1deg"),
+  target_file = c(
+    "mha_stack_ll_02_aligned_NEAR.tif",
+    "mha_stack_ll_04_aligned_NEAR.tif",
+    "mha_stack_ll_10_aligned_NEAR.tif"
+  )
+)
+
+# FIND EARTHSTAT PRODUCTION FILES-----------------------------------------------
+
+prod_files <- list.files(
+  path = earthstat_geotiff,
+  pattern = "_Production\\.tif$",
+  recursive = TRUE,
+  full.names = TRUE
+)
+
+if (length(prod_files) == 0) stop("No *_Production.tif files found.")
+
+earthstat_index <- data.table(
+  crop = sub("_Production\\.tif$", "", basename(prod_files)),
+  file = prod_files
+)[order(crop)]
+
+fwrite(earthstat_index, file.path(out_dir, "earthstat_production_file_index.csv"))
+
+
+# LOAD AGREEMENT TABLE----------------------------------------------------------
+
+agree_all <- dt_pres
+
+# MAIN LOOP OVER TARGET RESOLUTIONS --------------------------------------------
+
+ks <- 1:10
+
+for (j in seq_len(nrow(targets))) {
+  
+  res_tag     <- targets$res_tag[j]
+  res_label   <- targets$resolution_label[j]
+  target_file <- targets$target_file[j]
+  
+  message("\n==============================")
+  message("Processing resolution ", res_label, " (", res_tag, ")")
+  message("==============================\n")
+  
+  out_dir_res <- file.path(out_dir, paste0("res_", res_tag))
+  dir.create(out_dir_res, recursive = TRUE, showWarnings = FALSE)
+  
+  template_r <- rast(target_file)[[1]]
+  values(template_r) <- NA_real_
+  
+  agree_dt <- copy(agree_all)[resolution == res_label, .(lon, lat, n_pos)]
+  agree_dt <- unique(agree_dt)
+  
+  # Join on the template cell index, not on raw lon/lat doubles: the raster
+  # centres and the harmonized CSV coordinates differ in the last binary digit
+  # at 0.2 and 0.4 degrees, so an exact lon/lat key matched only ~5% of cells.
+  agree_dt[, cell := cellFromXY(template_r, cbind(lon, lat))]
+  
+  dup_check <- agree_dt[, .N, by = cell][N > 1]
+  if (nrow(dup_check) > 0) {
+    stop("Duplicated cells in agreement table for resolution ", res_label)
+  }
+  
+  agree_dt <- agree_dt[, .(cell, n_pos)]
+  setkey(agree_dt, cell)
+  
+  ##############################################################################
+  # STEP 1: HARMONIZE EACH CROP TO THIS RESOLUTION
+  ##############################################################################
+  
+  qa_list <- lapply(seq_len(nrow(earthstat_index)), function(i) {
+    
+    crop <- earthstat_index$crop[i]
+    file <- earthstat_index$file[i]
+    
+    out_file <- file.path(out_dir_res, paste0(crop, "_Production_ll_", res_tag, ".tif"))
+    
+    harmonize_one_production_to_file(
+      file = file,
+      crop = crop,
+      template_r = template_r,
+      out_file = out_file,
+      method = "bilinear",
+      max_valid_value = 1e9
+    )
+  })
+  
+  qa_dt <- rbindlist(qa_list)
+  fwrite(
+    qa_dt,
+    file.path(out_dir_res, paste0("earthstat_harmonized_files_", res_tag, ".csv"))
+  )
+  
+  ##############################################################################
+  # STEP 2: SUMMARISE PER CROP
+  ##############################################################################
+  
+  crop_results   <- vector("list", length = nrow(earthstat_index))
+  global_results <- vector("list", length = nrow(earthstat_index))
+  
+  for (i in seq_len(nrow(earthstat_index))) {
+    
+    crop <- earthstat_index$crop[i]
+    file_ll <- file.path(out_dir_res, paste0(crop, "_Production_ll_", res_tag, ".tif"))
+    
+    message("Summarising ", crop, " at ", res_label, "°")
+    
+    r <- rast(file_ll)
+    
+    dt_crop <- as.data.table(as.data.frame(r, xy = TRUE, na.rm = FALSE))
+    setnames(dt_crop, c("x", "y", crop), c("lon", "lat", "production_tons"))
+    
+    dt_crop <- dt_crop[!is.na(production_tons) & production_tons > 0]
+    
+    dt_crop[, cell := cellFromXY(template_r, cbind(lon, lat))]
+    setkey(dt_crop, cell)
+    dt_crop <- agree_dt[dt_crop]
+    dt_crop[is.na(n_pos), n_pos := 0L]
+    
+    total_all <- dt_crop[, sum(production_tons, na.rm = TRUE)]
+    
+    crop_out <- data.table(
+      crop = crop,
+      k = c(0L, ks),
+      production_tons = NA_real_
+    )
+    
+    crop_out[k == 0, production_tons := total_all]
+    
+    for (kval in ks) {
+      crop_out[
+        k == kval,
+        production_tons := dt_crop[n_pos >= kval, sum(production_tons, na.rm = TRUE)]
+      ]
+    }
+    
+    tons_k1 <- crop_out[k == 1, production_tons]
+    tons_k5 <- crop_out[k == 5, production_tons]
+    
+    crop_out[, `:=`(
+      rule = ifelse(k == 0, "all_cells", paste0("k_ge_", k)),
+      resolution = res_label,
+      res_tag = res_tag,
+      share_of_all_cells = production_tons / total_all,
+      share_of_k1 = if (!is.na(tons_k1) && tons_k1 > 0) production_tons / tons_k1 else NA_real_,
+      share_of_k5 = if (!is.na(tons_k5) && tons_k5 > 0) production_tons / tons_k5 else NA_real_
+    )]
+    
+    crop_results[[i]] <- crop_out
+    global_results[[i]] <- crop_out[, .(k, production_tons)]
+    
+    rm(r, dt_crop, crop_out)
+    gc()
+  }
+  
+  ##############################################################################
+  # STEP 3: SAVE PER-CROP RESULTS
+  ##############################################################################
+  
+  prod_k_crop <- rbindlist(crop_results)
+  setorder(prod_k_crop, crop, k)
+  
+  fwrite(
+    prod_k_crop,
+    file.path(out_dir_res, paste0("earthstat_production_by_crop_k_agreement_", res_tag, ".csv"))
+  )
+  
+  ##############################################################################
+  # STEP 4: GLOBAL SUMMARY
+  ##############################################################################
+  
+  global_prod_k <- rbindlist(global_results)[
+    , .(production_tons = sum(production_tons, na.rm = TRUE)),
+    by = k
+  ][order(k)]
+  
+  global_prod_k[, `:=`(
+    rule = ifelse(k == 0, "all_cells", paste0("k_ge_", k)),
+    resolution = res_label,
+    res_tag = as.integer(res_tag)
+  )]
+  
+  global_all <- global_prod_k[k == 0, production_tons]
+  global_k1  <- global_prod_k[k == 1, production_tons]
+  global_k5  <- global_prod_k[k == 5, production_tons]
+  
+  global_prod_k[, `:=`(
+    share_of_all_cells = production_tons / global_all,
+    share_of_k1 = if (!is.na(global_k1) && global_k1 > 0) production_tons / global_k1 else NA_real_,
+    share_of_k5 = if (!is.na(global_k5) && global_k5 > 0) production_tons / global_k5 else NA_real_
+  )]
+  
+  print(global_prod_k)
+  
+  fwrite(
+    global_prod_k,
+    file.path(out_dir_res, paste0("earthstat_global_production_k_agreement_", res_tag, ".csv"))
+  )
+  
+  rm(template_r, agree_dt, qa_dt, prod_k_crop, global_prod_k, crop_results, global_results)
+  gc()
+}
 
 
 ## ----earthstat_crop_heatmap, fig.height=3.3, fig.width=3.7--------------------

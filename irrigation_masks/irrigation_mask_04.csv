@@ -38,7 +38,7 @@ lon,lat,country,code,continent,k
 -123.8,45.4,United States,840,Americas,1
 -123.8,45.8,United States,840,Americas,1
 -123.8,46.6,United States,840,Americas,1
--123.8,47,United States,840,Americas,1
+-123.8,47,United States,840,Americas,0
 -123.8,47.4,United States,840,Americas,0
 -123.8,48.6,Canada,124,Americas,3
 -123.8,49,Canada,124,Americas,0
@@ -54,7 +54,7 @@ lon,lat,country,code,continent,k
 -123.4,41,United States,840,Americas,0
 -123.4,41.4,United States,840,Americas,0
 -123.4,41.8,United States,840,Americas,0
--123.4,42.2,United States,840,Americas,3
+-123.4,42.2,United States,840,Americas,2
 -123.4,42.6,United States,840,Americas,3
 -123.4,43,United States,840,Americas,7
 -123.4,43.4,United States,840,Americas,6
@@ -79,7 +79,7 @@ lon,lat,country,code,continent,k
 -123,40.6,United States,840,Americas,0
 -123,41,United States,840,Americas,0
 -123,41.4,United States,840,Americas,10
--123,41.8,United States,840,Americas,2
+-123,41.8,United States,840,Americas,1
 -123,42.2,United States,840,Americas,9
 -123,42.6,United States,840,Americas,9
 -123,43,United States,840,Americas,0
@@ -107,14 +107,14 @@ lon,lat,country,code,continent,k
 -122.6,39,United States,840,Americas,3
 -122.6,39.4,United States,840,Americas,0
 -122.6,39.8,United States,840,Americas,9
--122.6,40.2,United States,840,Americas,2
+-122.6,40.2,United States,840,Americas,1
 -122.6,40.6,United States,840,Americas,0
 -122.6,41.4,United States,840,Americas,7
 -122.6,41.8,United States,840,Americas,9
 -122.6,42.2,United States,840,Americas,6
 -122.6,42.6,United States,840,Americas,6
 -122.6,43,United States,840,Americas,0
--122.6,43.8,United States,840,Americas,2
+-122.6,43.8,United States,840,Americas,1
 -122.6,44.2,United States,840,Americas,3
 -122.6,44.6,United States,840,Americas,8
 -122.6,45,United States,840,Americas,9
@@ -146,8 +146,8 @@ lon,lat,country,code,continent,k
 -122.2,41,United States,840,Americas,0
 -122.2,41.4,United States,840,Americas,0
 -122.2,41.8,United States,840,Americas,8
--122.2,42.2,United States,840,Americas,1
--122.2,42.6,United States,840,Americas,2
+-122.2,42.2,United States,840,Americas,0
+-122.2,42.6,United States,840,Americas,1
 -122.2,44.6,United States,840,Americas,0
 -122.2,45,United States,840,Americas,0
 -122.2,45.4,United States,840,Americas,6
@@ -163,7 +163,7 @@ lon,lat,country,code,continent,k
 -122.2,51,Canada,124,Americas,0
 -122.2,51.4,Canada,124,Americas,0
 -122.2,51.8,Canada,124,Americas,5
--122.2,52.2,Canada,124,Americas,2
+-122.2,52.2,Canada,124,Americas,1
 -122.2,52.6,Canada,124,Americas,0
 -122.2,56.2,Canada,124,Americas,0
 -121.8,36.6,United States,840,Americas,9
@@ -224,7 +224,7 @@ lon,lat,country,code,continent,k
 -121.4,42.6,United States,840,Americas,8
 -121.4,43,United States,840,Americas,1
 -121.4,43.4,United States,840,Americas,3
--121.4,43.8,United States,840,Americas,1
+-121.4,43.8,United States,840,Americas,0
 -121.4,44.2,United States,840,Americas,8
 -121.4,44.6,United States,840,Americas,8
 -121.4,45,United States,840,Americas,2
@@ -342,7 +342,7 @@ lon,lat,country,code,continent,k
 -120.2,39.4,United States,840,Americas,0
 -120.2,39.8,United States,840,Americas,9
 -120.2,40.2,United States,840,Americas,8
--120.2,40.6,United States,840,Americas,1
+-120.2,40.6,United States,840,Americas,0
 -120.2,41,United States,840,Americas,4
 -120.2,41.4,United States,840,Americas,7
 -120.2,41.8,United States,840,Americas,8
@@ -398,7 +398,7 @@ lon,lat,country,code,continent,k
 -119.8,43.8,United States,840,Americas,4
 -119.8,44.2,United States,840,Americas,6
 -119.8,44.6,United States,840,Americas,5
--119.8,45,United States,840,Americas,1
+-119.8,45,United States,840,Americas,0
 -119.8,45.4,United States,840,Americas,9
 -119.8,45.8,United States,840,Americas,9
 -119.8,46.2,United States,840,Americas,10
@@ -452,7 +452,7 @@ lon,lat,country,code,continent,k
 -119.4,48.6,United States,840,Americas,7
 -119.4,49,Canada,124,Americas,2
 -119.4,49.4,Canada,124,Americas,0
--119.4,49.8,Canada,124,Americas,6
+-119.4,49.8,Canada,124,Americas,5
 -119.4,50.2,Canada,124,Americas,8
 -119.4,50.6,Canada,124,Americas,8
 -119.4,53,Canada,124,Americas,0
@@ -535,7 +535,7 @@ lon,lat,country,code,continent,k
 -118.6,47.8,United States,840,Americas,7
 -118.6,48.2,United States,840,Americas,0
 -118.6,48.6,United States,840,Americas,1
--118.6,49,Canada,124,Americas,2
+-118.6,49,Canada,124,Americas,1
 -118.6,49.4,Canada,124,Americas,0
 -118.6,55,Canada,124,Americas,0
 -118.6,55.4,Canada,124,Americas,0
@@ -676,9 +676,9 @@ lon,lat,country,code,continent,k
 -117,39.4,United States,840,Americas,0
 -117,39.8,United States,840,Americas,0
 -117,40.2,United States,840,Americas,1
--117,40.6,United States,840,Americas,6
+-117,40.6,United States,840,Americas,5
 -117,41,United States,840,Americas,1
--117,41.4,United States,840,Americas,1
+-117,41.4,United States,840,Americas,0
 -117,41.8,United States,840,Americas,0
 -117,42.6,United States,840,Americas,1
 -117,43,United States,840,Americas,1
@@ -724,7 +724,7 @@ lon,lat,country,code,continent,k
 -116.6,39.4,United States,840,Americas,0
 -116.6,39.8,United States,840,Americas,0
 -116.6,40.2,United States,840,Americas,0
--116.6,40.6,United States,840,Americas,6
+-116.6,40.6,United States,840,Americas,5
 -116.6,41,United States,840,Americas,5
 -116.6,41.4,United States,840,Americas,3
 -116.6,41.8,United States,840,Americas,6
@@ -780,7 +780,7 @@ lon,lat,country,code,continent,k
 -116.2,43.4,United States,840,Americas,9
 -116.2,43.8,United States,840,Americas,10
 -116.2,44.2,United States,840,Americas,0
--116.2,44.6,United States,840,Americas,10
+-116.2,44.6,United States,840,Americas,9
 -116.2,45,United States,840,Americas,10
 -116.2,45.4,United States,840,Americas,0
 -116.2,45.8,United States,840,Americas,0
@@ -816,7 +816,7 @@ lon,lat,country,code,continent,k
 -115.8,41,United States,840,Americas,1
 -115.8,41.4,United States,840,Americas,5
 -115.8,41.8,United States,840,Americas,6
--115.8,42.2,United States,840,Americas,1
+-115.8,42.2,United States,840,Americas,0
 -115.8,42.6,United States,840,Americas,5
 -115.8,43,United States,840,Americas,10
 -115.8,43.4,United States,840,Americas,3
@@ -934,7 +934,7 @@ lon,lat,country,code,continent,k
 -114.6,43.4,United States,840,Americas,8
 -114.6,44.2,United States,840,Americas,0
 -114.6,44.6,United States,840,Americas,0
--114.6,47,United States,840,Americas,1
+-114.6,47,United States,840,Americas,0
 -114.6,47.4,United States,840,Americas,3
 -114.6,47.8,United States,840,Americas,2
 -114.6,48.2,United States,840,Americas,7
@@ -1020,7 +1020,7 @@ lon,lat,country,code,continent,k
 -113.8,40.2,United States,840,Americas,0
 -113.8,41,United States,840,Americas,0
 -113.8,41.4,United States,840,Americas,0
--113.8,41.8,United States,840,Americas,1
+-113.8,41.8,United States,840,Americas,0
 -113.8,42.2,United States,840,Americas,10
 -113.8,42.6,United States,840,Americas,10
 -113.8,43,United States,840,Americas,10
@@ -1029,7 +1029,7 @@ lon,lat,country,code,continent,k
 -113.8,44.2,United States,840,Americas,6
 -113.8,44.6,United States,840,Americas,9
 -113.8,45,United States,840,Americas,9
--113.8,45.4,United States,840,Americas,9
+-113.8,45.4,United States,840,Americas,8
 -113.8,45.8,United States,840,Americas,3
 -113.8,46.2,United States,840,Americas,9
 -113.8,46.6,United States,840,Americas,9
@@ -1037,7 +1037,7 @@ lon,lat,country,code,continent,k
 -113.8,47.4,United States,840,Americas,8
 -113.8,47.8,United States,840,Americas,0
 -113.8,48.6,United States,840,Americas,0
--113.8,49,Canada,124,Americas,1
+-113.8,49,Canada,124,Americas,0
 -113.8,49.4,Canada,124,Americas,6
 -113.8,49.8,Canada,124,Americas,4
 -113.8,50.2,Canada,124,Americas,7
@@ -1122,10 +1122,10 @@ lon,lat,country,code,continent,k
 -113,43.4,United States,840,Americas,0
 -113,43.8,United States,840,Americas,10
 -113,44.2,United States,840,Americas,2
--113,44.6,United States,840,Americas,3
+-113,44.6,United States,840,Americas,2
 -113,45,United States,840,Americas,9
 -113,45.4,United States,840,Americas,6
--113,45.8,United States,840,Americas,5
+-113,45.8,United States,840,Americas,4
 -113,46.2,United States,840,Americas,7
 -113,46.6,United States,840,Americas,9
 -113,47,United States,840,Americas,7
@@ -1181,7 +1181,7 @@ lon,lat,country,code,continent,k
 -112.6,45.8,United States,840,Americas,9
 -112.6,46.2,United States,840,Americas,7
 -112.6,46.6,United States,840,Americas,7
--112.6,47,United States,840,Americas,1
+-112.6,47,United States,840,Americas,0
 -112.6,47.4,United States,840,Americas,0
 -112.6,47.8,United States,840,Americas,0
 -112.6,48.2,United States,840,Americas,7
@@ -1249,7 +1249,7 @@ lon,lat,country,code,continent,k
 -112.2,50.2,Canada,124,Americas,10
 -112.2,50.6,Canada,124,Americas,9
 -112.2,51,Canada,124,Americas,8
--112.2,51.4,Canada,124,Americas,3
+-112.2,51.4,Canada,124,Americas,2
 -112.2,51.8,Canada,124,Americas,1
 -112.2,52.2,Canada,124,Americas,0
 -112.2,52.6,Canada,124,Americas,0
@@ -1396,7 +1396,7 @@ lon,lat,country,code,continent,k
 -111,34.2,United States,840,Americas,0
 -111,38.2,United States,840,Americas,0
 -111,38.6,United States,840,Americas,0
--111,39,United States,840,Americas,6
+-111,39,United States,840,Americas,5
 -111,39.4,United States,840,Americas,5
 -111,39.8,United States,840,Americas,1
 -111,40.2,United States,840,Americas,1
@@ -1526,7 +1526,7 @@ lon,lat,country,code,continent,k
 -110.2,42.2,United States,840,Americas,2
 -110.2,42.6,United States,840,Americas,9
 -110.2,43,United States,840,Americas,9
--110.2,43.4,United States,840,Americas,2
+-110.2,43.4,United States,840,Americas,1
 -110.2,43.8,United States,840,Americas,0
 -110.2,45.8,United States,840,Americas,3
 -110.2,46.2,United States,840,Americas,0
@@ -1600,7 +1600,7 @@ lon,lat,country,code,continent,k
 -109.8,49,Canada,124,Americas,0
 -109.8,49.4,Canada,124,Americas,4
 -109.8,49.8,Canada,124,Americas,3
--109.8,50.2,Canada,124,Americas,1
+-109.8,50.2,Canada,124,Americas,0
 -109.8,50.6,Canada,124,Americas,1
 -109.8,51,Canada,124,Americas,3
 -109.8,51.4,Canada,124,Americas,1
@@ -1653,7 +1653,7 @@ lon,lat,country,code,continent,k
 -109.4,46.6,United States,840,Americas,5
 -109.4,47,United States,840,Americas,0
 -109.4,47.4,United States,840,Americas,0
--109.4,47.8,United States,840,Americas,1
+-109.4,47.8,United States,840,Americas,0
 -109.4,48.2,United States,840,Americas,2
 -109.4,48.6,United States,840,Americas,6
 -109.4,49,Canada,124,Americas,2
@@ -1700,7 +1700,7 @@ lon,lat,country,code,continent,k
 -109,39,United States,840,Americas,1
 -109,39.4,United States,840,Americas,3
 -109,39.8,United States,840,Americas,1
--109,40.2,United States,840,Americas,7
+-109,40.2,United States,840,Americas,6
 -109,40.6,United States,840,Americas,1
 -109,41,United States,840,Americas,0
 -109,41.4,United States,840,Americas,0
@@ -1765,7 +1765,7 @@ lon,lat,country,code,continent,k
 -108.6,38.6,United States,840,Americas,0
 -108.6,39,United States,840,Americas,8
 -108.6,39.4,United States,840,Americas,8
--108.6,39.8,United States,840,Americas,2
+-108.6,39.8,United States,840,Americas,1
 -108.6,40.2,United States,840,Americas,1
 -108.6,40.6,United States,840,Americas,0
 -108.6,41.4,United States,840,Americas,0
@@ -1787,7 +1787,7 @@ lon,lat,country,code,continent,k
 -108.6,48.2,United States,840,Americas,5
 -108.6,48.6,United States,840,Americas,7
 -108.6,49,Canada,124,Americas,5
--108.6,49.4,Canada,124,Americas,2
+-108.6,49.4,Canada,124,Americas,1
 -108.6,49.8,Canada,124,Americas,2
 -108.6,50.2,Canada,124,Americas,1
 -108.6,50.6,Canada,124,Americas,0
@@ -1901,9 +1901,9 @@ lon,lat,country,code,continent,k
 -107.8,40.2,United States,840,Americas,7
 -107.8,40.6,United States,840,Americas,2
 -107.8,41,United States,840,Americas,4
--107.8,41.4,United States,840,Americas,1
+-107.8,41.4,United States,840,Americas,0
 -107.8,42.6,United States,840,Americas,1
--107.8,43,United States,840,Americas,1
+-107.8,43,United States,840,Americas,0
 -107.8,43.4,United States,840,Americas,1
 -107.8,43.8,United States,840,Americas,10
 -107.8,44.2,United States,840,Americas,10
@@ -2045,7 +2045,7 @@ lon,lat,country,code,continent,k
 -107,44.6,United States,840,Americas,9
 -107,45,United States,840,Americas,6
 -107,45.4,United States,840,Americas,0
--107,45.8,United States,840,Americas,1
+-107,45.8,United States,840,Americas,0
 -107,46.2,United States,840,Americas,8
 -107,46.6,United States,840,Americas,0
 -107,47,United States,840,Americas,0
@@ -2108,7 +2108,7 @@ lon,lat,country,code,continent,k
 -106.6,41,United States,840,Americas,8
 -106.6,41.4,United States,840,Americas,9
 -106.6,41.8,United States,840,Americas,7
--106.6,42.2,United States,840,Americas,1
+-106.6,42.2,United States,840,Americas,0
 -106.6,42.6,United States,840,Americas,5
 -106.6,43,United States,840,Americas,6
 -106.6,43.4,United States,840,Americas,0
@@ -2131,7 +2131,7 @@ lon,lat,country,code,continent,k
 -106.6,50.2,Canada,124,Americas,1
 -106.6,50.6,Canada,124,Americas,3
 -106.6,51,Canada,124,Americas,7
--106.6,51.4,Canada,124,Americas,8
+-106.6,51.4,Canada,124,Americas,7
 -106.6,51.8,Canada,124,Americas,6
 -106.6,52.2,Canada,124,Americas,5
 -106.6,52.6,Canada,124,Americas,1
@@ -2178,11 +2178,11 @@ lon,lat,country,code,continent,k
 -106.2,39.8,United States,840,Americas,2
 -106.2,40.2,United States,840,Americas,7
 -106.2,40.6,United States,840,Americas,8
--106.2,41,United States,840,Americas,8
+-106.2,41,United States,840,Americas,7
 -106.2,41.4,United States,840,Americas,6
 -106.2,41.8,United States,840,Americas,8
 -106.2,42.2,United States,840,Americas,0
--106.2,42.6,United States,840,Americas,1
+-106.2,42.6,United States,840,Americas,0
 -106.2,43,United States,840,Americas,0
 -106.2,43.4,United States,840,Americas,0
 -106.2,43.8,United States,840,Americas,1
@@ -2190,12 +2190,12 @@ lon,lat,country,code,continent,k
 -106.2,44.6,United States,840,Americas,6
 -106.2,45,United States,840,Americas,0
 -106.2,45.4,United States,840,Americas,1
--106.2,45.8,United States,840,Americas,1
+-106.2,45.8,United States,840,Americas,0
 -106.2,46.2,United States,840,Americas,6
 -106.2,46.6,United States,840,Americas,5
 -106.2,47,United States,840,Americas,0
 -106.2,47.4,United States,840,Americas,0
--106.2,47.8,United States,840,Americas,1
+-106.2,47.8,United States,840,Americas,0
 -106.2,48.2,United States,840,Americas,7
 -106.2,48.6,United States,840,Americas,6
 -106.2,49,Canada,124,Americas,1
@@ -2314,7 +2314,7 @@ lon,lat,country,code,continent,k
 -105.4,38.6,United States,840,Americas,0
 -105.4,39,United States,840,Americas,0
 -105.4,39.4,United States,840,Americas,0
--105.4,39.8,United States,840,Americas,1
+-105.4,39.8,United States,840,Americas,0
 -105.4,40.2,United States,840,Americas,8
 -105.4,40.6,United States,840,Americas,1
 -105.4,41,United States,840,Americas,2
@@ -2340,7 +2340,7 @@ lon,lat,country,code,continent,k
 -105.4,49,Canada,124,Americas,0
 -105.4,49.4,Canada,124,Americas,1
 -105.4,49.8,Canada,124,Americas,1
--105.4,50.2,Canada,124,Americas,6
+-105.4,50.2,Canada,124,Americas,5
 -105.4,50.6,Canada,124,Americas,2
 -105.4,51,Canada,124,Americas,1
 -105.4,51.4,Canada,124,Americas,1
@@ -2407,7 +2407,7 @@ lon,lat,country,code,continent,k
 -105,44.6,United States,840,Americas,0
 -105,45,United States,840,Americas,0
 -105,45.4,United States,840,Americas,0
--105,45.8,United States,840,Americas,1
+-105,45.8,United States,840,Americas,0
 -105,46.2,United States,840,Americas,4
 -105,46.6,United States,840,Americas,3
 -105,47,United States,840,Americas,2
@@ -2473,7 +2473,7 @@ lon,lat,country,code,continent,k
 -104.6,37.8,United States,840,Americas,3
 -104.6,38.2,United States,840,Americas,6
 -104.6,38.6,United States,840,Americas,1
--104.6,39,United States,840,Americas,1
+-104.6,39,United States,840,Americas,0
 -104.6,39.4,United States,840,Americas,2
 -104.6,39.8,United States,840,Americas,6
 -104.6,40.2,United States,840,Americas,10
@@ -2483,7 +2483,7 @@ lon,lat,country,code,continent,k
 -104.6,41.8,United States,840,Americas,9
 -104.6,42.2,United States,840,Americas,8
 -104.6,42.6,United States,840,Americas,6
--104.6,43,United States,840,Americas,1
+-104.6,43,United States,840,Americas,0
 -104.6,43.4,United States,840,Americas,0
 -104.6,43.8,United States,840,Americas,0
 -104.6,44.2,United States,840,Americas,1
@@ -2562,7 +2562,7 @@ lon,lat,country,code,continent,k
 -104.2,42.6,United States,840,Americas,6
 -104.2,43,United States,840,Americas,2
 -104.2,43.4,United States,840,Americas,0
--104.2,43.8,United States,840,Americas,1
+-104.2,43.8,United States,840,Americas,0
 -104.2,44.2,United States,840,Americas,1
 -104.2,44.6,United States,840,Americas,4
 -104.2,45,United States,840,Americas,0
@@ -2713,7 +2713,7 @@ lon,lat,country,code,continent,k
 -103.4,37.8,United States,840,Americas,2
 -103.4,38.2,United States,840,Americas,10
 -103.4,38.6,United States,840,Americas,0
--103.4,39,United States,840,Americas,2
+-103.4,39,United States,840,Americas,1
 -103.4,39.4,United States,840,Americas,7
 -103.4,39.8,United States,840,Americas,7
 -103.4,40.2,United States,840,Americas,9
@@ -2809,7 +2809,7 @@ lon,lat,country,code,continent,k
 -103,43,United States,840,Americas,3
 -103,43.4,United States,840,Americas,1
 -103,43.8,United States,840,Americas,1
--103,44.2,United States,840,Americas,1
+-103,44.2,United States,840,Americas,0
 -103,44.6,United States,840,Americas,0
 -103,45,United States,840,Americas,6
 -103,45.4,United States,840,Americas,0
@@ -3390,7 +3390,7 @@ lon,lat,country,code,continent,k
 -100.2,43,United States,840,Americas,6
 -100.2,43.4,United States,840,Americas,1
 -100.2,43.8,United States,840,Americas,0
--100.2,44.2,United States,840,Americas,1
+-100.2,44.2,United States,840,Americas,0
 -100.2,44.6,United States,840,Americas,7
 -100.2,45,United States,840,Americas,0
 -100.2,45.4,United States,840,Americas,0
@@ -3564,7 +3564,7 @@ lon,lat,country,code,continent,k
 -99.4,42.2,United States,840,Americas,7
 -99.4,42.6,United States,840,Americas,9
 -99.4,43,United States,840,Americas,2
--99.4,43.4,United States,840,Americas,1
+-99.4,43.4,United States,840,Americas,0
 -99.4,43.8,United States,840,Americas,0
 -99.4,44.2,United States,840,Americas,1
 -99.4,44.6,United States,840,Americas,1
@@ -3742,10 +3742,10 @@ lon,lat,country,code,continent,k
 -98.6,43,United States,840,Americas,3
 -98.6,43.4,United States,840,Americas,1
 -98.6,43.8,United States,840,Americas,0
--98.6,44.2,United States,840,Americas,1
+-98.6,44.2,United States,840,Americas,0
 -98.6,44.6,United States,840,Americas,2
 -98.6,45,United States,840,Americas,2
--98.6,45.4,United States,840,Americas,1
+-98.6,45.4,United States,840,Americas,0
 -98.6,45.8,United States,840,Americas,0
 -98.6,46.2,United States,840,Americas,6
 -98.6,46.6,United States,840,Americas,0
@@ -3932,7 +3932,7 @@ lon,lat,country,code,continent,k
 -97.8,48.2,United States,840,Americas,0
 -97.8,48.6,United States,840,Americas,0
 -97.8,49,Canada,124,Americas,0
--97.8,49.4,Canada,124,Americas,2
+-97.8,49.4,Canada,124,Americas,1
 -97.8,49.8,Canada,124,Americas,1
 -97.8,50.2,Canada,124,Americas,1
 -97.8,50.6,Canada,124,Americas,0
@@ -3985,7 +3985,7 @@ lon,lat,country,code,continent,k
 -97.4,37.8,United States,840,Americas,9
 -97.4,38.2,United States,840,Americas,8
 -97.4,38.6,United States,840,Americas,5
--97.4,39,United States,840,Americas,3
+-97.4,39,United States,840,Americas,2
 -97.4,39.4,United States,840,Americas,8
 -97.4,39.8,United States,840,Americas,9
 -97.4,40.2,United States,840,Americas,10
@@ -4003,7 +4003,7 @@ lon,lat,country,code,continent,k
 -97.4,45,United States,840,Americas,2
 -97.4,45.4,United States,840,Americas,0
 -97.4,45.8,United States,840,Americas,0
--97.4,46.2,United States,840,Americas,6
+-97.4,46.2,United States,840,Americas,5
 -97.4,46.6,United States,840,Americas,5
 -97.4,47,United States,840,Americas,0
 -97.4,47.4,United States,840,Americas,0
@@ -4136,11 +4136,11 @@ lon,lat,country,code,continent,k
 -96.6,43,United States,840,Americas,7
 -96.6,43.4,United States,840,Americas,0
 -96.6,43.8,United States,840,Americas,0
--96.6,44.2,United States,840,Americas,7
+-96.6,44.2,United States,840,Americas,6
 -96.6,44.6,United States,840,Americas,0
 -96.6,45,United States,840,Americas,0
 -96.6,45.4,United States,840,Americas,0
--96.6,45.8,United States,840,Americas,1
+-96.6,45.8,United States,840,Americas,0
 -96.6,46.2,United States,840,Americas,0
 -96.6,46.6,United States,840,Americas,0
 -96.6,47,United States,840,Americas,0
@@ -4196,7 +4196,7 @@ lon,lat,country,code,continent,k
 -96.2,41.8,United States,840,Americas,9
 -96.2,42.2,United States,840,Americas,8
 -96.2,42.6,United States,840,Americas,1
--96.2,43,United States,840,Americas,2
+-96.2,43,United States,840,Americas,1
 -96.2,43.4,United States,840,Americas,0
 -96.2,43.8,United States,840,Americas,0
 -96.2,44.2,United States,840,Americas,0
@@ -4655,7 +4655,7 @@ lon,lat,country,code,continent,k
 -93,43.8,United States,840,Americas,0
 -93,44.2,United States,840,Americas,0
 -93,44.6,United States,840,Americas,7
--93,45,United States,840,Americas,2
+-93,45,United States,840,Americas,1
 -93,45.4,United States,840,Americas,2
 -93,45.8,United States,840,Americas,0
 -93,46.2,United States,840,Americas,0
@@ -4770,7 +4770,7 @@ lon,lat,country,code,continent,k
 -92.2,43.8,United States,840,Americas,0
 -92.2,44.2,United States,840,Americas,0
 -92.2,44.6,United States,840,Americas,0
--92.2,45,United States,840,Americas,6
+-92.2,45,United States,840,Americas,5
 -92.2,45.4,United States,840,Americas,1
 -92.2,45.8,United States,840,Americas,0
 -92.2,46.2,United States,840,Americas,0
@@ -4932,7 +4932,7 @@ lon,lat,country,code,continent,k
 -91,40.2,United States,840,Americas,0
 -91,40.6,United States,840,Americas,6
 -91,41,United States,840,Americas,6
--91,41.4,United States,840,Americas,6
+-91,41.4,United States,840,Americas,5
 -91,41.8,United States,840,Americas,0
 -91,42.2,United States,840,Americas,0
 -91,42.6,United States,840,Americas,0
@@ -5243,10 +5243,10 @@ lon,lat,country,code,continent,k
 -89,41.4,United States,840,Americas,0
 -89,41.8,United States,840,Americas,8
 -89,42.2,United States,840,Americas,0
--89,42.6,United States,840,Americas,7
+-89,42.6,United States,840,Americas,6
 -89,43,United States,840,Americas,1
 -89,43.4,United States,840,Americas,0
--89,43.8,United States,840,Americas,3
+-89,43.8,United States,840,Americas,2
 -89,44.2,United States,840,Americas,7
 -89,44.6,United States,840,Americas,6
 -89,45,United States,840,Americas,1
@@ -5597,7 +5597,7 @@ lon,lat,country,code,continent,k
 -86.2,38.6,United States,840,Americas,0
 -86.2,39,United States,840,Americas,0
 -86.2,39.4,United States,840,Americas,2
--86.2,39.8,United States,840,Americas,1
+-86.2,39.8,United States,840,Americas,0
 -86.2,40.2,United States,840,Americas,0
 -86.2,40.6,United States,840,Americas,0
 -86.2,41,United States,840,Americas,7
@@ -5607,7 +5607,7 @@ lon,lat,country,code,continent,k
 -86.2,42.6,United States,840,Americas,4
 -86.2,43,United States,840,Americas,3
 -86.2,43.4,United States,840,Americas,5
--86.2,43.8,United States,840,Americas,3
+-86.2,43.8,United States,840,Americas,2
 -86.2,44.2,United States,840,Americas,0
 -86.2,44.6,United States,840,Americas,0
 -86.2,45,United States,840,Americas,0
@@ -6041,7 +6041,7 @@ lon,lat,country,code,continent,k
 -83,40.2,United States,840,Americas,0
 -83,40.6,United States,840,Americas,0
 -83,41,United States,840,Americas,0
--83,41.4,United States,840,Americas,1
+-83,41.4,United States,840,Americas,0
 -83,41.8,United States,840,Americas,0
 -83,42.2,Canada,124,Americas,2
 -83,42.6,United States,840,Americas,1
@@ -6186,7 +6186,7 @@ lon,lat,country,code,continent,k
 -81.8,41.4,United States,840,Americas,1
 -81.8,42.2,Canada,124,Americas,0
 -81.8,42.6,Canada,124,Americas,1
--81.8,43,Canada,124,Americas,1
+-81.8,43,Canada,124,Americas,0
 -81.8,43.4,Canada,124,Americas,1
 -81.8,43.8,Canada,124,Americas,0
 -81.8,44.2,Canada,124,Americas,0
@@ -6237,7 +6237,7 @@ lon,lat,country,code,continent,k
 -81.4,41.4,United States,840,Americas,0
 -81.4,41.8,United States,840,Americas,1
 -81.4,42.6,Canada,124,Americas,1
--81.4,43,Canada,124,Americas,1
+-81.4,43,Canada,124,Americas,0
 -81.4,43.4,Canada,124,Americas,1
 -81.4,43.8,Canada,124,Americas,0
 -81.4,44.2,Canada,124,Americas,0
@@ -6462,7 +6462,7 @@ lon,lat,country,code,continent,k
 -79.8,41.8,United States,840,Americas,0
 -79.8,42.2,United States,840,Americas,0
 -79.8,42.6,Canada,124,Americas,0
--79.8,43,Canada,124,Americas,2
+-79.8,43,Canada,124,Americas,1
 -79.8,43.4,Canada,124,Americas,2
 -79.8,43.8,Canada,124,Americas,3
 -79.8,44.2,Canada,124,Americas,5
@@ -6984,7 +6984,7 @@ lon,lat,country,code,continent,k
 -76.2,36.2,United States,840,Americas,0
 -76.2,36.6,United States,840,Americas,1
 -76.2,38.6,United States,840,Americas,3
--76.2,39.4,United States,840,Americas,1
+-76.2,39.4,United States,840,Americas,0
 -76.2,39.8,United States,840,Americas,0
 -76.2,40.2,United States,840,Americas,0
 -76.2,40.6,United States,840,Americas,0
@@ -7225,7 +7225,7 @@ lon,lat,country,code,continent,k
 -74.6,39.8,United States,840,Americas,4
 -74.6,40.2,United States,840,Americas,6
 -74.6,40.6,United States,840,Americas,0
--74.6,41,United States,840,Americas,1
+-74.6,41,United States,840,Americas,0
 -74.6,41.4,United States,840,Americas,0
 -74.6,41.8,United States,840,Americas,0
 -74.6,42.2,United States,840,Americas,0
@@ -7585,7 +7585,7 @@ lon,lat,country,code,continent,k
 -72.2,18.6,Haiti,332,Americas,10
 -72.2,19,Haiti,332,Americas,2
 -72.2,19.4,Haiti,332,Americas,9
--72.2,41,United States,840,Americas,2
+-72.2,41,United States,840,Americas,1
 -72.2,41.4,United States,840,Americas,0
 -72.2,41.8,United States,840,Americas,0
 -72.2,42.2,United States,840,Americas,0
@@ -7664,8 +7664,8 @@ lon,lat,country,code,continent,k
 -71.8,18.6,Dominican Republic,214,Americas,7
 -71.8,19,Haiti,332,Americas,9
 -71.8,19.4,Haiti,332,Americas,7
--71.8,41.4,United States,840,Americas,1
--71.8,41.8,United States,840,Americas,1
+-71.8,41.4,United States,840,Americas,0
+-71.8,41.8,United States,840,Americas,0
 -71.8,42.2,United States,840,Americas,0
 -71.8,42.6,United States,840,Americas,0
 -71.8,43,United States,840,Americas,0
@@ -7750,7 +7750,7 @@ lon,lat,country,code,continent,k
 -71.4,41.8,United States,840,Americas,1
 -71.4,42.2,United States,840,Americas,1
 -71.4,42.6,United States,840,Americas,1
--71.4,43,United States,840,Americas,1
+-71.4,43,United States,840,Americas,0
 -71.4,43.4,United States,840,Americas,0
 -71.4,43.8,United States,840,Americas,0
 -71.4,44.2,United States,840,Americas,0
@@ -8015,7 +8015,7 @@ lon,lat,country,code,continent,k
 -69.8,11.8,Venezuela,862,Americas,2
 -69.8,18.6,Dominican Republic,214,Americas,6
 -69.8,19,Dominican Republic,214,Americas,7
--69.8,43.8,United States,840,Americas,1
+-69.8,43.8,United States,840,Americas,0
 -69.8,44.2,United States,840,Americas,0
 -69.8,44.6,United States,840,Americas,0
 -69.8,45,United States,840,Americas,0
@@ -8697,7 +8697,7 @@ lon,lat,country,code,continent,k
 -65,46.6,Canada,124,Americas,0
 -65,47,Canada,124,Americas,0
 -65,47.4,Canada,124,Americas,0
--64.6,-40.2,Argentina,32,Americas,4
+-64.6,-40.2,Argentina,32,Americas,3
 -64.6,-39,Argentina,32,Americas,0
 -64.6,-38.6,Argentina,32,Americas,0
 -64.6,-38.2,Argentina,32,Americas,0
@@ -9184,7 +9184,7 @@ lon,lat,country,code,continent,k
 -62.6,10.2,Venezuela,862,Americas,0
 -62.6,10.6,Venezuela,862,Americas,1
 -62.6,46.2,Canada,124,Americas,0
--62.2,-39.8,Argentina,32,Americas,4
+-62.2,-39.8,Argentina,32,Americas,3
 -62.2,-39.4,Argentina,32,Americas,6
 -62.2,-38.6,Argentina,32,Americas,1
 -62.2,-38.2,Argentina,32,Americas,0
@@ -13773,8 +13773,8 @@ lon,lat,country,code,continent,k
 -6.19999999999999,39.4,Spain,724,Europe,7
 -6.19999999999999,39.8,Spain,724,Europe,10
 -6.19999999999999,40.2,Spain,724,Europe,10
--6.19999999999999,40.6,Spain,724,Europe,3
--6.19999999999999,41,Spain,724,Europe,2
+-6.19999999999999,40.6,Spain,724,Europe,2
+-6.19999999999999,41,Spain,724,Europe,1
 -6.19999999999999,41.4,Spain,724,Europe,2
 -6.19999999999999,41.8,Spain,724,Europe,3
 -6.19999999999999,42.2,Spain,724,Europe,9
@@ -13897,7 +13897,7 @@ lon,lat,country,code,continent,k
 -5.39999999999999,41.8,Spain,724,Europe,9
 -5.39999999999999,42.2,Spain,724,Europe,9
 -5.39999999999999,42.6,Spain,724,Europe,9
--5.39999999999999,43,Spain,724,Europe,1
+-5.39999999999999,43,Spain,724,Europe,0
 -5.39999999999999,43.4,Spain,724,Europe,1
 -5.39999999999999,50.2,United Kingdom,826,Europe,0
 -5.39999999999999,56.2,United Kingdom,826,Europe,0
@@ -13940,7 +13940,7 @@ lon,lat,country,code,continent,k
 -4.99999999999999,38.2,Spain,724,Europe,3
 -4.99999999999999,38.6,Spain,724,Europe,4
 -4.99999999999999,39,Spain,724,Europe,1
--4.99999999999999,39.4,Spain,724,Europe,2
+-4.99999999999999,39.4,Spain,724,Europe,1
 -4.99999999999999,39.8,Spain,724,Europe,9
 -4.99999999999999,40.2,Spain,724,Europe,9
 -4.99999999999999,40.6,Spain,724,Europe,7
@@ -13988,7 +13988,7 @@ lon,lat,country,code,continent,k
 -4.59999999999999,38.2,Spain,724,Europe,6
 -4.59999999999999,38.6,Spain,724,Europe,2
 -4.59999999999999,39,Spain,724,Europe,2
--4.59999999999999,39.4,Spain,724,Europe,2
+-4.59999999999999,39.4,Spain,724,Europe,1
 -4.59999999999999,39.8,Spain,724,Europe,9
 -4.59999999999999,40.2,Spain,724,Europe,8
 -4.59999999999999,40.6,Spain,724,Europe,7
@@ -13997,7 +13997,7 @@ lon,lat,country,code,continent,k
 -4.59999999999999,41.8,Spain,724,Europe,10
 -4.59999999999999,42.2,Spain,724,Europe,9
 -4.59999999999999,42.6,Spain,724,Europe,8
--4.59999999999999,43,Spain,724,Europe,1
+-4.59999999999999,43,Spain,724,Europe,0
 -4.59999999999999,43.4,Spain,724,Europe,1
 -4.59999999999999,50.6,United Kingdom,826,Europe,0
 -4.59999999999999,51.8,United Kingdom,826,Europe,0
@@ -14049,8 +14049,8 @@ lon,lat,country,code,continent,k
 -4.19999999999999,42.6,Spain,724,Europe,8
 -4.19999999999999,43,Spain,724,Europe,1
 -4.19999999999999,43.4,Spain,724,Europe,1
--4.19999999999999,48.2,France,250,Europe,1
--4.19999999999999,48.6,France,250,Europe,1
+-4.19999999999999,48.2,France,250,Europe,0
+-4.19999999999999,48.6,France,250,Europe,0
 -4.19999999999999,50.6,United Kingdom,826,Europe,0
 -4.19999999999999,51,United Kingdom,826,Europe,0
 -4.19999999999999,51.8,United Kingdom,826,Europe,0
@@ -14154,10 +14154,10 @@ lon,lat,country,code,continent,k
 -3.39999999999999,39.8,Spain,724,Europe,8
 -3.39999999999999,40.2,Spain,724,Europe,9
 -3.39999999999999,40.6,Spain,724,Europe,10
--3.39999999999999,41,Spain,724,Europe,1
+-3.39999999999999,41,Spain,724,Europe,0
 -3.39999999999999,41.4,Spain,724,Europe,5
 -3.39999999999999,41.8,Spain,724,Europe,7
--3.39999999999999,42.2,Spain,724,Europe,1
+-3.39999999999999,42.2,Spain,724,Europe,0
 -3.39999999999999,42.6,Spain,724,Europe,2
 -3.39999999999999,43,Spain,724,Europe,1
 -3.39999999999999,43.4,Spain,724,Europe,1
@@ -14224,9 +14224,9 @@ lon,lat,country,code,continent,k
 -2.99999999999999,48.6,France,250,Europe,0
 -2.99999999999999,51,United Kingdom,826,Europe,0
 -2.99999999999999,51.8,United Kingdom,826,Europe,0
--2.99999999999999,52.2,United Kingdom,826,Europe,1
+-2.99999999999999,52.2,United Kingdom,826,Europe,0
 -2.99999999999999,52.6,United Kingdom,826,Europe,2
--2.99999999999999,53,United Kingdom,826,Europe,1
+-2.99999999999999,53,United Kingdom,826,Europe,0
 -2.99999999999999,53.8,United Kingdom,826,Europe,1
 -2.99999999999999,54.2,United Kingdom,826,Europe,0
 -2.99999999999999,54.6,United Kingdom,826,Europe,0
@@ -14341,7 +14341,7 @@ lon,lat,country,code,continent,k
 -2.19999999999999,51,United Kingdom,826,Europe,0
 -2.19999999999999,51.4,United Kingdom,826,Europe,0
 -2.19999999999999,51.8,United Kingdom,826,Europe,0
--2.19999999999999,52.2,United Kingdom,826,Europe,4
+-2.19999999999999,52.2,United Kingdom,826,Europe,3
 -2.19999999999999,52.6,United Kingdom,826,Europe,4
 -2.19999999999999,53,United Kingdom,826,Europe,0
 -2.19999999999999,53.4,United Kingdom,826,Europe,0
@@ -14393,7 +14393,7 @@ lon,lat,country,code,continent,k
 -1.79999999999999,51,United Kingdom,826,Europe,0
 -1.79999999999999,51.4,United Kingdom,826,Europe,0
 -1.79999999999999,51.8,United Kingdom,826,Europe,0
--1.79999999999999,52.2,United Kingdom,826,Europe,4
+-1.79999999999999,52.2,United Kingdom,826,Europe,3
 -1.79999999999999,52.6,United Kingdom,826,Europe,4
 -1.79999999999999,53,United Kingdom,826,Europe,0
 -1.79999999999999,53.4,United Kingdom,826,Europe,0
@@ -14434,7 +14434,7 @@ lon,lat,country,code,continent,k
 -1.39999999999999,41.8,Spain,724,Europe,10
 -1.39999999999999,42.2,Spain,724,Europe,10
 -1.39999999999999,42.6,Spain,724,Europe,9
--1.39999999999999,43,Spain,724,Europe,1
+-1.39999999999999,43,Spain,724,Europe,0
 -1.39999999999999,43.4,France,250,Europe,3
 -1.39999999999999,43.8,France,250,Europe,7
 -1.39999999999999,46.6,France,250,Europe,7
@@ -14444,7 +14444,7 @@ lon,lat,country,code,continent,k
 -1.39999999999999,48.2,France,250,Europe,5
 -1.39999999999999,48.6,France,250,Europe,1
 -1.39999999999999,49,France,250,Europe,2
--1.39999999999999,49.4,France,250,Europe,1
+-1.39999999999999,49.4,France,250,Europe,0
 -1.39999999999999,51,United Kingdom,826,Europe,1
 -1.39999999999999,51.4,United Kingdom,826,Europe,0
 -1.39999999999999,51.8,United Kingdom,826,Europe,0
@@ -14600,13 +14600,13 @@ lon,lat,country,code,continent,k
 -0.19999999999999,39,Spain,724,Europe,10
 -0.19999999999999,39.8,Spain,724,Europe,10
 -0.19999999999999,40.2,Spain,724,Europe,7
--0.19999999999999,40.6,Spain,724,Europe,2
+-0.19999999999999,40.6,Spain,724,Europe,1
 -0.19999999999999,41,Spain,724,Europe,10
 -0.19999999999999,41.4,Spain,724,Europe,10
 -0.19999999999999,41.8,Spain,724,Europe,10
 -0.19999999999999,42.2,Spain,724,Europe,10
 -0.19999999999999,42.6,Spain,724,Europe,1
--0.19999999999999,43,France,250,Europe,1
+-0.19999999999999,43,France,250,Europe,0
 -0.19999999999999,43.4,France,250,Europe,9
 -0.19999999999999,43.8,France,250,Europe,9
 -0.19999999999999,44.2,France,250,Europe,6
@@ -14772,7 +14772,7 @@ lon,lat,country,code,continent,k
 1.00000000000001,49,France,250,Europe,2
 1.00000000000001,49.4,France,250,Europe,0
 1.00000000000001,49.8,France,250,Europe,1
-1.00000000000001,51,United Kingdom,826,Europe,2
+1.00000000000001,51,United Kingdom,826,Europe,1
 1.00000000000001,52.2,United Kingdom,826,Europe,9
 1.00000000000001,52.6,United Kingdom,826,Europe,8
 1.40000000000001,6.2,Togo,768,Africa,1
@@ -14943,7 +14943,7 @@ lon,lat,country,code,continent,k
 2.60000000000001,45.4,France,250,Europe,0
 2.60000000000001,45.8,France,250,Europe,0
 2.60000000000001,46.2,France,250,Europe,0
-2.60000000000001,46.6,France,250,Europe,2
+2.60000000000001,46.6,France,250,Europe,1
 2.60000000000001,47,France,250,Europe,7
 2.60000000000001,47.4,France,250,Europe,8
 2.60000000000001,47.8,France,250,Europe,9
@@ -14989,7 +14989,7 @@ lon,lat,country,code,continent,k
 3.00000000000001,45.4,France,250,Europe,1
 3.00000000000001,45.8,France,250,Europe,9
 3.00000000000001,46.2,France,250,Europe,3
-3.00000000000001,46.6,France,250,Europe,2
+3.00000000000001,46.6,France,250,Europe,1
 3.00000000000001,47,France,250,Europe,4
 3.00000000000001,47.4,France,250,Europe,6
 3.00000000000001,47.8,France,250,Europe,8
@@ -15062,10 +15062,10 @@ lon,lat,country,code,continent,k
 3.80000000000001,45.4,France,250,Europe,0
 3.80000000000001,45.8,France,250,Europe,0
 3.80000000000001,46.2,France,250,Europe,0
-3.80000000000001,46.6,France,250,Europe,2
+3.80000000000001,46.6,France,250,Europe,1
 3.80000000000001,47,France,250,Europe,0
 3.80000000000001,47.4,France,250,Europe,0
-3.80000000000001,47.8,France,250,Europe,2
+3.80000000000001,47.8,France,250,Europe,1
 3.80000000000001,48.2,France,250,Europe,7
 3.80000000000001,48.6,France,250,Europe,8
 3.80000000000001,49,France,250,Europe,5
@@ -15158,7 +15158,7 @@ lon,lat,country,code,continent,k
 4.60000000000001,49.8,France,250,Europe,0
 4.60000000000001,50.2,Belgium,56,Europe,0
 4.60000000000001,50.6,Belgium,56,Europe,1
-4.60000000000001,51,Belgium,56,Europe,3
+4.60000000000001,51,Belgium,56,Europe,2
 4.60000000000001,51.4,Belgium,56,Europe,7
 4.60000000000001,51.8,Netherlands,528,Europe,8
 4.60000000000001,52.2,Netherlands,528,Europe,6
@@ -15236,7 +15236,7 @@ lon,lat,country,code,continent,k
 5.40000000000001,43.8,France,250,Europe,7
 5.40000000000001,44.2,France,250,Europe,3
 5.40000000000001,44.6,France,250,Europe,1
-5.40000000000001,45,France,250,Europe,6
+5.40000000000001,45,France,250,Europe,5
 5.40000000000001,45.4,France,250,Europe,7
 5.40000000000001,45.8,France,250,Europe,8
 5.40000000000001,46.2,France,250,Europe,5
@@ -15251,7 +15251,7 @@ lon,lat,country,code,continent,k
 5.40000000000001,49.8,Belgium,56,Europe,0
 5.40000000000001,50.2,Belgium,56,Europe,0
 5.40000000000001,50.6,Belgium,56,Europe,1
-5.40000000000001,51,Belgium,56,Europe,4
+5.40000000000001,51,Belgium,56,Europe,3
 5.40000000000001,51.4,Netherlands,528,Europe,8
 5.40000000000001,51.8,Netherlands,528,Europe,8
 5.40000000000001,52.2,Netherlands,528,Europe,7
@@ -15305,7 +15305,7 @@ lon,lat,country,code,continent,k
 5.80000000000001,45.8,France,250,Europe,2
 5.80000000000001,46.2,France,250,Europe,0
 5.80000000000001,46.6,France,250,Europe,0
-5.80000000000001,47,France,250,Europe,1
+5.80000000000001,47,France,250,Europe,0
 5.80000000000001,47.4,France,250,Europe,1
 5.80000000000001,47.8,France,250,Europe,0
 5.80000000000001,48.2,France,250,Europe,0
@@ -15361,12 +15361,12 @@ lon,lat,country,code,continent,k
 6.20000000000001,44.2,France,250,Europe,3
 6.20000000000001,44.6,France,250,Europe,6
 6.20000000000001,45,France,250,Europe,0
-6.20000000000001,45.4,France,250,Europe,1
+6.20000000000001,45.4,France,250,Europe,0
 6.20000000000001,45.8,France,250,Europe,1
 6.20000000000001,46.2,Switzerland,756,Europe,2
 6.20000000000001,46.6,Switzerland,756,Europe,1
 6.20000000000001,47,France,250,Europe,0
-6.20000000000001,47.4,France,250,Europe,1
+6.20000000000001,47.4,France,250,Europe,0
 6.20000000000001,47.8,France,250,Europe,0
 6.20000000000001,48.2,France,250,Europe,0
 6.20000000000001,48.6,France,250,Europe,0
@@ -15416,7 +15416,7 @@ lon,lat,country,code,continent,k
 6.60000000000001,36.2,Algeria,12,Africa,7
 6.60000000000001,36.6,Algeria,12,Africa,8
 6.60000000000001,43.4,France,250,Europe,1
-6.60000000000001,43.8,France,250,Europe,1
+6.60000000000001,43.8,France,250,Europe,0
 6.60000000000001,44.2,France,250,Europe,0
 6.60000000000001,44.6,France,250,Europe,3
 6.60000000000001,45,France,250,Europe,0
@@ -15545,7 +15545,7 @@ lon,lat,country,code,continent,k
 7.40000000000001,45.4,Italy,380,Europe,2
 7.40000000000001,45.8,Italy,380,Europe,7
 7.40000000000001,46.2,Switzerland,756,Europe,7
-7.40000000000001,46.6,Switzerland,756,Europe,1
+7.40000000000001,46.6,Switzerland,756,Europe,0
 7.40000000000001,47,Switzerland,756,Europe,6
 7.40000000000001,47.4,Switzerland,756,Europe,0
 7.40000000000001,47.8,France,250,Europe,9
@@ -15563,7 +15563,7 @@ lon,lat,country,code,continent,k
 7.40000000000001,52.6,Germany,276,Europe,2
 7.40000000000001,53,Germany,276,Europe,2
 7.40000000000001,53.4,Germany,276,Europe,0
-7.40000000000001,58.2,Norway,578,Europe,1
+7.40000000000001,58.2,Norway,578,Europe,0
 7.40000000000001,58.6,Norway,578,Europe,0
 7.40000000000001,59,Norway,578,Europe,0
 7.40000000000001,59.4,Norway,578,Europe,0
@@ -15686,7 +15686,7 @@ lon,lat,country,code,continent,k
 8.20000000000001,53.4,Germany,276,Europe,2
 8.20000000000001,55.8,Denmark,208,Europe,9
 8.20000000000001,56.2,Denmark,208,Europe,8
-8.20000000000001,56.6,Denmark,208,Europe,5
+8.20000000000001,56.6,Denmark,208,Europe,4
 8.20000000000001,58.2,Norway,578,Europe,0
 8.20000000000001,58.6,Norway,578,Europe,0
 8.20000000000001,59,Norway,578,Europe,0
@@ -15921,7 +15921,7 @@ lon,lat,country,code,continent,k
 9.40000000000001,55.4,Denmark,208,Europe,9
 9.40000000000001,55.8,Denmark,208,Europe,9
 9.40000000000001,56.2,Denmark,208,Europe,8
-9.40000000000001,56.6,Denmark,208,Europe,2
+9.40000000000001,56.6,Denmark,208,Europe,1
 9.40000000000001,57,Denmark,208,Europe,6
 9.40000000000001,59,Norway,578,Europe,0
 9.40000000000001,59.4,Norway,578,Europe,0
@@ -16000,9 +16000,9 @@ lon,lat,country,code,continent,k
 9.80000000000001,56.6,Denmark,208,Europe,5
 9.80000000000001,57,Denmark,208,Europe,6
 9.80000000000001,57.4,Denmark,208,Europe,3
-9.80000000000001,59.4,Norway,578,Europe,1
-9.80000000000001,59.8,Norway,578,Europe,1
-9.80000000000001,60.2,Norway,578,Europe,1
+9.80000000000001,59.4,Norway,578,Europe,0
+9.80000000000001,59.8,Norway,578,Europe,0
+9.80000000000001,60.2,Norway,578,Europe,0
 9.80000000000001,60.6,Norway,578,Europe,0
 9.80000000000001,61,Norway,578,Europe,0
 9.80000000000001,61.4,Norway,578,Europe,0
@@ -16045,7 +16045,7 @@ lon,lat,country,code,continent,k
 10.2,36.2,Tunisia,788,Africa,9
 10.2,36.6,Tunisia,788,Africa,9
 10.2,37,Tunisia,788,Africa,4
-10.2,44.2,Italy,380,Europe,2
+10.2,44.2,Italy,380,Europe,1
 10.2,44.6,Italy,380,Europe,10
 10.2,45,Italy,380,Europe,10
 10.2,45.4,Italy,380,Europe,10
@@ -16120,7 +16120,7 @@ lon,lat,country,code,continent,k
 10.6,43,Italy,380,Europe,8
 10.6,43.4,Italy,380,Europe,5
 10.6,43.8,Italy,380,Europe,10
-10.6,44.2,Italy,380,Europe,1
+10.6,44.2,Italy,380,Europe,0
 10.6,44.6,Italy,380,Europe,10
 10.6,45,Italy,380,Europe,10
 10.6,45.4,Italy,380,Europe,10
@@ -16148,7 +16148,7 @@ lon,lat,country,code,continent,k
 10.6,55.4,Denmark,208,Europe,7
 10.6,55.8,Denmark,208,Europe,2
 10.6,59.8,Norway,578,Europe,1
-10.6,60.2,Norway,578,Europe,8
+10.6,60.2,Norway,578,Europe,7
 10.6,60.6,Norway,578,Europe,5
 10.6,61,Norway,578,Europe,4
 10.6,62.2,Norway,578,Europe,0
@@ -16185,7 +16185,7 @@ lon,lat,country,code,continent,k
 11,43,Italy,380,Europe,10
 11,43.4,Italy,380,Europe,2
 11,43.8,Italy,380,Europe,9
-11,44.2,Italy,380,Europe,3
+11,44.2,Italy,380,Europe,2
 11,44.6,Italy,380,Europe,10
 11,45,Italy,380,Europe,10
 11,45.4,Italy,380,Europe,10
@@ -16202,7 +16202,7 @@ lon,lat,country,code,continent,k
 11,50.2,Germany,276,Europe,1
 11,50.6,Germany,276,Europe,0
 11,51,Germany,276,Europe,2
-11,51.4,Germany,276,Europe,2
+11,51.4,Germany,276,Europe,1
 11,51.8,Germany,276,Europe,3
 11,52.2,Germany,276,Europe,2
 11,52.6,Germany,276,Europe,8
@@ -16213,7 +16213,7 @@ lon,lat,country,code,continent,k
 11,59.4,Norway,578,Europe,3
 11,59.8,Norway,578,Europe,1
 11,60.2,Norway,578,Europe,1
-11,60.6,Norway,578,Europe,7
+11,60.6,Norway,578,Europe,6
 11,61,Norway,578,Europe,2
 11,61.8,Norway,578,Europe,0
 11,62.2,Norway,578,Europe,0
@@ -16281,7 +16281,7 @@ lon,lat,country,code,continent,k
 11.4,58.6,Sweden,752,Europe,0
 11.4,59,Sweden,752,Europe,1
 11.4,59.4,Norway,578,Europe,3
-11.4,59.8,Norway,578,Europe,1
+11.4,59.8,Norway,578,Europe,0
 11.4,60.2,Norway,578,Europe,3
 11.4,60.6,Norway,578,Europe,0
 11.4,61,Norway,578,Europe,0
@@ -16401,7 +16401,7 @@ lon,lat,country,code,continent,k
 12.2,45,Italy,380,Europe,10
 12.2,45.4,Italy,380,Europe,10
 12.2,45.8,Italy,380,Europe,10
-12.2,46.2,Italy,380,Europe,1
+12.2,46.2,Italy,380,Europe,0
 12.2,46.6,Italy,380,Europe,0
 12.2,47,Austria,40,Europe,0
 12.2,47.4,Austria,40,Europe,0
@@ -16415,11 +16415,11 @@ lon,lat,country,code,continent,k
 12.2,50.6,Germany,276,Europe,1
 12.2,51,Germany,276,Europe,1
 12.2,51.4,Germany,276,Europe,2
-12.2,51.8,Germany,276,Europe,6
+12.2,51.8,Germany,276,Europe,5
 12.2,52.2,Germany,276,Europe,4
 12.2,52.6,Germany,276,Europe,0
 12.2,53,Germany,276,Europe,2
-12.2,53.4,Germany,276,Europe,1
+12.2,53.4,Germany,276,Europe,0
 12.2,53.8,Germany,276,Europe,1
 12.2,54.2,Germany,276,Europe,2
 12.2,55.4,Denmark,208,Europe,4
@@ -16496,14 +16496,14 @@ lon,lat,country,code,continent,k
 12.6,52.2,Germany,276,Europe,1
 12.6,52.6,Germany,276,Europe,0
 12.6,53,Germany,276,Europe,1
-12.6,53.4,Germany,276,Europe,1
+12.6,53.4,Germany,276,Europe,0
 12.6,53.8,Germany,276,Europe,1
 12.6,54.2,Germany,276,Europe,5
 12.6,56.2,Sweden,752,Europe,7
-12.6,57,Sweden,752,Europe,2
+12.6,57,Sweden,752,Europe,1
 12.6,57.4,Sweden,752,Europe,0
 12.6,57.8,Sweden,752,Europe,0
-12.6,58.2,Sweden,752,Europe,1
+12.6,58.2,Sweden,752,Europe,0
 12.6,58.6,Sweden,752,Europe,0
 12.6,59,Sweden,752,Europe,0
 12.6,59.4,Sweden,752,Europe,0
@@ -16546,7 +16546,7 @@ lon,lat,country,code,continent,k
 13,41.8,Italy,380,Europe,9
 13,42.2,Italy,380,Europe,3
 13,42.6,Italy,380,Europe,2
-13,43,Italy,380,Europe,4
+13,43,Italy,380,Europe,3
 13,43.4,Italy,380,Europe,5
 13,43.8,Italy,380,Europe,10
 13,45.8,Italy,380,Europe,10
@@ -16566,9 +16566,9 @@ lon,lat,country,code,continent,k
 13,51.4,Germany,276,Europe,3
 13,51.8,Germany,276,Europe,7
 13,52.2,Germany,276,Europe,1
-13,52.6,Germany,276,Europe,4
+13,52.6,Germany,276,Europe,3
 13,53,Germany,276,Europe,0
-13,53.4,Germany,276,Europe,1
+13,53.4,Germany,276,Europe,0
 13,53.8,Germany,276,Europe,1
 13,54.2,Germany,276,Europe,2
 13,55.4,Sweden,752,Europe,2
@@ -16661,11 +16661,11 @@ lon,lat,country,code,continent,k
 13.4,53,Germany,276,Europe,0
 13.4,53.4,Germany,276,Europe,0
 13.4,53.8,Germany,276,Europe,5
-13.4,54.6,Germany,276,Europe,2
+13.4,54.6,Germany,276,Europe,1
 13.4,55.4,Sweden,752,Europe,5
 13.4,55.8,Sweden,752,Europe,9
 13.4,56.2,Sweden,752,Europe,3
-13.4,56.6,Sweden,752,Europe,4
+13.4,56.6,Sweden,752,Europe,3
 13.4,57,Sweden,752,Europe,0
 13.4,57.4,Sweden,752,Europe,0
 13.4,57.8,Sweden,752,Europe,0
@@ -16754,7 +16754,7 @@ lon,lat,country,code,continent,k
 13.8,49,Czechia,203,Europe,1
 13.8,49.4,Czechia,203,Europe,1
 13.8,49.8,Czechia,203,Europe,1
-13.8,50.2,Czechia,203,Europe,2
+13.8,50.2,Czechia,203,Europe,1
 13.8,50.6,Czechia,203,Europe,0
 13.8,51,Germany,276,Europe,1
 13.8,51.4,Germany,276,Europe,1
@@ -16765,7 +16765,7 @@ lon,lat,country,code,continent,k
 13.8,53.4,Germany,276,Europe,0
 13.8,53.8,Germany,276,Europe,2
 13.8,55.8,Sweden,752,Europe,8
-13.8,56.2,Sweden,752,Europe,5
+13.8,56.2,Sweden,752,Europe,4
 13.8,56.6,Sweden,752,Europe,0
 13.8,57,Sweden,752,Europe,0
 13.8,57.4,Sweden,752,Europe,0
@@ -16843,7 +16843,7 @@ lon,lat,country,code,continent,k
 14.2,37.8,Italy,380,Europe,5
 14.2,41,Italy,380,Europe,10
 14.2,41.4,Italy,380,Europe,9
-14.2,41.8,Italy,380,Europe,2
+14.2,41.8,Italy,380,Europe,1
 14.2,42.2,Italy,380,Europe,9
 14.2,45.4,Croatia,191,Europe,0
 14.2,45.8,Slovenia,705,Europe,0
@@ -16966,7 +16966,7 @@ lon,lat,country,code,continent,k
 14.6,52.2,Germany,276,Europe,1
 14.6,52.6,Poland,616,Europe,0
 14.6,53,Poland,616,Europe,0
-14.6,53.4,Poland,616,Europe,3
+14.6,53.4,Poland,616,Europe,2
 14.6,53.8,Poland,616,Europe,0
 14.6,56.2,Sweden,752,Europe,9
 14.6,56.6,Sweden,752,Europe,0
@@ -17068,7 +17068,7 @@ lon,lat,country,code,continent,k
 15,57.4,Sweden,752,Europe,0
 15,57.8,Sweden,752,Europe,0
 15,58.2,Sweden,752,Europe,0
-15,58.6,Sweden,752,Europe,1
+15,58.6,Sweden,752,Europe,0
 15,59,Sweden,752,Europe,0
 15,59.4,Sweden,752,Europe,0
 15,59.8,Sweden,752,Europe,0
@@ -17253,8 +17253,8 @@ lon,lat,country,code,continent,k
 15.8,53,Poland,616,Europe,0
 15.8,53.4,Poland,616,Europe,0
 15.8,53.8,Poland,616,Europe,0
-15.8,54.2,Poland,616,Europe,1
-15.8,56.2,Sweden,752,Europe,1
+15.8,54.2,Poland,616,Europe,0
+15.8,56.2,Sweden,752,Europe,0
 15.8,56.6,Sweden,752,Europe,0
 15.8,57,Sweden,752,Europe,0
 15.8,57.4,Sweden,752,Europe,0
@@ -17335,7 +17335,7 @@ lon,lat,country,code,continent,k
 16.2,50.6,Czechia,203,Europe,0
 16.2,51,Poland,616,Europe,1
 16.2,51.4,Poland,616,Europe,1
-16.2,51.8,Poland,616,Europe,2
+16.2,51.8,Poland,616,Europe,1
 16.2,52.2,Poland,616,Europe,1
 16.2,52.6,Poland,616,Europe,0
 16.2,53,Poland,616,Europe,0
@@ -17485,12 +17485,12 @@ lon,lat,country,code,continent,k
 17,39.4,Italy,380,Europe,7
 17,40.6,Italy,380,Europe,10
 17,41,Italy,380,Europe,10
-17,43.4,Croatia,191,Europe,3
+17,43.4,Croatia,191,Europe,2
 17,45.4,Croatia,191,Europe,0
 17,45.8,Croatia,191,Europe,0
 17,46.2,Croatia,191,Europe,0
 17,46.6,Hungary,348,Europe,0
-17,47,Hungary,348,Europe,2
+17,47,Hungary,348,Europe,1
 17,47.4,Hungary,348,Europe,2
 17,47.8,Austria,40,Europe,8
 17,48.2,Slovakia,703,Europe,9
@@ -17573,7 +17573,7 @@ lon,lat,country,code,continent,k
 17.4,46.2,Hungary,348,Europe,1
 17.4,46.6,Hungary,348,Europe,6
 17.4,47,Hungary,348,Europe,0
-17.4,47.4,Hungary,348,Europe,2
+17.4,47.4,Hungary,348,Europe,1
 17.4,47.8,Hungary,348,Europe,8
 17.4,48.2,Slovakia,703,Europe,9
 17.4,48.6,Slovakia,703,Europe,4
@@ -17593,7 +17593,7 @@ lon,lat,country,code,continent,k
 17.4,54.2,Poland,616,Europe,0
 17.4,54.6,Poland,616,Europe,2
 17.4,59,Sweden,752,Europe,0
-17.4,59.4,Sweden,752,Europe,1
+17.4,59.4,Sweden,752,Europe,0
 17.4,59.8,Sweden,752,Europe,0
 17.4,60.2,Sweden,752,Europe,0
 17.4,60.6,Sweden,752,Europe,0
@@ -17653,7 +17653,7 @@ lon,lat,country,code,continent,k
 17.8,13,Chad,148,Africa,0
 17.8,40.6,Italy,380,Europe,10
 17.8,43,Bosnia & Herzegovina,70,Europe,3
-17.8,43.4,Bosnia & Herzegovina,70,Europe,3
+17.8,43.4,Bosnia & Herzegovina,70,Europe,2
 17.8,43.8,Bosnia & Herzegovina,70,Europe,0
 17.8,45,Bosnia & Herzegovina,70,Europe,0
 17.8,45.4,Croatia,191,Europe,0
@@ -17758,9 +17758,9 @@ lon,lat,country,code,continent,k
 18.2,53.8,Poland,616,Europe,0
 18.2,54.2,Poland,616,Europe,0
 18.2,54.6,Poland,616,Europe,1
-18.2,57,Sweden,752,Europe,1
+18.2,57,Sweden,752,Europe,0
 18.2,57.4,Sweden,752,Europe,1
-18.2,59.8,Sweden,752,Europe,1
+18.2,59.8,Sweden,752,Europe,0
 18.2,60.2,Sweden,752,Europe,0
 18.2,63,Sweden,752,Europe,0
 18.2,63.4,Sweden,752,Europe,0
@@ -17839,7 +17839,7 @@ lon,lat,country,code,continent,k
 18.6,54.2,Poland,616,Europe,0
 18.6,57.4,Sweden,752,Europe,1
 18.6,57.8,Sweden,752,Europe,1
-18.6,59.8,Sweden,752,Europe,1
+18.6,59.8,Sweden,752,Europe,0
 18.6,63.4,Sweden,752,Europe,0
 18.6,63.8,Sweden,752,Europe,0
 18.6,64.2,Sweden,752,Europe,0
@@ -17964,7 +17964,7 @@ lon,lat,country,code,continent,k
 19.4,45.4,Serbia,688,Europe,2
 19.4,45.8,Serbia,688,Europe,2
 19.4,46.2,Hungary,348,Europe,1
-19.4,46.6,Hungary,348,Europe,2
+19.4,46.6,Hungary,348,Europe,1
 19.4,47,Hungary,348,Europe,0
 19.4,47.4,Hungary,348,Europe,5
 19.4,47.8,Hungary,348,Europe,0
@@ -18014,7 +18014,7 @@ lon,lat,country,code,continent,k
 19.8,10.2,Chad,148,Africa,1
 19.8,10.6,Chad,148,Africa,0
 19.8,12.2,Chad,148,Africa,0
-19.8,39.8,Greece,300,Europe,6
+19.8,39.8,Greece,300,Europe,5
 19.8,40.2,Albania,8,Europe,6
 19.8,40.6,Albania,8,Europe,9
 19.8,41,Albania,8,Europe,10
@@ -18049,7 +18049,7 @@ lon,lat,country,code,continent,k
 19.8,53.4,Poland,616,Europe,0
 19.8,53.8,Poland,616,Europe,0
 19.8,54.2,Poland,616,Europe,0
-19.8,60.2,Åland Islands,248,Europe,1
+19.8,60.2,Åland Islands,248,Europe,0
 19.8,63.8,Sweden,752,Europe,0
 19.8,64.2,Sweden,752,Europe,0
 19.8,64.6,Sweden,752,Europe,0
@@ -18092,7 +18092,7 @@ lon,lat,country,code,continent,k
 20.2,41.8,Albania,8,Europe,9
 20.2,42.2,Albania,8,Europe,9
 20.2,43,Serbia,688,Europe,0
-20.2,44.2,Serbia,688,Europe,2
+20.2,44.2,Serbia,688,Europe,1
 20.2,44.6,Serbia,688,Europe,2
 20.2,45,Serbia,688,Europe,4
 20.2,45.4,Serbia,688,Europe,2
@@ -18169,7 +18169,7 @@ lon,lat,country,code,continent,k
 20.6,41.8,North Macedonia,807,Europe,5
 20.6,43.4,Serbia,688,Europe,0
 20.6,43.8,Serbia,688,Europe,0
-20.6,44.2,Serbia,688,Europe,1
+20.6,44.2,Serbia,688,Europe,0
 20.6,44.6,Serbia,688,Europe,4
 20.6,45,Serbia,688,Europe,6
 20.6,45.4,Serbia,688,Europe,3
@@ -18196,7 +18196,7 @@ lon,lat,country,code,continent,k
 20.6,53.8,Poland,616,Europe,0
 20.6,54.2,Poland,616,Europe,0
 20.6,54.6,Russia,643,Europe,0
-20.6,55,Russia,643,Europe,1
+20.6,55,Russia,643,Europe,0
 20.6,64.2,Sweden,752,Europe,0
 20.6,64.6,Sweden,752,Europe,0
 20.6,65,Sweden,752,Europe,0
@@ -18239,7 +18239,7 @@ lon,lat,country,code,continent,k
 21,39.8,Greece,300,Europe,8
 21,40.2,Greece,300,Europe,3
 21,40.6,Albania,8,Europe,9
-21,41,North Macedonia,807,Europe,6
+21,41,North Macedonia,807,Europe,5
 21,41.4,North Macedonia,807,Europe,2
 21,41.8,North Macedonia,807,Europe,8
 21,43.4,Serbia,688,Europe,0
@@ -18330,7 +18330,7 @@ lon,lat,country,code,continent,k
 21.4,43.4,Serbia,688,Europe,0
 21.4,43.8,Serbia,688,Europe,1
 21.4,44.2,Serbia,688,Europe,1
-21.4,44.6,Serbia,688,Europe,2
+21.4,44.6,Serbia,688,Europe,1
 21.4,45,Romania,642,Europe,5
 21.4,45.4,Romania,642,Europe,2
 21.4,45.8,Romania,642,Europe,5
@@ -18428,7 +18428,7 @@ lon,lat,country,code,continent,k
 21.8,47.4,Hungary,348,Europe,1
 21.8,47.8,Hungary,348,Europe,5
 21.8,48.2,Hungary,348,Europe,5
-21.8,48.6,Slovakia,703,Europe,2
+21.8,48.6,Slovakia,703,Europe,1
 21.8,49,Slovakia,703,Europe,0
 21.8,49.4,Poland,616,Europe,0
 21.8,49.8,Poland,616,Europe,0
@@ -18451,8 +18451,8 @@ lon,lat,country,code,continent,k
 21.8,56.6,Latvia,428,Europe,0
 21.8,57,Latvia,428,Europe,0
 21.8,57.4,Latvia,428,Europe,0
-21.8,60.6,Finland,246,Europe,2
-21.8,61,Finland,246,Europe,1
+21.8,60.6,Finland,246,Europe,1
+21.8,61,Finland,246,Europe,0
 21.8,61.4,Finland,246,Europe,1
 21.8,61.8,Finland,246,Europe,0
 21.8,62.2,Finland,246,Europe,0
@@ -18511,7 +18511,7 @@ lon,lat,country,code,continent,k
 22.2,46.6,Romania,642,Europe,0
 22.2,47,Romania,642,Europe,0
 22.2,47.4,Romania,642,Europe,2
-22.2,47.8,Hungary,348,Europe,1
+22.2,47.8,Hungary,348,Europe,0
 22.2,48.2,Hungary,348,Europe,4
 22.2,48.6,Ukraine,804,Europe,5
 22.2,49,Slovakia,703,Europe,0
@@ -18592,7 +18592,7 @@ lon,lat,country,code,continent,k
 22.6,47.4,Romania,642,Europe,0
 22.6,47.8,Hungary,348,Europe,1
 22.6,48.2,Ukraine,804,Europe,4
-22.6,48.6,Ukraine,804,Europe,1
+22.6,48.6,Ukraine,804,Europe,0
 22.6,49,Ukraine,804,Europe,0
 22.6,49.4,Poland,616,Europe,0
 22.6,49.8,Poland,616,Europe,0
@@ -18616,7 +18616,7 @@ lon,lat,country,code,continent,k
 22.6,57,Latvia,428,Europe,0
 22.6,59,Estonia,233,Europe,0
 22.6,60.2,Finland,246,Europe,0
-22.6,60.6,Finland,246,Europe,3
+22.6,60.6,Finland,246,Europe,2
 22.6,61,Finland,246,Europe,2
 22.6,61.4,Finland,246,Europe,0
 22.6,61.8,Finland,246,Europe,0
@@ -18666,7 +18666,7 @@ lon,lat,country,code,continent,k
 23,41.4,Bulgaria,100,Europe,10
 23,41.8,Bulgaria,100,Europe,4
 23,42.2,Bulgaria,100,Europe,5
-23,42.6,Bulgaria,100,Europe,6
+23,42.6,Bulgaria,100,Europe,5
 23,43,Bulgaria,100,Europe,0
 23,43.4,Bulgaria,100,Europe,2
 23,43.8,Bulgaria,100,Europe,8
@@ -19019,8 +19019,8 @@ lon,lat,country,code,continent,k
 24.6,57.8,Latvia,428,Europe,0
 24.6,58.6,Estonia,233,Europe,0
 24.6,59,Estonia,233,Europe,0
-24.6,59.4,Estonia,233,Europe,1
-24.6,60.2,Finland,246,Europe,1
+24.6,59.4,Estonia,233,Europe,0
+24.6,60.2,Finland,246,Europe,0
 24.6,60.6,Finland,246,Europe,0
 24.6,61,Finland,246,Europe,0
 24.6,61.4,Finland,246,Europe,0
@@ -19337,7 +19337,7 @@ lon,lat,country,code,continent,k
 26.2,15.4,Sudan,729,Africa,0
 26.2,29.4,Egypt,818,Africa,0
 26.2,31.4,Egypt,818,Africa,7
-26.2,39.8,Turkey,792,Asia,8
+26.2,39.8,Turkey,792,Asia,7
 26.2,41,Greece,300,Europe,10
 26.2,41.4,Greece,300,Europe,10
 26.2,41.8,Bulgaria,100,Europe,9
@@ -19382,7 +19382,7 @@ lon,lat,country,code,continent,k
 26.2,58.6,Estonia,233,Europe,0
 26.2,59,Estonia,233,Europe,0
 26.2,59.4,Estonia,233,Europe,0
-26.2,60.6,Finland,246,Europe,3
+26.2,60.6,Finland,246,Europe,2
 26.2,61,Finland,246,Europe,0
 26.2,61.4,Finland,246,Europe,0
 26.2,61.8,Finland,246,Europe,0
@@ -19764,7 +19764,7 @@ lon,lat,country,code,continent,k
 27.8,39.8,Turkey,792,Asia,9
 27.8,40.2,Turkey,792,Asia,10
 27.8,41.4,Turkey,792,Asia,9
-27.8,41.8,Turkey,792,Asia,3
+27.8,41.8,Turkey,792,Asia,2
 27.8,42.2,Bulgaria,100,Europe,0
 27.8,43,Bulgaria,100,Europe,3
 27.8,43.4,Bulgaria,100,Europe,2
@@ -19864,7 +19864,7 @@ lon,lat,country,code,continent,k
 28.2,39.4,Turkey,792,Asia,7
 28.2,39.8,Turkey,792,Asia,10
 28.2,40.2,Turkey,792,Asia,10
-28.2,41.4,Turkey,792,Asia,3
+28.2,41.4,Turkey,792,Asia,2
 28.2,43.8,Romania,642,Europe,7
 28.2,44.2,Romania,642,Europe,9
 28.2,44.6,Romania,642,Europe,9
@@ -19875,7 +19875,7 @@ lon,lat,country,code,continent,k
 28.2,46.6,Romania,642,Europe,8
 28.2,47,Moldova,498,Europe,6
 28.2,47.4,Moldova,498,Europe,0
-28.2,47.8,Moldova,498,Europe,5
+28.2,47.8,Moldova,498,Europe,4
 28.2,48.2,Moldova,498,Europe,7
 28.2,48.6,Ukraine,804,Europe,4
 28.2,49,Ukraine,804,Europe,0
@@ -19991,7 +19991,7 @@ lon,lat,country,code,continent,k
 28.6,45.4,Ukraine,804,Europe,9
 28.6,45.8,Moldova,498,Europe,8
 28.6,46.2,Moldova,498,Europe,2
-28.6,46.6,Moldova,498,Europe,1
+28.6,46.6,Moldova,498,Europe,0
 28.6,47,Moldova,498,Europe,6
 28.6,47.4,Moldova,498,Europe,2
 28.6,47.8,Moldova,498,Europe,0
@@ -20484,7 +20484,7 @@ lon,lat,country,code,continent,k
 30.2,46.6,Ukraine,804,Europe,9
 30.2,47,Ukraine,804,Europe,3
 30.2,47.4,Ukraine,804,Europe,0
-30.2,47.8,Ukraine,804,Europe,3
+30.2,47.8,Ukraine,804,Europe,2
 30.2,48.2,Ukraine,804,Europe,3
 30.2,48.6,Ukraine,804,Europe,1
 30.2,49,Ukraine,804,Europe,1
@@ -20713,7 +20713,7 @@ lon,lat,country,code,continent,k
 31,39.8,Turkey,792,Asia,9
 31,40.2,Turkey,792,Asia,0
 31,40.6,Turkey,792,Asia,9
-31,41,Turkey,792,Asia,2
+31,41,Turkey,792,Asia,1
 31,46.6,Ukraine,804,Europe,2
 31,47,Ukraine,804,Europe,1
 31,47.4,Ukraine,804,Europe,2
@@ -20819,7 +20819,7 @@ lon,lat,country,code,continent,k
 31.4,39.4,Turkey,792,Asia,9
 31.4,39.8,Turkey,792,Asia,7
 31.4,40.2,Turkey,792,Asia,2
-31.4,40.6,Turkey,792,Asia,6
+31.4,40.6,Turkey,792,Asia,5
 31.4,41,Turkey,792,Asia,0
 31.4,47,Ukraine,804,Europe,3
 31.4,47.4,Ukraine,804,Europe,8
@@ -20921,7 +20921,7 @@ lon,lat,country,code,continent,k
 31.8,39.4,Turkey,792,Asia,9
 31.8,39.8,Turkey,792,Asia,8
 31.8,40.2,Turkey,792,Asia,6
-31.8,40.6,Turkey,792,Asia,8
+31.8,40.6,Turkey,792,Asia,7
 31.8,41,Turkey,792,Asia,1
 31.8,41.4,Turkey,792,Asia,0
 31.8,46.2,Ukraine,804,Europe,1
@@ -21021,7 +21021,7 @@ lon,lat,country,code,continent,k
 32.2,39.8,Turkey,792,Asia,6
 32.2,40.2,Turkey,792,Asia,2
 32.2,40.6,Turkey,792,Asia,5
-32.2,41,Turkey,792,Asia,2
+32.2,41,Turkey,792,Asia,1
 32.2,41.4,Turkey,792,Asia,5
 32.2,46.2,Ukraine,804,Europe,10
 32.2,46.6,Ukraine,804,Europe,10
@@ -21151,7 +21151,7 @@ lon,lat,country,code,continent,k
 32.6,47.4,Ukraine,804,Europe,8
 32.6,47.8,Ukraine,804,Europe,2
 32.6,48.2,Ukraine,804,Europe,6
-32.6,48.6,Ukraine,804,Europe,4
+32.6,48.6,Ukraine,804,Europe,3
 32.6,49,Ukraine,804,Europe,1
 32.6,49.4,Ukraine,804,Europe,5
 32.6,49.8,Ukraine,804,Europe,6
@@ -21503,7 +21503,7 @@ lon,lat,country,code,continent,k
 33.8,46.2,Russia,643,Europe,10
 33.8,46.6,Ukraine,804,Europe,10
 33.8,47,Ukraine,804,Europe,7
-33.8,47.4,Ukraine,804,Europe,4
+33.8,47.4,Ukraine,804,Europe,3
 33.8,47.8,Ukraine,804,Europe,9
 33.8,48.2,Ukraine,804,Europe,7
 33.8,48.6,Ukraine,804,Europe,0
@@ -21745,7 +21745,7 @@ lon,lat,country,code,continent,k
 34.6,40.6,Turkey,792,Asia,9
 34.6,41,Turkey,792,Asia,7
 34.6,41.4,Turkey,792,Asia,9
-34.6,41.8,Turkey,792,Asia,1
+34.6,41.8,Turkey,792,Asia,0
 34.6,45,Russia,643,Europe,1
 34.6,45.4,Russia,643,Europe,10
 34.6,45.8,Russia,643,Europe,9
@@ -21754,7 +21754,7 @@ lon,lat,country,code,continent,k
 34.6,47,Ukraine,804,Europe,9
 34.6,47.4,Ukraine,804,Europe,10
 34.6,47.8,Ukraine,804,Europe,8
-34.6,48.2,Ukraine,804,Europe,4
+34.6,48.2,Ukraine,804,Europe,3
 34.6,48.6,Ukraine,804,Europe,9
 34.6,49,Ukraine,804,Europe,9
 34.6,49.4,Ukraine,804,Europe,2
@@ -21984,7 +21984,7 @@ lon,lat,country,code,continent,k
 35.4,47.4,Ukraine,804,Europe,6
 35.4,47.8,Ukraine,804,Europe,10
 35.4,48.2,Ukraine,804,Europe,9
-35.4,48.6,Ukraine,804,Europe,6
+35.4,48.6,Ukraine,804,Europe,5
 35.4,49,Ukraine,804,Europe,3
 35.4,49.4,Ukraine,804,Europe,7
 35.4,49.8,Ukraine,804,Europe,0
@@ -22321,7 +22321,7 @@ lon,lat,country,code,continent,k
 36.6,39.8,Turkey,792,Asia,6
 36.6,40.2,Turkey,792,Asia,9
 36.6,40.6,Turkey,792,Asia,10
-36.6,41,Turkey,792,Asia,10
+36.6,41,Turkey,792,Asia,9
 36.6,47,Ukraine,804,Europe,1
 36.6,47.4,Ukraine,804,Europe,0
 36.6,47.8,Ukraine,804,Europe,4
@@ -22423,7 +22423,7 @@ lon,lat,country,code,continent,k
 37,39,Turkey,792,Asia,5
 37,39.4,Turkey,792,Asia,6
 37,39.8,Turkey,792,Asia,5
-37,40.2,Turkey,792,Asia,3
+37,40.2,Turkey,792,Asia,2
 37,40.6,Turkey,792,Asia,10
 37,41,Turkey,792,Asia,5
 37,47,Ukraine,804,Europe,1
@@ -22850,7 +22850,7 @@ lon,lat,country,code,continent,k
 38.6,46.2,Russia,643,Europe,1
 38.6,46.6,Russia,643,Europe,1
 38.6,47.4,Russia,643,Europe,1
-38.6,47.8,Ukraine,804,Europe,5
+38.6,47.8,Ukraine,804,Europe,4
 38.6,48.2,Ukraine,804,Europe,2
 38.6,48.6,Ukraine,804,Europe,3
 38.6,49,Ukraine,804,Europe,3
@@ -23087,7 +23087,7 @@ lon,lat,country,code,continent,k
 39.4,54.2,Russia,643,Europe,0
 39.4,54.6,Russia,643,Europe,1
 39.4,55,Russia,643,Europe,2
-39.4,55.4,Russia,643,Europe,3
+39.4,55.4,Russia,643,Europe,2
 39.4,55.8,Russia,643,Europe,1
 39.4,56.2,Russia,643,Europe,0
 39.4,56.6,Russia,643,Europe,0
@@ -23579,7 +23579,7 @@ lon,lat,country,code,continent,k
 41.8,40.2,Turkey,792,Asia,8
 41.8,40.6,Turkey,792,Asia,3
 41.8,41,Turkey,792,Asia,8
-41.8,41.4,Turkey,792,Asia,2
+41.8,41.4,Turkey,792,Asia,1
 41.8,41.8,Georgia,268,Asia,1
 41.8,42.2,Georgia,268,Asia,4
 41.8,42.6,Georgia,268,Asia,1
@@ -23673,7 +23673,7 @@ lon,lat,country,code,continent,k
 42.2,39.8,Turkey,792,Asia,7
 42.2,40.2,Turkey,792,Asia,5
 42.2,40.6,Turkey,792,Asia,2
-42.2,41,Turkey,792,Asia,5
+42.2,41,Turkey,792,Asia,4
 42.2,41.4,Turkey,792,Asia,7
 42.2,41.8,Georgia,268,Asia,1
 42.2,42.2,Georgia,268,Asia,10
@@ -23952,7 +23952,7 @@ lon,lat,country,code,continent,k
 43.4,39.8,Turkey,792,Asia,4
 43.4,40.2,Turkey,792,Asia,1
 43.4,40.6,Turkey,792,Asia,2
-43.4,41,Turkey,792,Asia,4
+43.4,41,Turkey,792,Asia,3
 43.4,41.4,Georgia,268,Asia,0
 43.4,41.8,Georgia,268,Asia,7
 43.4,42.2,Georgia,268,Asia,8
@@ -24290,7 +24290,7 @@ lon,lat,country,code,continent,k
 44.6,44.2,Russia,643,Europe,3
 44.6,44.6,Russia,643,Europe,6
 44.6,45,Russia,643,Europe,2
-44.6,45.4,Russia,643,Europe,2
+44.6,45.4,Russia,643,Europe,1
 44.6,45.8,Russia,643,Europe,2
 44.6,46.2,Russia,643,Europe,1
 44.6,46.6,Russia,643,Europe,2
@@ -24398,7 +24398,7 @@ lon,lat,country,code,continent,k
 45,43.8,Russia,643,Europe,8
 45,44.2,Russia,643,Europe,8
 45,44.6,Russia,643,Europe,7
-45,45,Russia,643,Europe,7
+45,45,Russia,643,Europe,6
 45,45.4,Russia,643,Europe,7
 45,45.8,Russia,643,Europe,4
 45,46.2,Russia,643,Europe,5
@@ -24514,7 +24514,7 @@ lon,lat,country,code,continent,k
 45.4,45.8,Russia,643,Europe,1
 45.4,46.2,Russia,643,Europe,2
 45.4,47.4,Russia,643,Europe,0
-45.4,47.8,Russia,643,Europe,7
+45.4,47.8,Russia,643,Europe,6
 45.4,48.2,Russia,643,Europe,6
 45.4,48.6,Russia,643,Europe,8
 45.4,49,Russia,643,Europe,8
@@ -24615,11 +24615,11 @@ lon,lat,country,code,continent,k
 45.8,43,Russia,643,Europe,6
 45.8,43.4,Russia,643,Europe,8
 45.8,43.8,Russia,643,Europe,7
-45.8,44.2,Russia,643,Europe,6
+45.8,44.2,Russia,643,Europe,5
 45.8,45.8,Russia,643,Europe,0
 45.8,46.2,Russia,643,Europe,0
 45.8,47.4,Russia,643,Europe,0
-45.8,47.8,Russia,643,Europe,6
+45.8,47.8,Russia,643,Europe,5
 45.8,48.2,Russia,643,Europe,3
 45.8,48.6,Russia,643,Europe,7
 45.8,49,Russia,643,Europe,1
@@ -24713,11 +24713,11 @@ lon,lat,country,code,continent,k
 46.2,41.8,Georgia,268,Asia,10
 46.2,42.2,Russia,643,Europe,0
 46.2,42.6,Russia,643,Europe,0
-46.2,43,Russia,643,Europe,6
+46.2,43,Russia,643,Europe,5
 46.2,43.4,Russia,643,Europe,8
 46.2,45.8,Russia,643,Europe,1
 46.2,47.4,Russia,643,Europe,0
-46.2,47.8,Russia,643,Europe,8
+46.2,47.8,Russia,643,Europe,7
 46.2,48.2,Russia,643,Europe,3
 46.2,48.6,Russia,643,Europe,2
 46.2,49,Russia,643,Europe,0
@@ -24940,7 +24940,7 @@ lon,lat,country,code,continent,k
 47,55.4,Russia,643,Europe,0
 47,55.8,Russia,643,Europe,0
 47,56.2,Russia,643,Europe,0
-47,56.6,Russia,643,Europe,1
+47,56.6,Russia,643,Europe,0
 47,57,Russia,643,Europe,0
 47,57.4,Russia,643,Europe,0
 47,57.8,Russia,643,Europe,0
@@ -25034,7 +25034,7 @@ lon,lat,country,code,continent,k
 47.4,55.4,Russia,643,Europe,2
 47.4,55.8,Russia,643,Europe,1
 47.4,56.2,Russia,643,Europe,1
-47.4,56.6,Russia,643,Europe,1
+47.4,56.6,Russia,643,Europe,0
 47.4,57,Russia,643,Europe,0
 47.4,57.4,Russia,643,Europe,0
 47.4,57.8,Russia,643,Europe,0
@@ -25200,7 +25200,7 @@ lon,lat,country,code,continent,k
 48.2,52.6,Russia,643,Europe,2
 48.2,53,Russia,643,Europe,3
 48.2,53.4,Russia,643,Europe,3
-48.2,53.8,Russia,643,Europe,2
+48.2,53.8,Russia,643,Europe,1
 48.2,54.2,Russia,643,Europe,1
 48.2,54.6,Russia,643,Europe,1
 48.2,55,Russia,643,Europe,3
@@ -25275,10 +25275,10 @@ lon,lat,country,code,continent,k
 48.6,53.4,Russia,643,Europe,5
 48.6,53.8,Russia,643,Europe,2
 48.6,54.2,Russia,643,Europe,1
-48.6,54.6,Russia,643,Europe,2
+48.6,54.6,Russia,643,Europe,1
 48.6,55,Russia,643,Europe,3
 48.6,55.4,Russia,643,Europe,3
-48.6,55.8,Russia,643,Europe,3
+48.6,55.8,Russia,643,Europe,2
 48.6,56.2,Russia,643,Europe,0
 48.6,56.6,Russia,643,Europe,0
 48.6,57,Russia,643,Europe,0
@@ -25338,7 +25338,7 @@ lon,lat,country,code,continent,k
 49,40.6,Azerbaijan,31,Asia,0
 49,41,Azerbaijan,31,Asia,9
 49,41.4,Azerbaijan,31,Asia,9
-49,46.2,Russia,643,Europe,5
+49,46.2,Russia,643,Europe,4
 49,46.6,Kazakhstan,398,Asia,1
 49,49.4,Kazakhstan,398,Asia,0
 49,49.8,Kazakhstan,398,Asia,0
@@ -25417,7 +25417,7 @@ lon,lat,country,code,continent,k
 49.4,51,Russia,643,Europe,2
 49.4,51.4,Russia,643,Europe,2
 49.4,51.8,Russia,643,Europe,1
-49.4,52.2,Russia,643,Europe,3
+49.4,52.2,Russia,643,Europe,2
 49.4,52.6,Russia,643,Europe,6
 49.4,53,Russia,643,Europe,10
 49.4,53.4,Russia,643,Europe,3
@@ -25611,7 +25611,7 @@ lon,lat,country,code,continent,k
 51,35.8,Iran,364,Asia,10
 51,36.2,Iran,364,Asia,3
 51,36.6,Iran,364,Asia,3
-51,49.8,Kazakhstan,398,Asia,1
+51,49.8,Kazakhstan,398,Asia,0
 51,50.2,Kazakhstan,398,Asia,10
 51,50.6,Kazakhstan,398,Asia,10
 51,51,Kazakhstan,398,Asia,2
@@ -25627,7 +25627,7 @@ lon,lat,country,code,continent,k
 51,55,Russia,643,Europe,3
 51,55.4,Russia,643,Europe,3
 51,55.8,Russia,643,Europe,3
-51,56.2,Russia,643,Europe,2
+51,56.2,Russia,643,Europe,1
 51,56.6,Russia,643,Europe,1
 51,57.4,Russia,643,Europe,0
 51,57.8,Russia,643,Europe,1
@@ -25759,8 +25759,8 @@ lon,lat,country,code,continent,k
 52.2,47.4,Kazakhstan,398,Asia,4
 52.2,48.6,Kazakhstan,398,Asia,0
 52.2,49,Kazakhstan,398,Asia,0
-52.2,49.4,Kazakhstan,398,Asia,3
-52.2,49.8,Kazakhstan,398,Asia,2
+52.2,49.4,Kazakhstan,398,Asia,2
+52.2,49.8,Kazakhstan,398,Asia,1
 52.2,50.2,Kazakhstan,398,Asia,1
 52.2,50.6,Kazakhstan,398,Asia,0
 52.2,51,Kazakhstan,398,Asia,1
@@ -25966,7 +25966,7 @@ lon,lat,country,code,continent,k
 53.8,53.4,Russia,643,Europe,1
 53.8,53.8,Russia,643,Europe,1
 53.8,54.2,Russia,643,Europe,1
-53.8,54.6,Russia,643,Europe,2
+53.8,54.6,Russia,643,Europe,1
 53.8,55,Russia,643,Europe,1
 53.8,55.4,Russia,643,Europe,3
 53.8,55.8,Russia,643,Europe,1
@@ -26019,7 +26019,7 @@ lon,lat,country,code,continent,k
 54.2,54.2,Russia,643,Europe,1
 54.2,54.6,Russia,643,Europe,1
 54.2,55,Russia,643,Europe,1
-54.2,55.4,Russia,643,Europe,2
+54.2,55.4,Russia,643,Europe,1
 54.2,55.8,Russia,643,Europe,1
 54.2,56.2,Russia,643,Europe,1
 54.2,56.6,Russia,643,Europe,1
@@ -26453,7 +26453,7 @@ lon,lat,country,code,continent,k
 57.4,49.8,Kazakhstan,398,Asia,0
 57.4,50.2,Kazakhstan,398,Asia,6
 57.4,50.6,Kazakhstan,398,Asia,10
-57.4,51,Russia,643,Europe,3
+57.4,51,Russia,643,Europe,2
 57.4,51.4,Russia,643,Europe,1
 57.4,51.8,Russia,643,Europe,1
 57.4,55,Russia,643,Europe,0
@@ -27126,7 +27126,7 @@ lon,lat,country,code,continent,k
 62.6,37.4,Turkmenistan,795,Asia,8
 62.6,37.8,Turkmenistan,795,Asia,10
 62.6,38.2,Turkmenistan,795,Asia,1
-62.6,39.8,Turkmenistan,795,Asia,7
+62.6,39.8,Turkmenistan,795,Asia,6
 62.6,40.2,Uzbekistan,860,Asia,0
 62.6,45.8,Kazakhstan,398,Asia,1
 62.6,47.8,Kazakhstan,398,Asia,0
@@ -27364,8 +27364,8 @@ lon,lat,country,code,continent,k
 64.6,39.4,Uzbekistan,860,Asia,8
 64.6,39.8,Uzbekistan,860,Asia,9
 64.6,40.2,Uzbekistan,860,Asia,10
-64.6,40.6,Uzbekistan,860,Asia,2
-64.6,44.6,Kazakhstan,398,Asia,7
+64.6,40.6,Uzbekistan,860,Asia,1
+64.6,44.6,Kazakhstan,398,Asia,6
 64.6,45,Kazakhstan,398,Asia,10
 64.6,45.4,Kazakhstan,398,Asia,2
 64.6,49.8,Kazakhstan,398,Asia,0
@@ -28037,7 +28037,7 @@ lon,lat,country,code,continent,k
 69,40.6,Uzbekistan,860,Asia,10
 69,41,Uzbekistan,860,Asia,10
 69,41.4,Kazakhstan,398,Asia,10
-69,41.8,Kazakhstan,398,Asia,1
+69,41.8,Kazakhstan,398,Asia,0
 69,42.2,Kazakhstan,398,Asia,2
 69,42.6,Kazakhstan,398,Asia,9
 69,43,Kazakhstan,398,Asia,10
@@ -28482,7 +28482,7 @@ lon,lat,country,code,continent,k
 71.4,42.6,Kyrgyzstan,417,Asia,9
 71.4,43,Kazakhstan,398,Asia,10
 71.4,43.4,Kazakhstan,398,Asia,8
-71.4,43.8,Kazakhstan,398,Asia,5
+71.4,43.8,Kazakhstan,398,Asia,4
 71.4,44.6,Kazakhstan,398,Asia,1
 71.4,45,Kazakhstan,398,Asia,1
 71.4,48.6,Kazakhstan,398,Asia,0
@@ -28546,7 +28546,7 @@ lon,lat,country,code,continent,k
 71.8,37,Tajikistan,762,Asia,0
 71.8,37.4,Tajikistan,762,Asia,0
 71.8,37.8,Tajikistan,762,Asia,0
-71.8,39.4,Kyrgyzstan,417,Asia,3
+71.8,39.4,Kyrgyzstan,417,Asia,2
 71.8,39.8,Kyrgyzstan,417,Asia,2
 71.8,40.2,Kyrgyzstan,417,Asia,10
 71.8,40.6,Uzbekistan,860,Asia,10
@@ -28620,7 +28620,7 @@ lon,lat,country,code,continent,k
 72.2,40.6,Uzbekistan,860,Asia,10
 72.2,41,Uzbekistan,860,Asia,10
 72.2,41.4,Kyrgyzstan,417,Asia,9
-72.2,41.8,Kyrgyzstan,417,Asia,3
+72.2,41.8,Kyrgyzstan,417,Asia,2
 72.2,42.2,Kyrgyzstan,417,Asia,2
 72.2,42.6,Kyrgyzstan,417,Asia,10
 72.2,43,Kazakhstan,398,Asia,2
@@ -28771,7 +28771,7 @@ lon,lat,country,code,continent,k
 73,42.2,Kyrgyzstan,417,Asia,2
 73,42.6,Kazakhstan,398,Asia,5
 73,43,Kazakhstan,398,Asia,10
-73,44.2,Kazakhstan,398,Asia,3
+73,44.2,Kazakhstan,398,Asia,2
 73,48.2,Kazakhstan,398,Asia,0
 73,48.6,Kazakhstan,398,Asia,0
 73,49,Kazakhstan,398,Asia,1
@@ -28930,7 +28930,7 @@ lon,lat,country,code,continent,k
 73.8,36.2,Pakistan,586,Asia,7
 73.8,36.6,Pakistan,586,Asia,1
 73.8,39.4,China,156,Asia,0
-73.8,39.8,Kyrgyzstan,417,Asia,1
+73.8,39.8,Kyrgyzstan,417,Asia,0
 73.8,40.2,Kyrgyzstan,417,Asia,1
 73.8,40.6,Kyrgyzstan,417,Asia,3
 73.8,41,Kyrgyzstan,417,Asia,3
@@ -29225,7 +29225,7 @@ lon,lat,country,code,continent,k
 75,45,Kazakhstan,398,Asia,5
 75,45.4,Kazakhstan,398,Asia,7
 75,45.8,Kazakhstan,398,Asia,5
-75,46.2,Kazakhstan,398,Asia,4
+75,46.2,Kazakhstan,398,Asia,3
 75,46.6,Kazakhstan,398,Asia,1
 75,48.2,Kazakhstan,398,Asia,0
 75,48.6,Kazakhstan,398,Asia,0
@@ -29636,7 +29636,7 @@ lon,lat,country,code,continent,k
 76.6,50.2,Kazakhstan,398,Asia,0
 76.6,51.8,Kazakhstan,398,Asia,9
 76.6,52.2,Kazakhstan,398,Asia,2
-76.6,52.6,Kazakhstan,398,Asia,10
+76.6,52.6,Kazakhstan,398,Asia,9
 76.6,53,Kazakhstan,398,Asia,6
 76.6,53.4,Kazakhstan,398,Asia,2
 76.6,53.8,Kazakhstan,398,Asia,1
@@ -29827,7 +29827,7 @@ lon,lat,country,code,continent,k
 77.4,43.4,Kazakhstan,398,Asia,10
 77.4,43.8,Kazakhstan,398,Asia,10
 77.4,45.4,Kazakhstan,398,Asia,0
-77.4,45.8,Kazakhstan,398,Asia,2
+77.4,45.8,Kazakhstan,398,Asia,1
 77.4,46.2,Kazakhstan,398,Asia,4
 77.4,46.6,Kazakhstan,398,Asia,1
 77.4,48.6,Kazakhstan,398,Asia,0
@@ -30183,7 +30183,7 @@ lon,lat,country,code,continent,k
 79,37,China,156,Asia,1
 79,37.4,China,156,Asia,5
 79,39.8,China,156,Asia,10
-79,40.6,China,156,Asia,5
+79,40.6,China,156,Asia,4
 79,41,China,156,Asia,5
 79,42.6,Kyrgyzstan,417,Asia,0
 79,43,Kazakhstan,398,Asia,1
@@ -30280,9 +30280,9 @@ lon,lat,country,code,continent,k
 79.4,45,Kazakhstan,398,Asia,6
 79.4,45.4,Kazakhstan,398,Asia,10
 79.4,45.8,Kazakhstan,398,Asia,7
-79.4,46.2,Kazakhstan,398,Asia,2
+79.4,46.2,Kazakhstan,398,Asia,1
 79.4,46.6,Kazakhstan,398,Asia,1
-79.4,47,Kazakhstan,398,Asia,2
+79.4,47,Kazakhstan,398,Asia,1
 79.4,47.4,Kazakhstan,398,Asia,0
 79.4,47.8,Kazakhstan,398,Asia,0
 79.4,48.2,Kazakhstan,398,Asia,0
@@ -30450,13 +30450,13 @@ lon,lat,country,code,continent,k
 80.2,41.4,China,156,Asia,10
 80.2,42.6,China,156,Asia,3
 80.2,43,Kazakhstan,398,Asia,2
-80.2,43.4,Kazakhstan,398,Asia,5
+80.2,43.4,Kazakhstan,398,Asia,4
 80.2,43.8,Kazakhstan,398,Asia,7
 80.2,44.2,Kazakhstan,398,Asia,8
 80.2,44.6,Kazakhstan,398,Asia,0
 80.2,45.4,Kazakhstan,398,Asia,9
 80.2,45.8,Kazakhstan,398,Asia,10
-80.2,46.2,Kazakhstan,398,Asia,1
+80.2,46.2,Kazakhstan,398,Asia,0
 80.2,47.8,Kazakhstan,398,Asia,0
 80.2,48.2,Kazakhstan,398,Asia,0
 80.2,50.2,Kazakhstan,398,Asia,1
@@ -30606,10 +30606,10 @@ lon,lat,country,code,continent,k
 81,40.2,China,156,Asia,1
 81,40.6,China,156,Asia,10
 81,41,China,156,Asia,0
-81,41.4,China,156,Asia,9
+81,41.4,China,156,Asia,8
 81,41.8,China,156,Asia,8
 81,42.6,China,156,Asia,0
-81,43,China,156,Asia,1
+81,43,China,156,Asia,0
 81,43.4,China,156,Asia,2
 81,43.8,China,156,Asia,10
 81,44.2,China,156,Asia,10
@@ -30766,7 +30766,7 @@ lon,lat,country,code,continent,k
 81.8,43.8,China,156,Asia,10
 81.8,45,China,156,Asia,10
 81.8,45.4,Kazakhstan,398,Asia,1
-81.8,45.8,Kazakhstan,398,Asia,2
+81.8,45.8,Kazakhstan,398,Asia,1
 81.8,46.2,Kazakhstan,398,Asia,1
 81.8,46.6,Kazakhstan,398,Asia,1
 81.8,47,Kazakhstan,398,Asia,9
@@ -31089,7 +31089,7 @@ lon,lat,country,code,continent,k
 83.8,29.4,China,156,Asia,0
 83.8,37,China,156,Asia,0
 83.8,37.8,China,156,Asia,5
-83.8,41,China,156,Asia,7
+83.8,41,China,156,Asia,6
 83.8,41.8,China,156,Asia,1
 83.8,42.2,China,156,Asia,0
 83.8,43.4,China,156,Asia,9
@@ -31102,7 +31102,7 @@ lon,lat,country,code,continent,k
 83.8,47.4,Kazakhstan,398,Asia,8
 83.8,47.8,Kazakhstan,398,Asia,9
 83.8,48.2,Kazakhstan,398,Asia,1
-83.8,48.6,Kazakhstan,398,Asia,5
+83.8,48.6,Kazakhstan,398,Asia,4
 83.8,49,Kazakhstan,398,Asia,1
 83.8,51,Russia,643,Europe,0
 83.8,51.8,Russia,643,Europe,0
@@ -31156,7 +31156,7 @@ lon,lat,country,code,continent,k
 84.2,46.2,China,156,Asia,0
 84.2,46.6,China,156,Asia,5
 84.2,47,Kazakhstan,398,Asia,10
-84.2,47.4,Kazakhstan,398,Asia,4
+84.2,47.4,Kazakhstan,398,Asia,3
 84.2,48.2,Kazakhstan,398,Asia,2
 84.2,48.6,Kazakhstan,398,Asia,1
 84.2,49,Kazakhstan,398,Asia,1
@@ -31353,7 +31353,7 @@ lon,lat,country,code,continent,k
 85.8,45,China,156,Asia,7
 85.8,45.8,China,156,Asia,0
 85.8,46.2,China,156,Asia,1
-85.8,46.6,China,156,Asia,5
+85.8,46.6,China,156,Asia,4
 85.8,47,China,156,Asia,1
 85.8,47.4,China,156,Asia,7
 85.8,47.8,China,156,Asia,1
@@ -31441,7 +31441,7 @@ lon,lat,country,code,continent,k
 86.6,27.4,Nepal,524,Asia,8
 86.6,27.8,Nepal,524,Asia,2
 86.6,38.2,China,156,Asia,0
-86.6,41,China,156,Asia,5
+86.6,41,China,156,Asia,4
 86.6,41.4,China,156,Asia,9
 86.6,41.8,China,156,Asia,10
 86.6,42.2,China,156,Asia,10
@@ -31583,7 +31583,7 @@ lon,lat,country,code,continent,k
 88.2,43.8,China,156,Asia,1
 88.2,44.2,China,156,Asia,9
 88.2,46.6,China,156,Asia,2
-88.2,47,China,156,Asia,3
+88.2,47,China,156,Asia,2
 88.2,47.4,China,156,Asia,8
 88.2,47.8,China,156,Asia,10
 88.2,48.6,Mongolia,496,Asia,1
@@ -31618,7 +31618,7 @@ lon,lat,country,code,continent,k
 88.6,46.6,China,156,Asia,4
 88.6,47,China,156,Asia,0
 88.6,47.4,China,156,Asia,0
-88.6,47.8,China,156,Asia,3
+88.6,47.8,China,156,Asia,2
 88.6,49.8,Russia,643,Europe,1
 88.6,50.2,Russia,643,Europe,0
 88.6,50.6,Russia,643,Europe,0
@@ -31679,7 +31679,7 @@ lon,lat,country,code,continent,k
 89.4,43.4,China,156,Asia,0
 89.4,43.8,China,156,Asia,10
 89.4,44.2,China,156,Asia,8
-89.4,46.2,China,156,Asia,3
+89.4,46.2,China,156,Asia,2
 89.4,46.6,China,156,Asia,2
 89.4,47,China,156,Asia,0
 89.4,49,Mongolia,496,Asia,1
@@ -32411,7 +32411,7 @@ lon,lat,country,code,continent,k
 97,33.4,China,156,Asia,0
 97,37,China,156,Asia,0
 97,37.4,China,156,Asia,7
-97,40.2,China,156,Asia,9
+97,40.2,China,156,Asia,8
 97,40.6,China,156,Asia,9
 97,47.4,Mongolia,496,Asia,0
 97,47.8,Mongolia,496,Asia,0
@@ -32464,7 +32464,7 @@ lon,lat,country,code,continent,k
 97.4,36.2,China,156,Asia,8
 97.4,37,China,156,Asia,0
 97.4,37.4,China,156,Asia,6
-97.4,39.8,China,156,Asia,6
+97.4,39.8,China,156,Asia,5
 97.4,47.4,Mongolia,496,Asia,0
 97.4,47.8,Mongolia,496,Asia,0
 97.4,48.2,Mongolia,496,Asia,0
@@ -34938,7 +34938,7 @@ lon,lat,country,code,continent,k
 109.4,39,China,156,Asia,0
 109.4,40.2,China,156,Asia,0
 109.4,40.6,China,156,Asia,9
-109.4,41,China,156,Asia,7
+109.4,41,China,156,Asia,6
 109.4,47,Mongolia,496,Asia,0
 109.4,47.4,Mongolia,496,Asia,0
 109.4,47.8,Mongolia,496,Asia,0
@@ -36480,8 +36480,8 @@ lon,lat,country,code,continent,k
 117.4,41.4,China,156,Asia,8
 117.4,41.8,China,156,Asia,9
 117.4,42.2,China,156,Asia,8
-117.4,42.6,China,156,Asia,8
-117.4,43,China,156,Asia,1
+117.4,42.6,China,156,Asia,7
+117.4,43,China,156,Asia,0
 117.4,43.4,China,156,Asia,2
 117.4,43.8,China,156,Asia,8
 117.4,44.6,China,156,Asia,0
@@ -36994,7 +36994,7 @@ lon,lat,country,code,continent,k
 120.2,43.4,China,156,Asia,9
 120.2,43.8,China,156,Asia,9
 120.2,44.2,China,156,Asia,2
-120.2,44.6,China,156,Asia,3
+120.2,44.6,China,156,Asia,2
 120.2,45,China,156,Asia,0
 120.2,45.4,China,156,Asia,0
 120.2,45.8,China,156,Asia,2
@@ -37004,8 +37004,8 @@ lon,lat,country,code,continent,k
 120.2,48.2,China,156,Asia,1
 120.2,48.6,China,156,Asia,0
 120.2,49,China,156,Asia,0
-120.2,49.4,China,156,Asia,5
-120.2,49.8,China,156,Asia,2
+120.2,49.4,China,156,Asia,4
+120.2,49.8,China,156,Asia,1
 120.2,50.2,China,156,Asia,5
 120.2,50.6,China,156,Asia,0
 120.2,51.4,China,156,Asia,0
@@ -37061,7 +37061,7 @@ lon,lat,country,code,continent,k
 120.6,45,China,156,Asia,0
 120.6,45.4,China,156,Asia,0
 120.6,45.8,China,156,Asia,2
-120.6,46.2,China,156,Asia,2
+120.6,46.2,China,156,Asia,1
 120.6,46.6,China,156,Asia,0
 120.6,47,China,156,Asia,0
 120.6,47.4,China,156,Asia,0
@@ -37193,8 +37193,8 @@ lon,lat,country,code,continent,k
 121.4,47,China,156,Asia,5
 121.4,47.4,China,156,Asia,1
 121.4,48.6,China,156,Asia,0
-121.4,49,China,156,Asia,1
-121.4,49.4,China,156,Asia,1
+121.4,49,China,156,Asia,0
+121.4,49.4,China,156,Asia,0
 121.4,49.8,China,156,Asia,0
 121.4,50.6,China,156,Asia,0
 121.4,53.4,Russia,643,Europe,0
@@ -37438,7 +37438,7 @@ lon,lat,country,code,continent,k
 123.8,13,Philippines,608,Asia,6
 123.8,13.8,Philippines,608,Asia,2
 123.8,40.2,China,156,Asia,8
-123.8,40.6,China,156,Asia,7
+123.8,40.6,China,156,Asia,6
 123.8,41,China,156,Asia,0
 123.8,41.4,China,156,Asia,10
 123.8,41.8,China,156,Asia,10
@@ -37491,7 +37491,7 @@ lon,lat,country,code,continent,k
 124.2,45,China,156,Asia,8
 124.2,45.4,China,156,Asia,10
 124.2,45.8,China,156,Asia,10
-124.2,46.2,China,156,Asia,10
+124.2,46.2,China,156,Asia,9
 124.2,46.6,China,156,Asia,3
 124.2,47,China,156,Asia,2
 124.2,47.4,China,156,Asia,8
@@ -37522,7 +37522,7 @@ lon,lat,country,code,continent,k
 124.6,39.8,North Korea,408,Asia,10
 124.6,40.2,North Korea,408,Asia,9
 124.6,40.6,China,156,Asia,6
-124.6,41,China,156,Asia,2
+124.6,41,China,156,Asia,1
 124.6,41.4,China,156,Asia,8
 124.6,41.8,China,156,Asia,8
 124.6,42.2,China,156,Asia,8
@@ -37641,7 +37641,7 @@ lon,lat,country,code,continent,k
 125.4,47.4,China,156,Asia,5
 125.4,47.8,China,156,Asia,8
 125.4,48.2,China,156,Asia,7
-125.4,48.6,China,156,Asia,8
+125.4,48.6,China,156,Asia,7
 125.4,49,China,156,Asia,3
 125.4,49.4,China,156,Asia,8
 125.4,49.8,China,156,Asia,1
@@ -37713,7 +37713,7 @@ lon,lat,country,code,continent,k
 126.2,40.2,North Korea,408,Asia,8
 126.2,40.6,North Korea,408,Asia,8
 126.2,41,North Korea,408,Asia,6
-126.2,41.4,China,156,Asia,4
+126.2,41.4,China,156,Asia,3
 126.2,41.8,China,156,Asia,8
 126.2,42.2,China,156,Asia,6
 126.2,42.6,China,156,Asia,10
@@ -37822,7 +37822,7 @@ lon,lat,country,code,continent,k
 127,46.6,China,156,Asia,10
 127,47,China,156,Asia,10
 127,47.4,China,156,Asia,10
-127,47.8,China,156,Asia,7
+127,47.8,China,156,Asia,6
 127,48.2,China,156,Asia,3
 127,48.6,China,156,Asia,3
 127,49,China,156,Asia,0
@@ -38078,7 +38078,7 @@ lon,lat,country,code,continent,k
 129.8,44.6,China,156,Asia,10
 129.8,45,China,156,Asia,9
 129.8,45.4,China,156,Asia,1
-129.8,45.8,China,156,Asia,5
+129.8,45.8,China,156,Asia,4
 129.8,46.2,China,156,Asia,10
 129.8,46.6,China,156,Asia,9
 129.8,47,China,156,Asia,10
@@ -38124,7 +38124,7 @@ lon,lat,country,code,continent,k
 130.6,33.4,Japan,392,Asia,10
 130.6,33.8,Japan,392,Asia,10
 130.6,42.6,Russia,643,Europe,6
-130.6,43,China,156,Asia,8
+130.6,43,China,156,Asia,7
 130.6,43.4,China,156,Asia,1
 130.6,43.8,China,156,Asia,0
 130.6,44.2,China,156,Asia,0
@@ -38158,12 +38158,12 @@ lon,lat,country,code,continent,k
 131,34.2,Japan,392,Asia,10
 131,43,China,156,Asia,0
 131,43.4,China,156,Asia,0
-131,43.8,China,156,Asia,5
+131,43.8,China,156,Asia,4
 131,44.2,China,156,Asia,2
 131,44.6,China,156,Asia,1
 131,45,China,156,Asia,2
 131,45.4,China,156,Asia,10
-131,45.8,China,156,Asia,8
+131,45.8,China,156,Asia,7
 131,46.2,China,156,Asia,0
 131,46.6,China,156,Asia,7
 131,47,China,156,Asia,10
@@ -38271,12 +38271,12 @@ lon,lat,country,code,continent,k
 133,35,Japan,392,Asia,0
 133,35.4,Japan,392,Asia,10
 133,44.6,Russia,643,Europe,4
-133,45,Russia,643,Europe,8
+133,45,Russia,643,Europe,7
 133,45.4,China,156,Asia,10
 133,45.8,China,156,Asia,10
 133,46.2,China,156,Asia,10
 133,46.6,China,156,Asia,9
-133,47,China,156,Asia,9
+133,47,China,156,Asia,8
 133,47.4,China,156,Asia,10
 133,47.8,China,156,Asia,9
 133,48.2,Russia,643,Europe,1
@@ -38294,9 +38294,9 @@ lon,lat,country,code,continent,k
 133.4,35,Japan,392,Asia,0
 133.4,35.4,Japan,392,Asia,10
 133.4,43,Russia,643,Europe,0
-133.4,45,Russia,643,Europe,5
-133.4,45.4,Russia,643,Europe,6
-133.4,45.8,China,156,Asia,10
+133.4,45,Russia,643,Europe,4
+133.4,45.4,Russia,643,Europe,5
+133.4,45.8,China,156,Asia,9
 133.4,46.2,China,156,Asia,8
 133.4,46.6,China,156,Asia,0
 133.4,47,China,156,Asia,8
@@ -38646,7 +38646,7 @@ lon,lat,country,code,continent,k
 141,39,Japan,392,Asia,10
 141,39.4,Japan,392,Asia,6
 141,39.8,Japan,392,Asia,1
-141,40.2,Japan,392,Asia,1
+141,40.2,Japan,392,Asia,0
 141,40.6,Japan,392,Asia,4
 141,41.4,Japan,392,Asia,0
 141,41.8,Japan,392,Asia,7
@@ -38997,7 +38997,7 @@ lon,lat,country,code,continent,k
 146.2,-18.6,Australia,36,Oceania,7
 146.2,-6.20000000000001,Papua New Guinea,598,Oceania,0
 146.6,-43.4,Australia,36,Oceania,0
-146.6,-42.6,Australia,36,Oceania,3
+146.6,-42.6,Australia,36,Oceania,2
 146.6,-42.2,Australia,36,Oceania,1
 146.6,-41.8,Australia,36,Oceania,1
 146.6,-41.4,Australia,36,Oceania,8
@@ -39043,7 +39043,7 @@ lon,lat,country,code,continent,k
 147,-42.2,Australia,36,Oceania,3
 147,-41.8,Australia,36,Oceania,5
 147,-41.4,Australia,36,Oceania,5
-147,-41,Australia,36,Oceania,1
+147,-41,Australia,36,Oceania,0
 147,-38.2,Australia,36,Oceania,9
 147,-37.8,Australia,36,Oceania,8
 147,-37.4,Australia,36,Oceania,0
@@ -39090,7 +39090,7 @@ lon,lat,country,code,continent,k
 147.4,-42.2,Australia,36,Oceania,8
 147.4,-41.8,Australia,36,Oceania,6
 147.4,-41.4,Australia,36,Oceania,3
-147.4,-41,Australia,36,Oceania,2
+147.4,-41,Australia,36,Oceania,1
 147.4,-38.2,Australia,36,Oceania,3
 147.4,-37.8,Australia,36,Oceania,6
 147.4,-37.4,Australia,36,Oceania,0
@@ -39137,7 +39137,7 @@ lon,lat,country,code,continent,k
 147.8,-43,Australia,36,Oceania,0
 147.8,-42.6,Australia,36,Oceania,0
 147.8,-42.2,Australia,36,Oceania,1
-147.8,-41.8,Australia,36,Oceania,1
+147.8,-41.8,Australia,36,Oceania,0
 147.8,-41.4,Australia,36,Oceania,4
 147.8,-41,Australia,36,Oceania,3
 147.8,-37.8,Australia,36,Oceania,3
@@ -39184,7 +39184,7 @@ lon,lat,country,code,continent,k
 147.8,-9.80000000000001,Papua New Guinea,598,Oceania,0
 148.2,-41.8,Australia,36,Oceania,0
 148.2,-41.4,Australia,36,Oceania,0
-148.2,-41,Australia,36,Oceania,1
+148.2,-41,Australia,36,Oceania,0
 148.2,-40.2,Australia,36,Oceania,1
 148.2,-37.4,Australia,36,Oceania,0
 148.2,-37,Australia,36,Oceania,0

@@ -10,7 +10,7 @@ global irrigated areas.
 
 ## Abstract
 
-*Irrigation is one of the most extensive human modifications of the land surface and a key driver of food production, water use and regional climate. However, the location of irrigated land has never been systematically verified at global scale. Here we show that where irrigation exists is globally contested. Across ten datasets, 60–90\% of cropland grid cells disagree on whether irrigation exists at all, remaining at 40–60\% when irrigation is required to exceed 1\% of the cell to confirm presence. Enforcing agreement across datasets reduces the irrigated area of irrigation hotspots such as Vietnam, China or Thailand by 30-80\%, the share of global crop production associated with irrigation by 60-90\% and the global irrigation-induced evapotranspiration signal by $\sim67$\%. The consequences extend to water governance, where discrepancies across datasets reclassify the Sustainable Development Goal 6.4.2 water-stress status of 42\% of countries. The disagreement persists regardless of which datasets, methods or resolutions are considered and is consistent with irrigated areas being a non-identifiable variable. The way forward requires acknowledging that whether an area is irrigated is a judgement call that data alone cannot resolve.*
+*Irrigation is one of the most extensive human modifications of the land surface and a key driver of food production, water use and regional climate. However, the location of irrigated land has never been systematically verified at global scale. Here we show that where irrigation exists is globally contested. Across ten datasets, 60–90\% of cropland grid cells disagree on whether irrigation exists at all, remaining at 40–60\% when irrigation is required to exceed 1\% of the cell to confirm presence. Enforcing agreement across datasets reduces the irrigated area of irrigation hotspots such as Vietnam, China or Thailand by 30-80\%, the share of global crop production associated with irrigation by 54-77\% and the global irrigation-induced evapotranspiration signal by $\sim63$\%. The consequences extend to water governance, where discrepancies across datasets reclassify the Sustainable Development Goal 6.4.2 water-stress status of 43\% of countries. The disagreement persists regardless of which datasets, methods or resolutions are considered and irrigation presence behaves as a non-identifiable variable. The way forward requires acknowledging that whether an area is irrigated is a judgement call that data alone cannot resolve.*
 
 ## Maps
 
@@ -33,7 +33,7 @@ The irrigated area maps used on our study are the following
 The workflow is implemented entirely in **R** and uses no operating-system-specific
 calls. It was developed and tested on:
 
-* **macOS 26.5.1** (Apple Silicon, `arm64`; build 25F80).
+* **macOS 26.7.3** (Apple Silicon, `arm64`; build 25G342).
 
 It is expected to run on any recent Linux or Windows system with a working R
 installation, but it has only been tested on the macOS configuration above.
@@ -160,23 +160,31 @@ maps are third-party products whose licences do not permit redistribution, so
 neither the raw rasters nor the intermediate `datasets/` folder derived from them
 are deposited: download the maps from the sources listed in Table S1 of the
 Supplementary Materials and place them as described in `code_original_datasets`.
-The consensus masks and the aggregated US regional products ship with this
-repository and with the [Zenodo](https://doi.org/10.5281/zenodo.19001232)
+The consensus masks, the aggregated US regional products, the source data of the
+main figures and the classification of the ten maps
+(`dataset_survey_definitions.xlsx`) ship with this repository and with the [Zenodo](https://doi.org/10.5281/zenodo.19001232)
 archive. All functions in `functions/` are sourced automatically, so they do not
 need to be loaded by hand.
 
 | Order | Script | Approximate run time |
 |---|---|---|
-| 1 | `code_original_datasets` | hours (ingests and converts all raw rasters) |
-| 2 | `code_harmonization` | ~1–2 hours |
-| 3 | `code_main_analysis` | several hours (full τ sweep, perturbation and ET analyses) |
-| 4 | `code_sdg_analysis` | ~1–2 minutes |
-| 5 | `code_reply_to_reviewers` | ~1–2 minutes |
+| 1 | `code_original_datasets` | ~15 minutes (ingests and converts all raw rasters) |
+| 2 | `code_harmonization` | ~6 minutes |
+| 3 | `code_main_analysis` | ~8 minutes (full τ sweep, perturbation and ET analyses; crop tables not included, see below) |
+| 4 | `code_sdg_analysis` | under 1 minute |
+| 5 | `code_reply_to_reviewers` | ~1 minute |
 | 6 | `code_appeal` | ~1 minute |
 
-Run times are indicative for the test machine (Apple Silicon, 64 GB RAM). Steps 1–3
-are the heavy raster-processing stages; steps 4–5 run from the cached harmonised
-ensemble and are fast. The two descriptive blocks below detail the custom functions
+Run times were measured on the test machine (Apple Silicon, 64 GB RAM) on 26 December
+2026, with every script run from an empty cache. Steps 1–3 are the raster-processing
+stages; steps 4–6 run from the harmonised ensemble written by step 2.
+
+The scripts feed each other and must be run in this order. In `code_main_analysis`,
+the chunk `earthstat_data` (regridding of the EarthStat crop production rasters and
+crop tables by agreement level) is set to `eval=FALSE` because it is the slowest part
+of the workflow: the script reads the crop tables that this chunk writes to
+`datasets/earthstat_regridded/`. These tables depend on the harmonised maps and have
+to be produced again whenever the output of step 2 changes. The two descriptive blocks below detail the custom functions
 and each script.
 
 ### Functions
@@ -256,6 +264,8 @@ Core detectability analysis at the grid-cell level. The key steps are:
 
 6. **Stability tests** (`non_identifiability_tests`) — leave-one-out and multi-τ perturbation analyses confirm that disagreement is not an artefact of any single dataset or threshold choice.
 
+7. **Definitional tests** (`run_test`, `plot_attr`) — compares the disagreement between pairs of maps that share a definition and pairs that do not, along three axes: irrigation target, treatment of paddy rice and temporal concept. The classification of each map is read from `dataset_survey_definitions.xlsx` (see [Classification of the ten maps](#classification-of-the-ten-maps)).
+
 #### 4. `code_sdg_analysis`
 Propagates the detectability crisis into the two FAO water-governance indicators **SDG 6.4.1** (change in water-use efficiency) and **SDG 6.4.2** (level of water stress). Rather than reimplementing AQUASTAT or GlobWat, it takes FAO's *published* indicator values and **swaps only the irrigation-derived input**: the GMIA-derived agricultural-withdrawal term is replaced by each of the ten maps (and by the *k*-of-10 consensus masks), holding all other inputs fixed and using the approximately linear scaling of agricultural water withdrawal with irrigated area documented by [Puy et al](https://www.nature.com/articles/s41467-021-24508-8). Official inputs are retrieved from the UNSD SDG API and the World Bank; the five-class water-stress thresholds follow the SDG 6.4.2 metadata (FAO / UN Statistics Division). The script reports how many countries change their official water-stress band across the ensemble, contrasts this with the (band-less) efficiency indicator, and produces the SDG propagation figures.
 
@@ -284,13 +294,15 @@ dataset (most often GMIA).
 ```
 code_detectability_irrigated_areas/
 ├── README.md
-├── code_original_datasets.{R,Rmd,pdf}    # Ingest raw rasters → long-format CSV
+├── code_original_datasets.{R,Rmd,pdf}     # Ingest raw rasters → long-format CSV
 ├── code_harmonization.{R,Rmd,pdf}         # Regrid all datasets to 0.2°/0.4°/1°
 ├── code_main_analysis.{R,Rmd,pdf}         # Core detectability analysis
-├── code_sdg_analysis.{Rmd,pdf}            # Propagation into SDG 6.4.1 / 6.4.2 indicators
-├── code_reply_to_reviewers.{Rmd,pdf}      # Analyses reproducing the reply to the reviewers
-├── irrigated_area_policy_SM.pdf            # Supplementary material: policies that rely on irrigated-area datasets
-├── functions/                              # Custom R functions (sourced automatically)
+├── code_sdg_analysis.{R,Rmd,pdf}          # Propagation into SDG 6.4.1 / 6.4.2 indicators
+├── code_reply_to_reviewers.{R,Rmd,pdf}    # Analyses reproducing the reply to the reviewers
+├── code_appeal.{R,Rmd,pdf}                # Products on an unequal footing (SM Section 1.7.7)
+├── dataset_survey_definitions.xlsx        # Classification of the ten maps along three definitional axes
+├── irrigated_area_policy_SM.pdf           # Supplementary material: policies that rely on irrigated-area datasets
+├── functions/                             # Custom R functions (sourced automatically)
 │   ├── add_country_continent.R
 │   ├── compute_country_totals.R
 │   ├── compute_loss_for_k.R
@@ -308,13 +320,40 @@ code_detectability_irrigated_areas/
 │   ├── plot_attr.R
 │   ├── regridding_functions.R
 │   └── run_test.R
-├── irrigation_masks/                       # Consensus irrigated-area masks
-│   ├── irrigation_mask_02.csv              # 0.2° resolution
-│   ├── irrigation_mask_04.csv              # 0.4° resolution
-│   └── irrigation_mask_1.csv               # 1° resolution
-└── us_regional_products/                   # US regional products at 0.2° (reply to reviewers)
-    └── us_regional_products_02.csv         # LANID, MIrAD-US, AIM-HPA (2012, 2017) at US cropland cells
+├── irrigation_masks/                      # Consensus irrigated-area masks
+│   ├── irrigation_mask_02.csv             # 0.2° resolution
+│   ├── irrigation_mask_04.csv             # 0.4° resolution
+│   └── irrigation_mask_1.csv              # 1° resolution
+├── source_data/                           # Source data of the main-text figures
+│   ├── Source_Data_Fig1.xlsx
+│   ├── Source_Data_Fig3.xlsx
+│   ├── Source_Data_Fig4.xlsx
+│   └── Source_Data_Fig6.xlsx
+└── us_regional_products/                  # US regional products at 0.2° (reply to reviewers)
+    └── us_regional_products_02.csv        # LANID, MIrAD-US, AIM-HPA (2012, 2017) at US cropland cells
 ```
+
+## Classification of the ten maps
+
+`dataset_survey_definitions.xlsx` holds one row per map and is read by
+`code_main_analysis` for the definitional tests.
+
+| Column | Description |
+|---|---|
+| `dataset` | Key of the map in the code (`meier`, `gaez_v4`, `luh2`, `mirca2000`, `gripc`, `spam`, `gmia`, `mirca_os`, `nagaraj`, `giam`) |
+| `citation_full` | Paper presenting the map, product name and native resolution |
+| `paddy_rice` | Treatment of paddy rice: included with irrigation, separated from irrigation, or unclear |
+| `temporal` | Temporal concept: reference-period snapshot, annual time series, or multi-year time steps |
+| `justification` | Passages of the paper presenting the map that support the classification, with their location |
+| `irrigation_target` | `AEI` (area equipped for irrigation) or `AAI` (area actually irrigated) |
+
+The irrigation target follows Table 1 of [Zhu et al. (2026)](https://doi.org/10.1016/j.agwat.2025.110037),
+with two exceptions. The GIAM is classified as `AEI` because its total area available for
+irrigation is the area irrigated at a given point in time plus the area equipped for
+irrigation but left fallow ([Thenkabail et al. 2009](https://www.tandfonline.com/doi/full/10.1080/01431160802698919), p. 3699).
+LUH2 is classified as `AAI` because it takes the actually irrigated area of HYDE 3.2
+([Klein Goldewijk et al. 2017](https://doi.org/10.5194/essd-9-927-2017), p. 932).
+The GMIA reports both variables and the area actually irrigated is the one used here.
 
 ## Key analytical concepts
 
@@ -371,7 +410,7 @@ Two faults in `code_original_datasets` were corrected on 26 December 2026, and e
 * **GAEZ+2015** had been built from 25 of its 26 irrigated crop layers: the irrigated rice layer was missing from the input folder. With the 26 layers its global total goes from 287.8 to 389.5 Mha.
 * **GIAM** pixel areas had been computed with a 30 arc-second pixel, while the pixel of the raster is 0.0089282°. With the pixel size read from the raster every value is multiplied by 1.1479 and the global total goes from 343.2 to 393.9 Mha.
 
-The consensus masks in `irrigation_masks/`, the files in `source_data/` and the rendered `.pdf` files come from the corrected run. Masks downloaded before this date were built with the two uncorrected maps. In `code_main_analysis`, the GIAM is now grouped with the maps of area equipped for irrigation (it enters as its total area available for irrigation) and LUH2 with the maps of area actually irrigated (it takes the actually irrigated area of HYDE 3.2).
+The consensus masks in `irrigation_masks/`, the files in `source_data/` and the rendered `.pdf` files come from the corrected run. Masks downloaded before this date were built with the two uncorrected maps. In `dataset_survey_definitions.xlsx` and in `code_main_analysis`, the GIAM is now classified with the maps of area equipped for irrigation and LUH2 with the maps of area actually irrigated (see [Classification of the ten maps](#classification-of-the-ten-maps)).
 
 ## Citation
 
